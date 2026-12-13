@@ -200,9 +200,44 @@
       .typed::after { animation: none; }
       body::before, body::after, .panel::before { animation: none !important; }
     }
+
+    .shell { opacity: 0; }
+    body.page-ready .shell { opacity: 1; transition: opacity .85s cubic-bezier(.22,1,.36,1); }
+    .loader {
+      position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center;
+      background: radial-gradient(ellipse at 50% 42%, #39263e 0%, #211829 42%, #120e19 100%);
+      opacity: 1; visibility: visible;
+      transition: opacity .85s cubic-bezier(.22,1,.36,1), visibility .85s;
+    }
+    .loader.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-content { display: grid; justify-items: center; gap: 22px; }
+    .loader-mark {
+      width: 76px; height: 76px; display: grid; place-items: center;
+      border: 1px solid #f5b5dc70; border-radius: 26px;
+      color: #ffe2f2; background: linear-gradient(145deg,#f5b5dc30,#d7bdf718);
+      box-shadow: 0 0 0 8px #f5b5dc0c, 0 18px 55px #08050d80;
+      font: 700 2rem "Space Grotesk",sans-serif;
+      animation: loader-float 2s ease-in-out infinite;
+    }
+    .loader-name { color: #f5edf8; font: 700 .9rem "Space Grotesk",sans-serif; letter-spacing: .18em; }
+    .loader-track { width: 116px; height: 3px; overflow: hidden; border-radius: 99px; background: #ffffff20; }
+    .loader-track::after {
+      content: ""; display: block; width: 42%; height: 100%; border-radius: inherit;
+      background: linear-gradient(90deg,#f5b5dc,#d7bdf7);
+      animation: loader-progress 1.15s ease-in-out infinite;
+    }
+    @keyframes loader-progress { from { transform: translateX(-110%); } to { transform: translateX(260%); } }
+    @keyframes loader-float { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-7px) rotate(3deg); } }
   </style>
 </head>
 <body>
+  <div class="loader" id="page-loader" role="status" aria-label="Loading website">
+    <div class="loader-content">
+      <div class="loader-mark">P.</div>
+      <div class="loader-name">PROGRAMEIEIMC</div>
+      <div class="loader-track" aria-hidden="true"></div>
+    </div>
+  </div>
   <main class="shell">
     <div class="topbar"><span>Personal website</span><span class="status"><i class="status-dot"></i> Around the internet</span></div>
     <section class="panel" aria-labelledby="title">
@@ -228,6 +263,18 @@
     <footer><span>© <span id="year"></span> programeieimc</span><span>MADE WITH CARE</span></footer>
   </main>
   <script>
+    const pageLoader = document.getElementById("page-loader");
+    let loaderFinished = false;
+    const revealPage = () => {
+      if (loaderFinished) return;
+      loaderFinished = true;
+      document.body.classList.add("page-ready");
+      pageLoader.classList.add("is-leaving");
+      window.setTimeout(() => pageLoader.remove(), 900);
+    };
+    window.addEventListener("load", () => window.setTimeout(revealPage, 550), { once: true });
+    window.setTimeout(revealPage, 5000);
+
     document.getElementById("year").textContent = new Date().getFullYear();
 
     const titleText = "About Me";
