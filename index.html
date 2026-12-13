@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0b14">
+  <meta name="description" content="About Programeiei — links and online profiles.">
+  <title>About Me — Programeiei</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0d0b14; --panel:#171321; --pink:#ff8fc8; --muted:#aaa1b5; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; padding:32px 18px; color:#f8f2fb; background:radial-gradient(ellipse at 50% 0%,#38203d 0%,transparent 52%),var(--bg); font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { width:min(100%,620px); padding:clamp(26px,6vw,48px); border:1px solid #ffffff16; border-radius:28px; background:#171321dd; box-shadow:0 24px 80px #0008; }
+    .eyebrow { color:var(--pink); font-size:.78rem; font-weight:800; letter-spacing:.2em; text-transform:uppercase; }
+    h1 { margin:12px 0 8px; font-size:clamp(2.5rem,9vw,4.2rem); letter-spacing:-.06em; line-height:1; }
+    .handle { color:var(--muted); margin:0 0 28px; }
+    .intro { color:#e5dce9; line-height:1.8; margin:0 0 30px; }
+    h2 { margin:0 0 14px; font-size:.9rem; color:var(--muted); letter-spacing:.12em; text-transform:uppercase; }
+    .links { display:grid; gap:11px; }
+    a { text-decoration:none; }
+    .link { display:flex; align-items:center; justify-content:space-between; padding:16px 18px; border:1px solid #ffffff14; border-radius:15px; background:#ffffff08; color:#fff; transition:transform .18s,border-color .18s,background .18s; }
+    .link:hover { transform:translateY(-2px); border-color:#ff8fc877; background:#ff8fc812; }
+    .arrow { color:var(--pink); font-size:1.15rem; }
+    .back { display:block; margin-top:28px; padding:16px 18px; border-radius:15px; text-align:center; color:#24101e; background:var(--pink); font-weight:800; transition:filter .18s,transform .18s; }
+    .back:hover { filter:brightness(1.08); transform:translateY(-2px); }
+    footer { margin-top:24px; color:#82798c; font-size:.78rem; text-align:center; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">Personal page</div>
+    <h1>About Me</h1>
+    <p class="handle">@Programeiei</p>
+    <p class="intro">Hi! I'm <strong>Programeiei</strong> (Programzaza / ProgZZ).<br>
+      I'm a gaming and tech enthusiast who enjoys exploring Minecraft, Roblox, Linux, and building Discord bots and other projects.</p>
+
+    <h2>Find me around the web</h2>
+    <nav class="links" aria-label="Social links">
+      <a class="link" href="https://www.tiktok.com/@programeieimc" target="_blank" rel="noopener noreferrer"><span>TikTok</span><span class="arrow">↗</span></a>
+      <a class="link" href="https://m.youtube.com/channel/UC6HnwdLbbO0nq5Hthsd0y-Q" target="_blank" rel="noopener noreferrer"><span>YouTube</span><span class="arrow">↗</span></a>
+      <a class="link" href="https://hpdn.app/programxp" target="_blank" rel="noopener noreferrer"><span>HPDN</span><span class="arrow">↗</span></a>
+      <a class="link" href="https://easydonate.app/programeiei" target="_blank" rel="noopener noreferrer"><span>EasyDonate</span><span class="arrow">↗</span></a>
+    </nav>
+
+    <a class="back" href="https://linktr.ee/ProgrameieiMc">← Go back to Linktree</a>
+    <footer>© <span id="year"></span> Programeiei</footer>
+  </main>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
