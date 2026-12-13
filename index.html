@@ -1,2129 +1,252 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171321">
-  <link rel="canonical" href="https://programeieixp.github.io/about-programeiei/">
-  <link rel="icon" type="image/png" href="profile.png">
-  <link rel="apple-touch-icon" href="profile.png">
-  <meta name="description" content="About Me — programeieimc. Find social links and projects in one place.">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="programeieimc">
-  <meta property="og:url" content="https://programeieixp.github.io/about-programeiei/">
-  <meta property="og:title" content="programeieimc — About Me">
-  <meta property="og:description" content="Social links, projects, and more from programeieimc.">
-  <meta property="og:image" content="https://programeieixp.github.io/about-programeiei/profile.png">
-  <meta property="og:image:secure_url" content="https://programeieixp.github.io/about-programeiei/profile.png">
-  <meta property="og:image:alt" content="programeieimc profile artwork">
-  <meta property="og:image:type" content="image/png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="programeieimc — About Me">
-  <meta name="twitter:description" content="Social links, projects, and more from programeieimc.">
-  <meta name="twitter:image" content="https://programeieixp.github.io/about-programeiei/profile.png">
-  <title>programeieimc — About Me</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Nunito:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&family=Prompt:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Kanit:wght@400;500;600;700;800&family=Rubik:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Raleway:wght@400;500;600;700;800&family=Comfortaa:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Ubuntu:wght@400;500;600;700&family=Fira+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap" rel="stylesheet">
-  <script type="importmap">
-    {"imports":{"@material/web/":"https://esm.run/@material/web/"}}
-  </script>
-  <script type="module">
-    import '@material/web/all.js';
-  </script>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #100e18;
-      --surface: #191622;
-      --surface-2: #211c2d;
-      --text: #f7f1fa;
-      --muted: #b7aabd;
-      --pink: #f2b9dc;
-      --lavender: #cdbbf5;
-      --line: #ffffff17;
-      --ease: cubic-bezier(.2,.8,.2,1);
-      --md-sys-color-primary: #f2b9dc;
-      --md-sys-color-on-primary: #40243a;
-      --md-sys-color-primary-container: #593b54;
-      --md-sys-color-on-primary-container: #ffdaef;
-      --md-sys-color-secondary: #cdbbf5;
-      --md-sys-color-on-secondary: #302747;
-      --md-sys-color-surface: #191622;
-      --md-sys-color-surface-container: #211c2d;
-      --md-sys-color-surface-container-high: #2a2437;
-      --md-sys-color-on-surface: #f7f1fa;
-      --md-sys-color-on-surface-variant: #c8bacd;
-      --md-sys-color-outline: #65576c;
-      --md-ref-typeface-brand: "DM Sans", sans-serif;
-      --md-ref-typeface-plain: "DM Sans", sans-serif;
-    }
-    * { box-sizing: border-box; }
-    *, *::before, *::after {
-      -webkit-user-select: none !important; user-select: none !important;
-      -webkit-touch-callout: none;
-    }
-    html { min-height: 100%; scroll-behavior: smooth; }
-    body {
-      min-height: 100vh; margin: 0; padding: 112px 22px 42px;
-      display: grid; place-items: center; overflow-x: hidden;
-      background: var(--bg); color: var(--text);
-      font-family: "DM Sans", sans-serif; -webkit-tap-highlight-color: transparent;
-    }
-    body::before, body::after {
-      content: ""; position: fixed; z-index: -2; width: 340px; height: 340px;
-      border-radius: 50%; filter: blur(82px); opacity: .19; pointer-events: none;
-      animation: ambient-drift 28s ease-in-out infinite alternate; will-change: transform;
-    }
-    body::before { top: -240px; left: -180px; background: #b85d9c; }
-    body::after { right: -210px; bottom: -260px; background: #7560c2; animation-delay: -9s; }
-    .grain {
-      position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .12;
-      background-image: radial-gradient(#ffffff 0.55px, transparent .55px);
-      background-size: 7px 7px; mask-image: linear-gradient(to bottom, #000, transparent 90%); opacity: .065;
-    }
-    a { color: inherit; text-decoration: none; }
-    .topbar {
-      position: fixed; z-index: 40; top: max(16px, env(safe-area-inset-top));
-      left: 0; right: 0; width: min(100% - 32px, 920px); margin: auto;
-      padding: 8px 9px 8px 13px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      border: 1px solid #ffffff1c; border-radius: 999px;
-      background: linear-gradient(110deg,#211b2dcc,#171421d9);
-      box-shadow: 0 12px 40px #05040a55, inset 0 1px #ffffff12;
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      animation: fade-down .8s var(--ease) both;
-    }
-    .brand {
-      display: inline-flex; align-items: center; gap: 11px;
-      min-height: 42px; padding: 2px 12px 2px 2px; border-radius: 999px;
-      color: #f6edf8; font: 700 .92rem "Space Grotesk", sans-serif; letter-spacing: -.025em;
-      transition: background .35s, color .35s, transform .35s var(--ease);
-    }
-    .brand:hover { background: #f2b9dc0c; color: #ffe2f1; transform: translateY(-1px); }
-    .brand-mark {
-      width: 34px; height: 34px; flex: 0 0 auto; display: grid; place-items: center;
-      border: 1px solid #f2b9dc50; border-radius: 12px;
-      color: var(--pink); background: #f2b9dc12;
-      box-shadow: inset 0 1px #ffffff16, 0 5px 20px #08050d50;
-      transition: transform .4s var(--ease), background .4s, box-shadow .4s;
-    }
-    .brand-mark md-icon { font-size: 20px; color: var(--pink); }
-    .brand:hover .brand-mark {
-      transform: translateY(-1px) scale(1.05);
-      background: #f2b9dc1c; box-shadow: 0 0 20px #f2b9dc25, inset 0 1px #ffffff20;
-    }
-    .sakura-toggle {
-      --md-filled-tonal-button-container-height: 44px;
-      --md-filled-tonal-button-container-shape: 999px;
-      --md-filled-tonal-button-label-text-font: "DM Sans",sans-serif;
-      --md-filled-tonal-button-label-text-weight: 700;
-      --md-filled-tonal-button-container-color: #2b2336;
-      --md-filled-tonal-button-label-text-color: #f7d9eb;
-      --md-filled-tonal-button-icon-color: #f2b9dc;
-      border: 1px solid #f2b9dc24; border-radius: 999px;
-      box-shadow: 0 8px 28px #08050d55;
-      transition: transform .35s var(--ease), box-shadow .35s, filter .35s;
-    }
-    .sakura-toggle:hover { transform: translateY(-2px); filter: brightness(1.12); box-shadow: 0 10px 30px #08050d70, 0 0 18px #f2b9dc25; }
-    .sakura-toggle[aria-pressed="true"] {
-      --md-filled-tonal-button-container-color: #f2b9dc;
-      --md-filled-tonal-button-label-text-color: #40243a;
-      --md-filled-tonal-button-icon-color: #40243a;
-    }
-    .menu-toggle {
-      width: 44px; height: 44px; display: grid; place-items: center; flex: 0 0 auto;
-      border: 1px solid #ffffff20; border-radius: 50%; color: var(--pink);
-      background: #ffffff08; cursor: pointer; transition: .25s var(--ease);
-    }
-    .menu-toggle:hover { background: #f2b9dc18; transform: rotate(8deg); }
-    .menu-toggle md-icon { font-size: 22px; }
-    .settings-panel {
-      position: fixed; z-index: 45; top: 78px; right: max(16px, calc((100vw - 920px)/2));
-      width: min(310px, calc(100vw - 32px)); padding: 18px;
-      border: 1px solid #ffffff20; border-radius: 22px;
-      background: #211b2cf2; box-shadow: 0 20px 60px #05040acc;
-      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      opacity: 0; visibility: hidden; transform: translateY(-8px) scale(.98);
-      transition: opacity .22s ease, transform .22s var(--ease), visibility .22s;
-    }
-    .settings-panel.open { opacity: 1; visibility: visible; transform: none; }
-    .settings-title { margin: 0 0 14px; font: 700 1rem "Space Grotesk",sans-serif; }
-    .setting-label { display: block; margin: 13px 0 7px; color: #c8bacd; font-size: .75rem; font-weight: 700; }
-    .setting-select {
-      width: 100%; padding: 12px 13px; border: 1px solid #ffffff24; border-radius: 12px;
-      color: var(--text); background: #171421; font: 600 .88rem "DM Sans",sans-serif;
-      outline: none;
-    }
-    .setting-hint { margin: 12px 0 14px; color: #a99ab2; font-size: .72rem; line-height: 1.5; }
-    .menu-sakura { padding-top: 12px; border-top: 1px solid #ffffff16; }
-    .menu-sakura .setting-label { margin-top: 0; }
-    .menu-sakura .sakura-toggle { width: 100%; }
-    .layout { width: min(100%, 780px); margin: auto; }
-    .card {
-      position: relative; isolation: isolate; overflow: hidden;
-      padding: clamp(26px, 6vw, 54px);
-      border: 1px solid #ffffff1c; border-radius: 34px;
-      background: linear-gradient(145deg, #211b2cf2, #171521f5 72%);
-      box-shadow: 0 28px 78px #05040a88, inset 0 1px #ffffff1c, 0 0 48px #d89bc410;
-      background-image: radial-gradient(ellipse at 92% 0%, #c58bb31a, transparent 38%), linear-gradient(145deg, #211b2cf5, #171521f7 72%);
-      transition: border-color .32s ease, box-shadow .32s ease;
-      animation: card-in 1s var(--ease) both;
-    }
-    .card::before {
-      content: ""; position: absolute; z-index: -1; pointer-events: none;
-      width: 330px; height: 330px; top: -230px; right: -130px;
-      border: 1px solid #f2b9dc25; border-radius: 50%;
-      box-shadow: 0 0 0 28px #f2b9dc08, 0 0 0 62px #cdbbf506;
-      animation: orbit 18s ease-in-out infinite; will-change: transform;
-    }
-    .card::after {
-      content: ""; position: absolute; z-index: -1; pointer-events: none;
-      width: 260px; height: 260px; left: -180px; bottom: -185px;
-      border-radius: 50%; background: #a66ab0; filter: blur(95px); opacity: .19;
-    }
-    .card:hover {
-      border-color: #f2b9dc35;
-      box-shadow: 0 32px 88px #05040a99, inset 0 1px #ffffff20, 0 0 52px #d89bc414;
-    }
-    .profile {
-      display: grid; grid-template-columns: 112px minmax(0,1fr);
-      align-items: center; gap: 24px;
-    }
-    .avatar-frame {
-      display: block; width: 112px; aspect-ratio: 1; padding: 4px; border: 0;
-      border-radius: 32px; cursor: pointer; position: relative;
-      background: linear-gradient(145deg, var(--pink), #9b83cf);
-      box-shadow: 0 0 0 7px #f2b9dc0c, 0 18px 42px #08050d70;
-      animation: avatar-in 1s .18s var(--ease) both;
-      transition: border-radius .35s var(--ease), background .35s, box-shadow .35s, transform .35s;
-    }
-    .avatar-frame:focus-visible { outline: 2px solid #fff0f8; outline-offset: 6px; }
-    /* Shape styling stays on the frame; the portrait itself keeps a clear, consistent crop. */
-    .avatar-frame { overflow: hidden; will-change: border-radius, transform; transition: border-radius .9s cubic-bezier(.16,1,.3,1), background .65s ease, box-shadow .65s ease, transform .5s cubic-bezier(.16,1,.3,1); }
-    .avatar-frame[data-style="orbit"] { border-radius: 50%; background: conic-gradient(from 30deg, #f2b9dc, #9b83cf, #a8d8df, #f2b9dc); box-shadow: 0 0 0 5px #f2b9dc12, 0 0 28px #dca7e05a; }
-    .avatar-frame[data-style="soft"] { border-radius: 25px; background: linear-gradient(135deg,#f8d5e9,#cdbbf5,#a9dce6); box-shadow: 0 0 0 3px #ffffff18, 0 15px 36px #08050d70; }
-    .avatar-frame[data-style="minimal"] { border-radius: 22px; padding: 3px; background: linear-gradient(145deg,#ffffff8a,#ffffff16); box-shadow: 0 8px 28px #08050d70; }
-    .avatar-frame[data-style="hexagon"] { border-radius: 24% / 14%; }
-    .avatar-frame[data-style="diamond"] { border-radius: 30% 12% 30% 12%; }
-    .avatar-frame[data-style="octagon"] { border-radius: 27%; }
-    .avatar-frame[data-style="squircle"] { border-radius: 34%; }
-    .avatar-frame[data-style="star"] { border-radius: 38% 18% 38% 18%; }
-    .avatar-frame[data-style="ticket"] { border-radius: 12px 30px 12px 30px; }
-    .avatar-frame[data-style="leaf"] { border-radius: 50% 18% 50% 18%; }
-    .avatar {
-      display: block; width: 100%; height: 100%; object-fit: cover; object-position: center;
-      border-radius: 23px; background: var(--surface);
-      transition: border-radius .9s cubic-bezier(.16,1,.3,1), filter .5s ease;
-      will-change: border-radius, filter;
-    }
-    .avatar-frame[data-style="orbit"] .avatar { border-radius: 50%; }
-    .avatar-frame:hover .avatar { filter: brightness(1.06); }
-    .avatar-frame:active { transform: scale(.985); }
-    .avatar-frame.is-changing { animation: frame-change .62s ease-out; }
-    .avatar-frame.is-changing .avatar { animation: portrait-change .62s ease-out; }
-    @keyframes frame-change {
-      0% { filter: brightness(1); box-shadow: 0 0 0 5px #f2b9dc10, 0 12px 30px #08050d60; }
-      45% { filter: brightness(1.1); box-shadow: 0 0 0 9px #f2b9dc20, 0 0 34px #dca7e055; }
-      100% { filter: brightness(1); }
-    }
-    @keyframes portrait-change {
-      0%, 100% { filter: brightness(1); }
-      45% { filter: brightness(1.08); }
-    }
-    .eyebrow {
-      margin: 0 0 9px; color: var(--pink); font-size: .7rem;
-      font-weight: 800; letter-spacing: .19em; text-transform: uppercase;
-    }
-    .eyebrow.is-typing::after {
-      content: ""; display: inline-block; width: 2px; height: .85em;
-      margin-left: 5px; vertical-align: -.06em; border-radius: 2px;
-      background: var(--pink); box-shadow: 0 0 9px #f2b9dc80;
-      animation: blink .8s steps(1,end) infinite;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .eyebrow.is-typing::after { animation: none; opacity: 1; }
-    }
-    h1 {
-      margin: 0; font: 700 clamp(2.5rem, 8vw, 4.35rem)/.98 "Space Grotesk", sans-serif;
-      letter-spacing: -.075em; text-shadow: 0 8px 35px #f2b9dc13;
-    }
-    .title-dot { color: var(--pink); }
-    .handle {
-      min-height: 1.5em; margin: 11px 0 0; color: var(--muted);
-      font-size: .96rem; letter-spacing: .01em;
-    }
-    .typed::after {
-      content: ""; display: inline-block; width: 2px; height: .85em;
-      margin-left: 4px; vertical-align: -.06em; background: var(--pink);
-      animation: blink .85s steps(1,end) infinite;
-    }
-    .intro {
-      margin: 38px 0 40px; padding: 21px 23px;
-      border: 1px solid #ffffff12; border-radius: 20px;
-      background: linear-gradient(100deg, #ffffff08, #f2b9dc08);
-      color: #ded3e4; font-size: 1rem; line-height: 1.8;
-    }
-    .intro strong { color: #fff0f8; font-weight: 700; }
-    .section-head {
-      display: flex; align-items: center; gap: 14px;
-      margin: 0 0 17px; color: #c8bacd;
-      font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
-    }
-    .section-head::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-    .links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
-    md-outlined-button.social-link {
-      width: 100%; --md-outlined-button-container-height: 66px;
-      --md-outlined-button-container-shape: 19px;
-      --md-outlined-button-label-text-font: "DM Sans",sans-serif;
-      --md-outlined-button-label-text-size: .95rem;
-      --md-outlined-button-label-text-weight: 700;
-      --md-outlined-button-outline-color: #ffffff20;
-      --md-outlined-button-label-text-color: #f5edf8;
-      --md-outlined-button-icon-color: #f2b9dc;
-      background: #ffffff04; border-radius: 19px;
-      transition: transform .24s var(--ease), background .24s ease, border-color .24s ease, box-shadow .24s ease;
-      animation: link-in .75s var(--ease) both;
-    }
-    md-outlined-button.social-link:hover {
-      transform: translateY(-4px); background: #f2b9dc0b;
-      border-color: #f2b9dc70; box-shadow: 0 12px 28px #08050d40;
-    }
-    md-outlined-button.social-link:active { transform: scale(.975); }
-
-    /* v1.2.7 — six touch-first mobile effects */
-    @media (hover: none), (pointer: coarse) {
-      .topbar { transition: width .35s cubic-bezier(.16,1,.3,1), padding .35s ease, box-shadow .35s ease, background .35s ease; }
-      .topbar.mobile-compact { width: min(100% - 48px, 880px); padding-top: 5px; padding-bottom: 5px; box-shadow: 0 8px 28px #05040a70, inset 0 1px #ffffff12; background: #171421ed; }
-      .card.mobile-tap-glow { animation: mobile-card-glow .65s ease-out; }
-      @keyframes mobile-card-glow { 0%,100% { box-shadow: 0 28px 78px #05040a88, inset 0 1px #ffffff1c, 0 0 48px #d89bc410; } 38% { box-shadow: 0 28px 78px #05040a88, inset 0 1px #ffffff1c, 0 0 58px #f2b9dc55; } }
-      .avatar-frame.mobile-avatar-aura { animation: mobile-avatar-aura .72s cubic-bezier(.16,1,.3,1); }
-      @keyframes mobile-avatar-aura { 0%,100% { box-shadow: 0 0 0 7px #f2b9dc0c, 0 18px 42px #08050d70; } 45% { box-shadow: 0 0 0 12px #f2b9dc22, 0 0 34px #dca7e080, 0 18px 42px #08050d70; } }
-      md-outlined-button.social-link.mobile-icon-pop md-icon { animation: mobile-icon-pop .48s cubic-bezier(.16,1,.3,1); }
-      @keyframes mobile-icon-pop { 0%,100% { transform: scale(1) rotate(0); } 42% { transform: scale(1.22) rotate(-9deg); } 72% { transform: scale(.94) rotate(5deg); } }
-      .section-head.mobile-heading-pulse::after { animation: mobile-heading-pulse .55s ease-out; }
-      @keyframes mobile-heading-pulse { 0%,100% { opacity: 1; transform: scaleX(1); transform-origin: left; } 45% { opacity: .45; transform: scaleX(.35); } }
-      .device-item.mobile-tile-shine { animation: mobile-tile-shine .58s ease-out; }
-      @keyframes mobile-tile-shine { 0%,100% { background: #100e1838; border-color: #ffffff10; } 40% { background: linear-gradient(110deg,#f2b9dc20,#cdbbf51c,#100e1838); border-color: #f2b9dc65; } }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .topbar, .topbar.mobile-compact { transition: none !important; }
-      .card.mobile-tap-glow, .avatar-frame.mobile-avatar-aura, md-outlined-button.social-link.mobile-icon-pop md-icon, .section-head.mobile-heading-pulse::after, .device-item.mobile-tile-shine { animation: none !important; }
-    }
-
-    /* v1.2.5 — four touch-first mobile interactions */
-    .mobile-touch-ripple {
-      position: absolute; z-index: 8; width: 18px; height: 18px; border-radius: 50%;
-      pointer-events: none; transform: translate(-50%,-50%) scale(0);
-      background: radial-gradient(circle, #f8d9ec70 0%, #d6c4fa32 48%, transparent 72%);
-      animation: mobile-touch-ripple .62s cubic-bezier(.16,1,.3,1) forwards;
-    }
-    @keyframes mobile-touch-ripple {
-      0% { opacity: .85; transform: translate(-50%,-50%) scale(.25); }
-      100% { opacity: 0; transform: translate(-50%,-50%) scale(8); }
-    }
-    .card.touch-lit {
-      background-image: radial-gradient(circle 150px at var(--touch-x,50%) var(--touch-y,50%), #f2b9dc16, transparent 75%), radial-gradient(ellipse at 92% 0%, #c58bb31a, transparent 38%), linear-gradient(145deg, #211b2cf5, #171521f7 72%);
-    }
-    .device-item.touch-pulse { animation: device-touch-pulse .48s cubic-bezier(.16,1,.3,1); }
-    @keyframes device-touch-pulse {
-      0%,100% { transform: scale(1); border-color: #ffffff10; }
-      45% { transform: scale(.975); border-color: #f2b9dc70; box-shadow: 0 0 22px #f2b9dc20; }
-    }
-    .avatar-frame.swipe-change { animation: frame-change .62s ease-out; }
-    @media (hover: none), (pointer: coarse) {
-      .mobile-touch-ripple { display: block; }
-      .card { transition: background-image .25s ease; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .mobile-touch-ripple { display: none !important; }
-      .device-item.touch-pulse, .avatar-frame.swipe-change { animation: none !important; }
-    }
-
-    /* v1.2.4 — five subtle interaction details */
-    md-outlined-button.social-link {
-      translate: var(--mag-x, 0px) var(--mag-y, 0px);
-      transition: translate .24s cubic-bezier(.16,1,.3,1), transform .24s var(--ease), background .24s ease, border-color .24s ease, box-shadow .24s ease;
-    }
-    md-outlined-button.social-link:hover md-icon { animation: social-icon-hop .52s cubic-bezier(.16,1,.3,1); }
-    @keyframes social-icon-hop {
-      0%,100% { transform: translateY(0) rotate(0); }
-      38% { transform: translateY(-4px) rotate(-8deg); }
-      70% { transform: translateY(1px) rotate(4deg); }
-    }
-    .card-sheen {
-      position: absolute; z-index: 0; inset: 0; border-radius: inherit;
-      pointer-events: none; opacity: .34;
-      background: linear-gradient(112deg, transparent 22%, #f2b9dc08 39%, #f2b9dc25 48%, #cdbbf522 53%, transparent 69%);
-      background-size: 240% 100%; background-position: 130% 0; opacity: .22;
-    }
-    .card > :not(.card-sheen) { position: relative; z-index: 1; }
-    @media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
-      .card:hover .card-sheen { animation: card-sheen-sweep 1.25s cubic-bezier(.16,1,.3,1) both; opacity: .5; }
-    }
-    @keyframes card-sheen-sweep {
-      0%, 15% { background-position: 130% 0; }
-      65%, 100% { background-position: -130% 0; }
-    }
-    .avatar-frame:hover .avatar { filter: brightness(1.08) saturate(1.08); transform: scale(1.045) rotate(1.2deg); }
-    @media (prefers-reduced-motion: reduce) {
-      .card-sheen { animation: none !important; opacity: 0 !important; }
-      md-outlined-button.social-link:hover md-icon { animation: none; }
-    }
-    md-outlined-button.social-link:nth-child(1) { animation-delay: .12s; }
-    md-outlined-button.social-link:nth-child(2) { animation-delay: .18s; }
-    md-outlined-button.social-link:nth-child(3) { animation-delay: .24s; }
-    md-outlined-button.social-link:nth-child(4) { animation-delay: .30s; }
-    md-outlined-button.social-link:nth-child(5) { animation-delay: .36s; }
-    md-icon {
-      font-family: "Material Symbols Rounded"; font-weight: normal; font-style: normal;
-      font-size: 21px; line-height: 1; letter-spacing: normal; text-transform: none;
-      white-space: nowrap; direction: ltr; -webkit-font-feature-settings: "liga";
-      -webkit-font-smoothing: antialiased;
-    }
-    md-filled-button.back {
-      width: 100%; margin-top: 20px;
-      --md-filled-button-container-height: 58px;
-      --md-filled-button-container-shape: 999px;
-      --md-filled-button-label-text-font: "DM Sans",sans-serif;
-      --md-filled-button-label-text-size: .94rem;
-      --md-filled-button-label-text-weight: 800;
-      --md-filled-button-container-color: #efc0df;
-      --md-filled-button-label-text-color: #40243a;
-      --md-filled-button-icon-color: #40243a;
-      box-shadow: 0 9px 28px #dba8df24;
-      transition: transform .24s var(--ease), box-shadow .24s ease, filter .24s ease;
-    }
-    md-filled-button.back:hover { transform: translateY(-3px); filter: brightness(1.06); box-shadow: 0 14px 34px #dba8df40; }
-    md-filled-button.back:active { transform: scale(.985); }
-    .device-info {
-      position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 11px;
-      margin: 22px 0 19px; padding: 15px;
-      border: 1px solid #ffffff19; border-radius: 22px;
-      background: linear-gradient(135deg,#ffffff09 0%,#f2b9dc0b 52%,#cdbbf508 100%);
-      box-shadow: inset 0 1px #ffffff0c, 0 10px 28px #08050d20;
-    }
-    .device-info::before {
-      content: "CURRENT SESSION"; grid-column: 1 / -1;
-      color: #a99ab2; font-size: .62rem; font-weight: 800;
-      letter-spacing: .15em;
-    }
-    .device-item {
-      display: flex; align-items: center; gap: 10px; min-width: 0;
-      padding: 11px 10px; border: 1px solid #ffffff10; border-radius: 15px;
-      background: #100e1838;
-    }
-    .device-item md-icon {
-      display: grid; place-items: center; width: 34px; height: 34px;
-      padding: 7px; border-radius: 11px; flex: 0 0 auto;
-      color: var(--pink); background: #f2b9dc12; font-size: 20px;
-    }
-    .device-copy { display: grid; gap: 4px; min-width: 0; }
-    .device-label { color: #a99ab2; font-size: .61rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-    .device-value { color: #fbf5fc; font-size: .82rem; font-weight: 700; overflow-wrap: anywhere; }
-    .site-version {
-      grid-column: 1 / -1; justify-self: end; display: inline-flex; align-items: center;
-      padding: 5px 9px; border: 1px solid #ffffff12; border-radius: 999px;
-      color: #b9aabd; background: #ffffff06; font: 600 .63rem "Space Grotesk",sans-serif;
-      letter-spacing: .04em;
-    }
-    .bottom-note {
-      display: flex; justify-content: center; margin: 19px 0 0;
-      color: #84778e; font-size: .72rem; letter-spacing: .06em;
-      animation: fade-up .8s .3s var(--ease) both;
-    }
-
-
-
-    /* v1.2.1 — tiny card sparkles + keyboard shortcuts */
-    .card-sparkle {
-      position: absolute; z-index: 4; pointer-events: none; color: #f8d5ed;
-      font-size: var(--sparkle-size, 13px); line-height: 1;
-      text-shadow: 0 0 10px #f2b9dcbb, 0 0 20px #cdbbf588;
-      transform: translate(-50%, -50%) scale(.35) rotate(-18deg);
-      opacity: 0; animation: card-sparkle-pop .72s cubic-bezier(.16,1,.3,1) forwards;
-    }
-    @keyframes card-sparkle-pop {
-      15% { opacity: 1; }
-      100% { opacity: 0; transform: translate(calc(-50% + var(--sparkle-dx)), calc(-50% + var(--sparkle-dy))) scale(1.25) rotate(38deg); }
-    }
-    .menu-toggle.shortcut-pulse {
-      box-shadow: 0 0 0 4px #f2b9dc20, 0 0 24px #f2b9dc55;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .card-sparkle { display: none !important; }
-      .menu-toggle.shortcut-pulse { box-shadow: none !important; }
-    }
-
-    /* v1.2.0 — subtle card tilt + tactile link feedback */
-    @media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
-      .card.tilt-active {
-        transition: border-color .32s ease, box-shadow .32s ease, transform .18s ease-out;
-        transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-2px);
-        transform-style: preserve-3d;
-      }
-    }
-    md-outlined-button.social-link.tap-feedback {
-      animation: link-tap-feedback .48s cubic-bezier(.16,1,.3,1);
-    }
-    @keyframes link-tap-feedback {
-      0% { filter: brightness(1); box-shadow: 0 0 0 0 #f2b9dc00; }
-      45% { filter: brightness(1.22); box-shadow: 0 0 0 5px #f2b9dc20, 0 0 24px #cdbbf533; }
-      100% { filter: brightness(1); box-shadow: 0 0 0 0 #f2b9dc00; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .card.tilt-active { transform: none !important; }
-      md-outlined-button.social-link.tap-feedback { animation: none !important; }
-    }
-
-    /* v1.1.9 — quick return + copy handle */
-    .back-to-top {
-      position: fixed; z-index: 35; right: max(20px, env(safe-area-inset-right));
-      bottom: max(22px, env(safe-area-inset-bottom));
-      width: 48px; height: 48px; display: grid; place-items: center;
-      border: 1px solid #f2b9dc55; border-radius: 50%;
-      color: #40243a; background: linear-gradient(145deg,#f7d4e9,#cdbbf5);
-      box-shadow: 0 10px 30px #05040a66, 0 0 22px #f2b9dc25;
-      cursor: pointer; opacity: 0; visibility: hidden; pointer-events: none;
-      transform: translateY(12px) scale(.92);
-      transition: opacity .32s ease, transform .42s cubic-bezier(.16,1,.3,1), visibility .32s, box-shadow .25s ease;
-    }
-    .back-to-top.visible { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0) scale(1); }
-    .back-to-top:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 14px 34px #05040a77, 0 0 26px #f2b9dc55; }
-    .back-to-top:active { transform: scale(.94); }
-    .back-to-top md-icon { font-size: 23px; }
-    .handle-copy {
-      display: inline-flex; align-items: center; gap: 7px; padding: 3px 7px 3px 0;
-      border: 0; border-radius: 8px; color: inherit; background: transparent;
-      font: inherit; letter-spacing: inherit; cursor: pointer;
-      transition: color .25s ease, background .25s ease;
-    }
-    .handle-copy:hover { color: #f7d9eb; }
-    .handle-copy md-icon { font-size: 16px; color: var(--pink); opacity: .72; transition: transform .3s cubic-bezier(.16,1,.3,1), opacity .25s; }
-    .handle-copy:hover md-icon { opacity: 1; transform: translateY(-2px) scale(1.08); }
-    .handle-copy:focus-visible { outline: 2px solid #f2b9dcaa; outline-offset: 4px; }
-    .copy-toast {
-      position: fixed; z-index: 95; left: 50%; bottom: max(26px, env(safe-area-inset-bottom));
-      display: flex; align-items: center; gap: 9px; max-width: calc(100vw - 32px);
-      padding: 11px 16px; border: 1px solid #ffffff24; border-radius: 999px;
-      color: #fff5fb; background: #241d30ed; box-shadow: 0 12px 36px #05040a88;
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      font-size: .82rem; font-weight: 700; white-space: nowrap;
-      opacity: 0; visibility: hidden; transform: translate(-50%, 12px) scale(.96);
-      transition: opacity .25s ease, transform .35s cubic-bezier(.16,1,.3,1), visibility .25s;
-      pointer-events: none;
-    }
-    .copy-toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0) scale(1); }
-    .copy-toast md-icon { color: var(--pink); font-size: 18px; }
-    @media (prefers-reduced-motion: reduce) {
-      .back-to-top, .handle-copy, .handle-copy md-icon, .copy-toast { transition: none !important; }
-    }
-    #sakura-layer { position: fixed; inset: 0; z-index: 20; overflow: hidden; pointer-events: none; }
-    .sakura-petal {
-      position: absolute; top: -24px; left: var(--left);
-      width: var(--width); height: var(--height);
-      border-radius: 78% 12% 72% 18%;
-      background: linear-gradient(145deg, #fff0f7 0%, #f8c8e1 48%, #df9fc9 100%);
-      box-shadow: inset -2px -2px 4px #b96e9b24, 0 2px 9px #eeb8d52b;
-      opacity: 0;
-      transform-origin: center;
-      animation: sakura-fall var(--duration) linear forwards;
-      will-change: transform, opacity;
-      pointer-events: none;
-    }
-    .season-particle {
-      position: absolute; top: -34px; left: var(--left); color: var(--particle-color, #fff);
-      font-size: var(--size); opacity: 0; text-shadow: 0 2px 10px #0005;
-      animation: sakura-fall var(--duration) linear forwards; will-change: transform, opacity;
-    }
-    body.season-christmas { --pink:#f3c5d8; --lavender:#c5e7f5; }
-    body.season-halloween { --pink:#ffad66; --lavender:#b69be8; }
-    body.season-newyear { --pink:#f6d78b; --lavender:#b9d9f5; }
-    body.season-christmas .card { border-color:#d8edf044; }
-    body.season-halloween .card { border-color:#ffad6640; }
-    body.season-newyear .card { border-color:#f6d78b40; }
-
-    .loader {
-      position: fixed; inset: 0; z-index: 100;
-      display: grid; place-items: center;
-      background: radial-gradient(ellipse at 50% 40%, #302239, #171321 52%, #100e18);
-      opacity: 1; visibility: visible;
-      transition: opacity .8s var(--ease), visibility .8s;
-    }
-    .loader.out { opacity: 0; visibility: hidden; pointer-events: none; }
-    .loader-inner { display: grid; justify-items: center; gap: 19px; }
-    .loader-avatar {
-      width: 88px; height: 88px; object-fit: cover; border-radius: 27px;
-      border: 2px solid var(--pink); box-shadow: 0 0 0 7px #f2b9dc12, 0 18px 50px #0008;
-      animation: loader-float 2.8s ease-in-out infinite;
-    }
-    .loader-welcome {
-      min-height: 1.5em; color: #fff0f8; font: 700 1.05rem "Space Grotesk",sans-serif;
-      letter-spacing: .16em; opacity: 0; transform: translateY(8px) scale(.97);
-      text-shadow: 0 0 24px #f2b9dc55;
-      transition: opacity .55s var(--ease), transform .55s var(--ease);
-    }
-    .loader-welcome.show { opacity: 1; transform: translateY(0) scale(1); }
-    .loader-line { width: 110px; height: 3px; overflow: hidden; border-radius: 9px; background: #ffffff20; }
-    .loader-line::after {
-      content: ""; display: block; width: 40%; height: 100%;
-      background: linear-gradient(90deg,var(--pink),var(--lavender));
-      animation: loading 1.15s ease-in-out infinite;
-    }
-    .page { opacity: 0; transform: translateY(8px); }
-    body.ready .page { opacity: 1; transform: none; transition: opacity .75s var(--ease), transform .75s var(--ease); }
-    @keyframes card-in { from { opacity: 0; transform: translate3d(0,18px,0) scale(.99); } to { opacity: 1; transform: translate3d(0,0,0) scale(1); } }
-    @keyframes avatar-in { from { opacity: 0; transform: scale(.88) rotate(-5deg); } to { opacity: 1; transform: none; } }
-    @keyframes link-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-    @keyframes fade-down { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
-    @keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-    @keyframes ambient-drift { from { transform: translate3d(-12px,-8px,0) scale(.96); } to { transform: translate3d(25px,20px,0) scale(1.08); } }
-    @keyframes orbit { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(13px) rotate(8deg); } }
-    @keyframes blink { 0%,48% { opacity: 1; } 49%,100% { opacity: 0; } }
-    @keyframes loader-float { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-7px) rotate(2deg); } }
-    @keyframes loading { from { transform: translateX(-120%); } to { transform: translateX(280%); } }
-    @keyframes sakura-fall {
-      0% { opacity: 0; transform: translate3d(0,-3vh,0) rotate(0deg) scale(.88); }
-      8% { opacity: var(--petal-opacity); }
-      50% { transform: translate3d(calc(var(--drift) * .5),52vh,0) rotate(calc(var(--spin) * .5)) scale(1); }
-      92% { opacity: var(--petal-opacity); }
-      100% { opacity: 0; transform: translate3d(var(--drift),108vh,0) rotate(var(--spin)) scale(.92); }
-    }
-    /* Desktop-only refinement */
-    @media (min-width: 900px) {
-      body { padding: 118px 36px 54px; }
-      .layout { width: min(100%, 900px); }
-      .card {
-        padding: 66px 72px;
-        border-radius: 40px;
-        box-shadow: 0 34px 100px #05040a99, inset 0 1px #ffffff20, 0 0 70px #d89bc416;
-      }
-      .profile { grid-template-columns: 132px minmax(0,1fr); gap: 32px; }
-      .avatar-frame { width: 132px; }
-      h1 { font-size: clamp(4.2rem, 6vw, 5.1rem); }
-      .handle { font-size: 1.05rem; margin-top: 14px; }
-      .intro { margin: 46px 0 48px; padding: 25px 29px; font-size: 1.06rem; }
-      .links { gap: 15px; }
-      md-outlined-button.social-link { --md-outlined-button-container-height: 72px; }
-      .device-info { gap: 14px; padding: 19px; margin-top: 28px; }
-      .device-item { padding: 14px; }
-      .device-value { font-size: .9rem; }
-      .topbar { width: min(100% - 64px, 1040px); padding: 10px 12px 10px 16px; }
-      .settings-panel { right: max(32px, calc((100vw - 1040px)/2)); }
-      .menu-toggle { transition: transform .32s var(--ease), background .32s, box-shadow .32s; }
-      .menu-toggle:hover { transform: rotate(90deg); box-shadow: 0 0 24px #f2b9dc20; }
-      .card, .device-item, md-outlined-button.social-link, md-filled-button.back {
-        transition-timing-function: cubic-bezier(.2,.8,.2,1);
-      }
-    }
-    @media (any-hover: hover) and (any-pointer: fine) {
-      .card, .intro, .device-item, .site-version, .brand-mark,
-      .menu-toggle, .avatar-frame, .settings-panel {
-        transition-timing-function: cubic-bezier(.16,1,.3,1);
-      }
-      .intro {
-        transition: transform .38s cubic-bezier(.16,1,.3,1), border-color .38s ease,
-                    background .38s ease, box-shadow .38s ease;
-      }
-      .intro:hover {
-        transform: translateY(-3px);
-        border-color: #f2b9dc30;
-        background: linear-gradient(100deg,#ffffff0b,#f2b9dc10);
-        box-shadow: 0 12px 30px #08050d28;
-      }
-      .device-item {
-        transition: transform .32s cubic-bezier(.16,1,.3,1), background .32s ease,
-                    border-color .32s ease, box-shadow .32s ease;
-      }
-      .device-item:hover {
-        transform: translateY(-3px);
-        background: #f2b9dc0c;
-        border-color: #f2b9dc38;
-        box-shadow: 0 9px 22px #08050d30, inset 0 1px #ffffff12;
-      }
-      .avatar-frame:hover {
-        transform: translateY(-4px) rotate(-1deg);
-        box-shadow: 0 0 0 8px #f2b9dc12, 0 22px 48px #08050d88, 0 0 28px #f2b9dc22;
-      }
-      .site-version {
-        transition: color .3s ease, border-color .3s ease, background .3s ease,
-                    transform .3s cubic-bezier(.16,1,.3,1);
-      }
-      .site-version:hover {
-        color: #f9dced;
-        border-color: #f2b9dc38;
-        background: #f2b9dc0d;
-        transform: translateY(-2px);
-      }
-      .brand-mark { transition: transform .38s cubic-bezier(.16,1,.3,1), background .38s ease, box-shadow .38s ease; }
-      .brand:hover .brand-mark { transform: rotate(-8deg) scale(1.08); }
-      .menu-toggle:active, .avatar-frame:active,
-      md-outlined-button.social-link:active, md-filled-button.back:active {
-        transition-duration: .12s;
-      }
-      a, button, md-outlined-button, md-filled-button, md-filled-tonal-button {
-        -webkit-tap-highlight-color: transparent;
-      }
-    }
-    @media (max-width: 560px) {
-      body::before, body::after { width: 260px; height: 260px; filter: blur(68px); }
-      .topbar { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-      .card { backdrop-filter: none; -webkit-backdrop-filter: none; }
-      body { padding: 92px 14px 28px; }
-      .topbar { width: calc(100% - 24px); padding: 7px 7px 7px 10px; }
-      .card { padding: 27px 21px; border-radius: 27px; }
-      .profile { grid-template-columns: 82px minmax(0,1fr); gap: 17px; }
-      .avatar-frame { width: 82px; border-radius: 25px; }
-      .settings-panel { top: 72px; right: 12px; }
-      .avatar { border-radius: 21px; }
-      h1 { font-size: clamp(2.2rem, 11vw, 3.2rem); }
-      .handle { font-size: .86rem; }
-      .intro { margin: 29px 0 32px; padding: 17px 18px; font-size: .94rem; }
-      .links { grid-template-columns: 1fr; gap: 10px; }
-      .device-info { gap: 9px; padding: 12px; border-radius: 19px; }
-      .device-item { gap: 8px; padding: 9px 7px; border-radius: 13px; }
-      .device-item md-icon { width: 30px; height: 30px; padding: 6px; font-size: 18px; }
-      .device-value { font-size: .73rem; }
-      .device-label { font-size: .57rem; }
-      md-outlined-button.social-link { --md-outlined-button-container-height: 61px; }
-    }
-    /* Extra-smooth desktop pointer interactions. */
-    @media (any-hover: hover) and (any-pointer: fine) {
-      .menu-toggle, .brand, .brand-mark, .sakura-toggle,
-      .setting-select, .back, md-outlined-button.social-link,
-      .avatar-frame, .device-item, .site-version, .card {
-        transition-duration: .48s;
-        transition-timing-function: cubic-bezier(.16,1,.3,1);
-      }
-      md-outlined-button.social-link:hover {
-        transform: translateY(-5px) scale(1.012);
-        box-shadow: 0 16px 34px #08050d50, 0 0 18px #f2b9dc12;
-      }
-      .menu-toggle:hover { transform: rotate(90deg) scale(1.06); }
-      .setting-select:hover { border-color: #f2b9dc65; background: #211b2c; }
-      .back:hover { transform: translateY(-4px) scale(1.008); }
-    }
-    /* Touch devices get a clear, quick press response without sticky hover states. */
-    @media (hover: none), (pointer: coarse) {
-      .menu-toggle, .sakura-toggle, .setting-select,
-      md-outlined-button.social-link, md-filled-button.back,
-      .avatar-frame {
-        -webkit-tap-highlight-color: transparent;
-        touch-action: manipulation;
-      }
-      .menu-toggle, .sakura-toggle, .setting-select,
-      md-outlined-button.social-link, md-filled-button.back,
-      .avatar-frame {
-        transition: transform .22s cubic-bezier(.2,.8,.2,1),
-                    background-color .25s ease, box-shadow .25s ease,
-                    border-color .25s ease;
-      }
-      .menu-toggle:active, .sakura-toggle:active,
-      md-outlined-button.social-link:active, md-filled-button.back:active,
-      .avatar-frame:active {
-        transform: scale(.965);
-        filter: brightness(1.12);
-      }
-      .setting-select:active { border-color: #f2b9dc80; }
-      .settings-panel { transition-duration: .3s; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
-      body::before, body::after, .card::before { animation: none !important; }
-      #sakura-layer { display: none !important; }
-      .typed::after { animation: none; }
-    }
-  
-    /* v1.1.2 — refined surfaces, balanced tablet menu and fluid interactions */
-    :root { --ease: cubic-bezier(.22,1,.36,1); --pink:#f3c1e1; --lavender:#cbbcf7; }
-    .topbar {
-      border-color:#f5d9f022;
-      background:linear-gradient(115deg,#211a2be8,#171421e8 68%,#241b30e8);
-      box-shadow:0 14px 44px #05040a66,inset 0 1px #ffffff18;
-      transition:width .5s var(--ease),padding .4s var(--ease),border-color .4s,box-shadow .4s;
-    }
-    .card {
-      border-color:#f3c1e126;
-      background:radial-gradient(ellipse at 88% 3%,#d9a5d51c,transparent 36%),
-        radial-gradient(ellipse at 4% 100%,#8973cb12,transparent 34%),
-        linear-gradient(145deg,#241e31f7,#171521fa 72%);
-      box-shadow:0 30px 90px #05040a99,inset 0 1px #ffffff20,0 0 60px #d89bc414;
-      transition:transform .6s var(--ease),border-color .45s,box-shadow .6s var(--ease);
-    }
-    .card:hover { border-color:#f3c1e145; box-shadow:0 36px 100px #05040ab0,inset 0 1px #ffffff24,0 0 68px #d89bc41c; }
-    .intro {
-      border-color:#f2b9dc19;
-      background:linear-gradient(110deg,#ffffff09,#f2b9dc0c 58%,#cdbbf508);
-      box-shadow:inset 0 1px #ffffff0a;
-      transition:transform .45s var(--ease),border-color .35s,background .35s,box-shadow .45s var(--ease);
-    }
-    .settings-panel {
-      width:min(276px,calc(100vw - 28px)); padding:17px;
-      border-color:#f2b9dc30;
-      background:linear-gradient(145deg,#282033f7,#191622f8);
-      box-shadow:0 24px 65px #030208b8,inset 0 1px #ffffff16;
-      transform:translateY(-10px) scale(.975); transform-origin:top right;
-      transition:opacity .3s ease,transform .45s var(--ease),visibility .3s;
-    }
-    .setting-select { min-height:42px; transition:border-color .3s,background .3s,box-shadow .3s; }
-    .setting-select:focus-visible { border-color:#f2b9dc9c; box-shadow:0 0 0 3px #f2b9dc18; }
-    .menu-toggle {
-      border-color:#f2b9dc28; background:linear-gradient(145deg,#f2b9dc12,#ffffff06);
-      transition:transform .42s var(--ease),background .35s,box-shadow .35s;
-    }
-    .menu-toggle:hover { background:#f2b9dc1c; box-shadow:0 0 24px #f2b9dc20; }
-    md-outlined-button.social-link {
-      --md-outlined-button-container-height:64px;
-      border:1px solid #ffffff0a; background:linear-gradient(115deg,#ffffff08,#f2b9dc04);
-      box-shadow:inset 0 1px #ffffff0b;
-      transition:transform .4s var(--ease),background .35s,border-color .35s,box-shadow .4s var(--ease);
-    }
-    md-outlined-button.social-link:hover {
-      transform:translateY(-4px) scale(1.012);
-      background:linear-gradient(115deg,#f2b9dc15,#cdbbf50c);
-      border-color:#f2b9dc60;
-      box-shadow:0 14px 30px #08050d48,inset 0 1px #ffffff14,0 0 22px #f2b9dc10;
-    }
-    .device-info { border-color:#f2b9dc1c; background:linear-gradient(135deg,#ffffff0a,#f2b9dc0c 55%,#cdbbf50a); }
-    .device-item { transition:transform .36s var(--ease),border-color .3s,background .3s,box-shadow .36s var(--ease); }
-    .time-value { font-variant-numeric:tabular-nums; letter-spacing:.02em; }
-    .date-value { font-size:.76rem; line-height:1.35; }
-    .site-version { justify-self:end; }
-    @media (min-width:561px) and (max-width:899px) {
-      body { padding:96px 22px 36px; }
-      .topbar { width:min(calc(100% - 44px),760px); padding:7px 9px 7px 13px; }
-      .layout { width:min(100%,700px); }
-      .card { padding:40px clamp(30px,6vw,50px); border-radius:32px; }
-      .profile { grid-template-columns:104px minmax(0,1fr); gap:22px; }
-      .avatar-frame { width:104px; }
-      h1 { font-size:clamp(3rem,7vw,4rem); }
-      .intro { margin:31px 0 34px; padding:19px 22px; }
-      .links { gap:11px; }
-      md-outlined-button.social-link { --md-outlined-button-container-height:60px; }
-      .settings-panel {
-        top:76px; right:max(22px,calc((100vw - 760px)/2)); width:260px;
-        max-height:min(70vh,500px); overflow-y:auto; padding:15px; border-radius:19px;
-      }
-      .setting-label { margin:9px 0 6px; }
-      .setting-hint { margin:8px 0 10px; }
-      .menu-sakura { padding-top:9px; }
-      .device-info { gap:9px; padding:12px; }
-      .device-item { padding:9px 8px; }
-    }
-    @media (min-width:900px) {
-      body { padding:104px 30px 40px; }
-      .layout { width:min(100%,790px); }
-      .card { padding:52px 60px; border-radius:38px; }
-      .profile { grid-template-columns:124px minmax(0,1fr); gap:28px; }
-      .avatar-frame { width:124px; }
-      h1 { font-size:clamp(3.8rem,5.4vw,4.65rem); }
-      .intro { margin:37px 0 38px; }
-      .topbar { width:min(calc(100% - 60px),920px); }
-      .settings-panel { top:78px; right:max(30px,calc((100vw - 920px)/2)); width:272px; }
-      .links { gap:13px; }
-    }
-    @media (max-width:560px) {
-      .settings-panel { width:min(286px,calc(100vw - 24px)); max-height:calc(100dvh - 90px); overflow-y:auto; padding:15px; }
-      .menu-toggle { width:42px; height:42px; }
-    }
-    @media (hover:hover) and (pointer:fine) {
-      .intro:hover { transform:translateY(-2px); border-color:#f2b9dc30; box-shadow:0 12px 28px #08050d28; }
-      .device-item:hover { transform:translateY(-2px); border-color:#f2b9dc38; background:#f2b9dc0c; }
-      .menu-toggle:hover { transform:rotate(90deg) scale(1.04); }
-      .back:hover { transform:translateY(-3px) scale(1.006); }
-    }
-    @media (prefers-reduced-motion:reduce) {
-      .card,.topbar,.settings-panel,.intro,.device-item,md-outlined-button.social-link,.back,.menu-toggle { transition-duration:.01ms!important; }
-    }
-
-  
-    /* ===== v1.1.8 visual refresh ===== */
-    :root {
-      --ease: cubic-bezier(.16,1,.3,1);
-      --pink: #f4c5e3;
-      --lavender: #d0c2fb;
-    }
-    body {
-      background:
-        radial-gradient(ellipse at 50% 12%, #33243c45, transparent 48%),
-        #100e18;
-    }
-    .topbar {
-      width: min(calc(100% - 40px), 860px);
-      padding: 8px 9px 8px 14px;
-      border: 1px solid #f2c7e526;
-      background: linear-gradient(110deg, #282033eF, #171421ed 62%, #211a2deF);
-      box-shadow: 0 16px 46px #05040a70, inset 0 1px #ffffff1b;
-      transition: width .5s var(--ease), padding .4s var(--ease), transform .4s var(--ease), box-shadow .4s ease;
-    }
-    .brand { letter-spacing: -.035em; }
-    .brand-mark {
-      border-radius: 13px;
-      background: linear-gradient(145deg, #f2b9dc20, #cdbbf50d);
-    }
-    .card {
-      border: 1px solid #f4c5e32b;
-      border-radius: 36px;
-      background:
-        radial-gradient(ellipse at 86% 0%, #e0a7d51c, transparent 36%),
-        radial-gradient(ellipse at 0% 100%, #8b75cb13, transparent 35%),
-        linear-gradient(145deg, #252033fa, #171521fc 70%);
-      box-shadow: 0 34px 100px #05040aa8, inset 0 1px #ffffff20, 0 0 70px #d89bc416;
-      transition: border-color .5s ease, box-shadow .65s var(--ease), transform .65s var(--ease);
-    }
-    .card::before {
-      opacity: .78;
-      animation-duration: 24s;
-    }
-    .profile { gap: 28px; }
-    .avatar-frame {
-      box-shadow: 0 0 0 7px #f2b9dc12, 0 20px 48px #08050d80, 0 0 32px #dca7e020;
-      transition: border-radius .9s var(--ease), background .6s ease, box-shadow .55s var(--ease), transform .5s var(--ease);
-    }
-    .eyebrow { letter-spacing: .22em; }
-    h1 { text-shadow: 0 8px 38px #f2b9dc1c; }
-    .intro {
-      border: 1px solid #f2b9dc1c;
-      border-radius: 22px;
-      background: linear-gradient(110deg, #ffffff0a, #f2b9dc0d 58%, #cdbbf509);
-      box-shadow: inset 0 1px #ffffff0c, 0 12px 32px #08050d14;
-      transition: transform .48s var(--ease), border-color .4s ease, box-shadow .48s var(--ease);
-    }
-    .section-head { color: #e2d3e9; }
-    md-outlined-button.social-link {
-      --md-outlined-button-container-height: 64px;
-      --md-outlined-button-container-shape: 18px;
-      border: 1px solid #ffffff12;
-      border-radius: 18px;
-      background: linear-gradient(120deg, #ffffff09, #f2b9dc05);
-      box-shadow: inset 0 1px #ffffff0d;
-      transition: transform .42s var(--ease), background .38s ease, border-color .38s ease, box-shadow .45s var(--ease);
-    }
-    md-outlined-button.social-link:hover {
-      transform: translateY(-4px) scale(1.012);
-      border-color: #f2b9dc68;
-      background: linear-gradient(120deg, #f2b9dc17, #cdbbf510);
-      box-shadow: 0 15px 32px #08050d50, inset 0 1px #ffffff18, 0 0 22px #f2b9dc12;
-    }
-    .device-info {
-      border: 1px solid #f2b9dc22;
-      background: linear-gradient(135deg, #ffffff0b, #f2b9dc0d 55%, #cdbbf509);
-      box-shadow: inset 0 1px #ffffff0d, 0 14px 34px #08050d20;
-    }
-    .device-item {
-      border-color: #ffffff14;
-      background: linear-gradient(145deg, #100e184d, #ffffff04);
-      transition: transform .38s var(--ease), border-color .35s ease, background .35s ease, box-shadow .4s var(--ease);
-    }
-    .time-value { font-size: .9rem; font-variant-numeric: tabular-nums; letter-spacing: .045em; }
-    .date-value { font-size: .74rem; line-height: 1.45; }
-    .site-version {
-      border-color: #f2b9dc20;
-      color: #d3bfd4;
-      background: #f2b9dc09;
-    }
-    .back {
-      box-shadow: 0 12px 32px #dba8df30, inset 0 1px #ffffff42;
-      transition: transform .42s var(--ease), box-shadow .42s var(--ease), filter .35s ease;
-    }
-
-    /* Appearance menu: small, tidy and anchored to the top bar. */
-    .settings-panel {
-      width: 268px;
-      max-height: min(72vh, 540px);
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      padding: 16px;
-      border: 1px solid #f2b9dc38;
-      border-radius: 21px;
-      background: linear-gradient(150deg, #292236f7, #191622fa 78%);
-      box-shadow: 0 24px 70px #030208c2, inset 0 1px #ffffff1a;
-      transform: translateY(-9px) scale(.975);
-      transform-origin: top right;
-      transition: opacity .28s ease, transform .42s var(--ease), visibility .28s;
-      scrollbar-width: thin;
-      scrollbar-color: #80658a transparent;
-    }
-    .settings-title { margin-bottom: 11px; font-size: .94rem; }
-    .setting-label { margin: 10px 0 6px; font-size: .7rem; }
-    .setting-select {
-      min-height: 40px;
-      padding: 10px 12px;
-      border-radius: 11px;
-      border-color: #ffffff20;
-      background: #171421;
-      transition: border-color .3s ease, background .3s ease, box-shadow .3s ease;
-    }
-    .setting-hint { margin: 9px 0 11px; font-size: .69rem; }
-    .menu-sakura { padding-top: 10px; }
-    .menu-sakura .sakura-toggle {
-      --md-filled-tonal-button-container-height: 40px;
-    }
-    .menu-toggle {
-      border-color: #f2b9dc30;
-      background: linear-gradient(145deg, #f2b9dc16, #ffffff07);
-      transition: transform .42s var(--ease), background .35s ease, box-shadow .35s ease;
-    }
-    .menu-toggle md-icon { transition: transform .35s var(--ease); }
-
-    @media (min-width: 561px) and (max-width: 899px) {
-      body { padding: 94px 22px 34px; }
-      .topbar { width: min(calc(100% - 44px), 740px); }
-      .layout { width: min(100%, 680px); }
-      .card { padding: 38px clamp(28px, 5.5vw, 46px); border-radius: 32px; }
-      .profile { grid-template-columns: 100px minmax(0,1fr); gap: 21px; }
-      .avatar-frame { width: 100px; }
-      h1 { font-size: clamp(2.9rem, 6.7vw, 3.8rem); }
-      .intro { margin: 30px 0 33px; padding: 18px 20px; }
-      .links { gap: 10px; }
-      md-outlined-button.social-link { --md-outlined-button-container-height: 58px; }
-      .settings-panel {
-        top: 74px;
-        right: max(22px, calc((100vw - 740px)/2));
-        width: 250px;
-        max-height: min(66vh, 440px);
-        padding: 14px;
-        border-radius: 18px;
-      }
-      .setting-label { margin: 8px 0 5px; }
-      .setting-hint { margin: 7px 0 9px; }
-      .device-info { gap: 8px; padding: 11px; }
-      .device-item { gap: 8px; padding: 8px 7px; }
-      .device-item md-icon { width: 30px; height: 30px; }
-      .device-value { font-size: .75rem; }
-    }
-    @media (min-width: 900px) {
-      body { padding: 104px 28px 42px; }
-      .topbar { width: min(calc(100% - 56px), 900px); }
-      .layout { width: min(100%, 800px); }
-      .card { padding: 54px 62px; border-radius: 38px; }
-      .profile { grid-template-columns: 126px minmax(0,1fr); gap: 29px; }
-      .avatar-frame { width: 126px; }
-      h1 { font-size: clamp(3.8rem, 5.2vw, 4.6rem); }
-      .settings-panel {
-        top: 78px;
-        right: max(28px, calc((100vw - 900px)/2));
-        width: 258px;
-        max-height: min(68vh, 490px);
-      }
-      .links { gap: 13px; }
-    }
-    @media (max-width: 560px) {
-      .settings-panel {
-        top: 72px;
-        right: 12px;
-        width: min(278px, calc(100vw - 24px));
-        max-height: calc(100dvh - 86px);
-        padding: 14px;
-        border-radius: 18px;
-      }
-      .menu-toggle { width: 42px; height: 42px; }
-      .card { border-radius: 27px; }
-      .device-info { gap: 8px; }
-      .date-value { font-size: .68rem; }
-    }
-    @media (any-hover: hover) and (any-pointer: fine) {
-      .card:hover { border-color: #f4c5e34d; box-shadow: 0 38px 110px #05040ab5, inset 0 1px #ffffff24, 0 0 74px #d89bc41d; }
-      .intro:hover { transform: translateY(-2px); border-color: #f2b9dc38; box-shadow: 0 14px 30px #08050d2e; }
-      .device-item:hover { transform: translateY(-2px); border-color: #f2b9dc40; background: #f2b9dc0e; box-shadow: 0 8px 20px #08050d30; }
-      .menu-toggle:hover { transform: rotate(90deg) scale(1.045); box-shadow: 0 0 25px #f2b9dc24; }
-      .setting-select:hover { border-color: #f2b9dc70; background: #211b2c; }
-      .back:hover { transform: translateY(-3px) scale(1.006); }
-    }
-    @media (hover: none), (pointer: coarse) {
-      .menu-toggle, .setting-select, .sakura-toggle,
-      md-outlined-button.social-link, md-filled-button.back, .avatar-frame {
-        touch-action: manipulation;
-        -webkit-tap-highlight-color: transparent;
-      }
-      .menu-toggle:active, .setting-select:active,
-      .sakura-toggle:active, md-outlined-button.social-link:active,
-      md-filled-button.back:active, .avatar-frame:active {
-        transform: scale(.975);
-        filter: brightness(1.08);
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .topbar, .card, .settings-panel, .intro, .device-item,
-      .menu-toggle, .setting-select, .back, md-outlined-button.social-link {
-        transition-duration: .01ms !important;
-      }
-    }
-
-  
-    /* v1.1.8 visual refresh: refined desktop menu + pointer-following ambient light */
-    .topbar {
-      width: min(100% - 48px, 1040px);
-      padding: 9px 10px 9px 16px;
-      border-color: #e9c8f02b;
-      background: linear-gradient(115deg, #241b31df, #171421e8 72%);
-      box-shadow: 0 16px 54px #05030b70, inset 0 1px #ffffff1b, 0 0 34px #dca7e00b;
-      backdrop-filter: blur(24px) saturate(145%);
-      -webkit-backdrop-filter: blur(24px) saturate(145%);
-    }
-    .brand { gap: 12px; letter-spacing: -.035em; }
-    .brand-mark {
-      width: 38px; height: 38px; border-radius: 14px;
-      background: linear-gradient(145deg,#f2b9dc20,#cdbbf510);
-      box-shadow: inset 0 1px #ffffff22, 0 5px 22px #08050d55, 0 0 22px #f2b9dc10;
-    }
-    .menu-toggle {
-      width: 46px; height: 46px; border-radius: 16px;
-      border-color: #f2b9dc36;
-      background: linear-gradient(145deg,#f2b9dc17,#cdbbf50a);
-      box-shadow: inset 0 1px #ffffff1b, 0 5px 18px #05030b40;
-      transition: transform .55s cubic-bezier(.16,1,.3,1), background .35s, border-color .35s, box-shadow .35s;
-    }
-    .menu-toggle:hover {
-      transform: rotate(90deg) scale(1.045);
-      border-color: #f2b9dc88;
-      background: linear-gradient(145deg,#f2b9dc30,#cdbbf51c);
-      box-shadow: 0 0 0 5px #f2b9dc0c, 0 8px 28px #08050d55, 0 0 26px #f2b9dc2b;
-    }
-    .menu-toggle:active { transform: rotate(90deg) scale(.94); }
-    .settings-panel {
-      top: 88px;
-      right: max(24px, calc((100vw - 1040px)/2));
-      width: min(372px, calc(100vw - 36px));
-      max-height: min( min(760px, calc(100dvh - 112px)), 760px);
-      overflow: auto;
-      padding: 22px;
-      border: 1px solid #f2b9dc38;
-      border-radius: 28px;
-      background:
-        radial-gradient(ellipse at 100% 0%, #cdbbf51c, transparent 42%),
-        radial-gradient(ellipse at 0% 100%, #f2b9dc12, transparent 45%),
-        linear-gradient(145deg, #292136f7, #171421f5 76%);
-      box-shadow: 0 30px 90px #030208b8, 0 0 0 1px #ffffff08, 0 0 48px #cdbbf514, inset 0 1px #ffffff20;
-      backdrop-filter: blur(30px) saturate(155%);
-      -webkit-backdrop-filter: blur(30px) saturate(155%);
-      transform-origin: top right;
-      transform: translate3d(0,-14px,0) scale(.94);
-      clip-path: inset(0 round 28px);
-      transition: opacity .34s ease, transform .58s cubic-bezier(.16,1,.3,1), visibility .34s;
-      scrollbar-width: thin;
-      scrollbar-color: #9b83cf66 transparent;
-    }
-    .settings-panel::before {
-      content: ""; position: absolute; inset: 0 18px auto; height: 1px;
-      background: linear-gradient(90deg,transparent,#f8d8edaa,#cdbbf588,transparent);
-      pointer-events: none;
-    }
-    .settings-panel.open { transform: translate3d(0,0,0) scale(1); }
-    .settings-title {
-      display: flex; align-items: center; gap: 11px;
-      margin: 0 0 5px; font-size: 1.18rem; letter-spacing: -.035em;
-    }
-    .settings-title::before {
-      content: "tune"; font: 22px "Material Symbols Rounded";
-      display: grid; place-items: center; width: 40px; height: 40px;
-      color: #ffe0f1; border: 1px solid #f2b9dc38; border-radius: 14px;
-      background: linear-gradient(145deg,#f2b9dc25,#cdbbf51a);
-      box-shadow: inset 0 1px #ffffff18, 0 7px 20px #08050d30;
-    }
-    .settings-subtitle {
-      margin: 0 0 18px 51px; color: #a99ab9;
-      font-size: .58rem; font-weight: 800; letter-spacing: .17em;
-    }
-    .setting-label {
-      margin: 17px 0 8px; color: #e0d2e9;
-      font-size: .72rem; letter-spacing: .055em;
-    }
-    .setting-select {
-      min-height: 48px; padding: 12px 15px;
-      border: 1px solid #ffffff20; border-radius: 15px;
-      background: linear-gradient(120deg,#171421ed,#211b2cf2);
-      box-shadow: inset 0 1px #ffffff0b, 0 5px 16px #08050d20;
-      transition: border-color .3s, background .3s, box-shadow .3s, transform .3s;
-      cursor: pointer;
-    }
-    .setting-select:hover, .setting-select:focus {
-      border-color: #f2b9dc88; background: #241d30;
-      box-shadow: 0 0 0 4px #f2b9dc0d, 0 8px 22px #08050d30;
-    }
-    .setting-select:focus-visible { outline: 2px solid #f2b9dc88; outline-offset: 3px; }
-    .setting-hint {
-      margin: 14px 0 17px; padding: 12px 13px;
-      border: 1px solid #ffffff12; border-radius: 14px;
-      background: #ffffff06; color: #b8aabd; font-size: .7rem;
-    }
-    .menu-sakura {
-      padding-top: 16px; border-top: 1px solid #ffffff18;
-    }
-    .menu-sakura .setting-label { margin: 0 0 10px; }
-    .menu-sakura .sakura-toggle {
-      min-height: 50px; border-radius: 15px;
-      box-shadow: inset 0 1px #ffffff15, 0 8px 24px #08050d30;
-    }
-    .cursor-glow {
-      position: fixed; z-index: 0; inset: 0 auto auto 0;
-      width: 520px; height: 520px; border-radius: 50%;
-      pointer-events: none; opacity: 0;
-      background: radial-gradient(circle, #dca7e018 0%, #b99be00c 28%, transparent 68%);
-      transform: translate3d(-50%,-50%,0);
-      transition: opacity .45s ease;
-      will-change: transform;
-      mix-blend-mode: screen;
-    }
-    body.pointer-active .cursor-glow { opacity: 1; }
-    .card { transition: border-color .45s ease, box-shadow .55s ease, transform .55s cubic-bezier(.16,1,.3,1); }
-    .card:hover { transform: translateY(-2px); }
-    .intro, .device-info, .device-item, .bottom-note { transition: border-color .4s, background .4s, box-shadow .4s, transform .5s cubic-bezier(.16,1,.3,1); }
-    .intro:hover { border-color: #f2b9dc2d; background: linear-gradient(100deg,#ffffff0b,#f2b9dc0d); }
-    .settings-panel :focus-visible { outline-color: #f2b9dc; }
-    @media (any-hover: hover) and (any-pointer: fine) {
-      body { cursor: default; }
-      .settings-panel { width: 390px; padding: 25px; }
-      .settings-panel.open { animation: menu-arrive .62s cubic-bezier(.16,1,.3,1) both; }
-      @keyframes menu-arrive {
-        0% { filter: blur(5px); }
-        100% { filter: blur(0); }
-      }
-      .cursor-glow { display: block; }
-    }
-    @media (any-hover: none) {
-      .cursor-glow { display: none; }
-    }
-    @media (any-hover: hover) and (any-pointer: fine) {
-      .cursor-glow { display: block; }
-    }
-    @media (max-width: 560px) {
-      .topbar { width: calc(100% - 24px); padding: 7px 8px 7px 12px; }
-      .menu-toggle { width: 43px; height: 43px; border-radius: 15px; }
-      .settings-panel {
-        top: 76px; right: 12px; width: min(360px,calc(100vw - 24px));
-        max-height: calc(100dvh - 92px); padding: 19px; border-radius: 23px;
-        transform-origin: top right;
-      }
-      .settings-title::before { width: 36px; height: 36px; border-radius: 12px; }
-      .settings-subtitle { margin-left: 47px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .cursor-glow { display: none !important; }
-      .settings-panel, .menu-toggle, .setting-select, .card { transition-duration: .01ms !important; }
-    }
-
-  
-    .eyebrow.greeting-change { animation: greeting-in .55s cubic-bezier(.16,1,.3,1) both; }
-    @keyframes greeting-in {
-      from { opacity: .25; transform: translateY(5px); filter: blur(3px); }
-      to { opacity: 1; transform: translateY(0); filter: blur(0); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .eyebrow.greeting-change { animation: none !important; }
-    }
-
-
-    /* v1.1.8 — scroll progress + interactive clock format */
-    .scroll-progress {
-      position: fixed; z-index: 90; inset: 0 auto auto 0;
-      width: 100%; height: 3px; pointer-events: none;
-      transform: scaleX(0); transform-origin: left center;
-      background: linear-gradient(90deg, #f4c5e3, #d0c2fb, #a9dce6);
-      box-shadow: 0 0 12px #f2b9dc88, 0 0 24px #cdbbf544;
-      will-change: transform;
-    }
-    #time-toggle { cursor: pointer; outline: none; }
-    #time-toggle:focus-visible {
-      border-color: #f2b9dcaa;
-      box-shadow: 0 0 0 3px #f2b9dc22, inset 0 1px #ffffff12;
-    }
-    #time-toggle .device-value::after {
-      content: " · tap to switch";
-      color: #bba8c4; font-size: .66em; font-weight: 500;
-    }
-    @media (any-hover: hover) and (any-pointer: fine) {
-      #time-toggle:hover {
-        transform: translateY(-3px); border-color: #f2b9dc55;
-        background: #f2b9dc12; box-shadow: 0 9px 22px #08050d30, inset 0 1px #ffffff12;
-      }
-    }
-    @media (prefers-reduced-motion: reduce) { .scroll-progress { box-shadow: none; } }
-
-    /* v1.2.3 — support external mouse pointers on tablets */
-    /* v1.2.2 — four lightweight interaction details */
-    @keyframes avatar-aura {
-      0%, 100% { box-shadow: 0 0 0 6px #f2b9dc0c, 0 14px 34px #08050d66, 0 0 18px #f2b9dc18; }
-      50% { box-shadow: 0 0 0 10px #f2b9dc12, 0 16px 38px #08050d70, 0 0 34px #cdbbf544; }
-    }
-    .avatar-frame { animation: avatar-in 1s .18s var(--ease) both, avatar-aura 4.8s 1.2s ease-in-out infinite; }
-    .social-link { position: relative; overflow: hidden; isolation: isolate; }
-    .social-link::after {
-      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-      opacity: 0; background: radial-gradient(220px circle at var(--spot-x,50%) var(--spot-y,50%), #f2b9dc22, transparent 72%);
-      transition: opacity .28s ease;
-    }
-    .social-link.spot-active::after { opacity: 1; }
-    .social-ripple {
-      position: absolute; z-index: 2; width: 18px; height: 18px; border-radius: 50%;
-      pointer-events: none; background: #f2b9dc35; border: 1px solid #f8d5ed66;
-      transform: translate(-50%,-50%) scale(.15); opacity: .8;
-      animation: social-ripple-out .62s cubic-bezier(.16,1,.3,1) forwards;
-    }
-    @keyframes social-ripple-out {
-      to { transform: translate(-50%,-50%) scale(9); opacity: 0; }
-    }
-    .reveal-on-scroll {
-      opacity: 0; transform: translateY(18px) scale(.99);
-      transition: opacity .75s cubic-bezier(.16,1,.3,1), transform .75s cubic-bezier(.16,1,.3,1);
-      transition-delay: var(--reveal-delay, 0ms);
-    }
-    .reveal-on-scroll.is-revealed { opacity: 1; transform: none; }
-    @media (prefers-reduced-motion: reduce) {
-      .avatar-frame { animation: avatar-in 1ms both !important; }
-      .social-ripple { display: none !important; }
-      .reveal-on-scroll { opacity: 1 !important; transform: none !important; transition: none !important; }
-      .social-link::after { display: none; }
-    }
- 
-    /* v1.2.6 — interaction polish: six lightweight effects */
-    @media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
-      /* 1. Soft border bloom on the profile card. */
-      .card:hover {
-        border-color: #f2b9dc55;
-        box-shadow: 0 34px 92px #05040a9c, inset 0 1px #ffffff24, 0 0 42px #d89bc41d;
-      }
-      /* 2. Gentle avatar frame highlight. */
-      .avatar-frame:hover {
-        box-shadow: 0 0 0 8px #f2b9dc18, 0 18px 42px #08050d70, 0 0 28px #dca7e04a;
-      }
-      /* 3. Tiny social icon tilt, only on hover. */
-      md-outlined-button.social-link:hover md-icon {
-        transform: translateY(-2px) rotate(-7deg);
-        transition: transform .32s cubic-bezier(.16,1,.3,1);
-      }
-      /* 4. Section title underline reveal. */
-      .section-head { position: relative; }
-      .section-head::before {
-        content: ""; position: absolute; left: 0; bottom: -7px; width: 34px; height: 2px;
-        border-radius: 2px; background: linear-gradient(90deg,#f2b9dc,#cdbbf5);
-        transform: scaleX(.55); transform-origin: left; opacity: .55;
-        transition: transform .42s cubic-bezier(.16,1,.3,1), opacity .3s ease;
-      }
-      .section-head:hover::before { transform: scaleX(1.8); opacity: 1; }
-      /* 5. Gentle device tile lift. */
-      .device-item:hover { transform: translateY(-3px); border-color: #f2b9dc42; }
-      /* 6. Smooth spring-like return button feedback. */
-      .back:active { transform: scale(.975); filter: brightness(1.04); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .card-sheen { animation: none !important; }
-      .section-head::before { transition: none !important; }
-    }
-
-    /* v1.2.8 — stable mobile topbar: no glow/flicker at scroll boundaries */
-    @media (hover: none), (pointer: coarse) {
-      .topbar,
-      .topbar.mobile-compact {
-        width: calc(100% - 24px) !important;
-        box-shadow: 0 12px 32px #05040a55, inset 0 1px #ffffff12 !important;
-        transition: padding .28s cubic-bezier(.16,1,.3,1), background .28s ease !important;
-      }
-      .topbar.mobile-compact {
-        padding-top: 6px !important;
-        padding-bottom: 6px !important;
-        background: #1b1725f2 !important;
-      }
-      .menu-toggle,
-      .menu-toggle:active {
-        box-shadow: none !important;
-        filter: none !important;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100d19">
+<meta name="description" content="About Me — programeieimc. Social links, projects, and more.">
+<link rel="canonical" href="https://programeieixp.github.io/about-programeiei/">
+<link rel="icon" type="image/png" href="profile.png">
+<link rel="apple-touch-icon" href="profile.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="programeieimc">
+<meta property="og:url" content="https://programeieixp.github.io/about-programeiei/">
+<meta property="og:title" content="programeieimc — About Me">
+<meta property="og:description" content="Social links, projects, and more from programeieimc.">
+<meta property="og:image" content="https://programeieixp.github.io/about-programeiei/profile.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>programeieimc — About Me</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Nunito:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&family=Prompt:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Kanit:wght@400;500;600;700;800&family=Rubik:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Raleway:wght@400;500;600;700;800&family=Comfortaa:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Ubuntu:wght@400;500;600;700&family=Fira+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#100d19;--panel:#191524;--panel2:#211b2d;--text:#faf5fc;--muted:#b9adc5;--pink:#f4b9dc;--lilac:#cbbaf5;--line:#ffffff16;--font:"DM Sans",sans-serif;--display:"Space Grotesk",sans-serif;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+html{min-height:100%;scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;min-height:100vh;overflow-x:hidden;background:var(--bg);color:var(--text);font-family:var(--font);-webkit-tap-highlight-color:transparent}
+body::before,body::after{content:"";position:fixed;z-index:-2;width:42vw;height:42vw;min-width:260px;min-height:260px;border-radius:50%;filter:blur(100px);opacity:.18;pointer-events:none;animation:ambient 24s ease-in-out infinite alternate;transform:translateZ(0)}
+body::before{top:-20vw;left:-18vw;background:#b45d9b}
+body::after{right:-20vw;bottom:-24vw;background:#6858bd;animation-delay:-11s}
+@keyframes ambient{to{transform:translate3d(8vw,5vh,0) scale(1.12)}}
+a{color:inherit;text-decoration:none}
+button,select{font:inherit}
+button{color:inherit}
+::selection{background:#f4b9dc55;color:white}
+.scroll-progress{position:fixed;z-index:100;top:0;left:0;width:100%;height:3px;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--pink),var(--lilac));box-shadow:0 0 14px #f4b9dc80;pointer-events:none}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;background-image:radial-gradient(#fff .6px,transparent .6px);background-size:6px 6px}
+.cursor-glow{position:fixed;z-index:0;top:0;left:0;width:520px;height:520px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,#e9b4e018,transparent 68%);transition:opacity .3s;will-change:transform}
+body.pointer-active .cursor-glow{opacity:1}
+.topbar{position:fixed;z-index:50;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(920px,calc(100% - 30px));min-height:62px;padding:8px 10px 8px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #ffffff1c;border-radius:22px;background:#1b1726dc;box-shadow:0 12px 38px #05030b66,inset 0 1px #ffffff13;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);animation:drop-in .8s var(--ease) both}
+@keyframes drop-in{from{opacity:0;transform:translate(-50%,-18px)}to{opacity:1;transform:translate(-50%,0)}}
+.brand{display:flex;align-items:center;gap:11px;min-height:42px;padding:3px 12px 3px 3px;border-radius:15px;font:700 .95rem var(--display);letter-spacing:-.03em;transition:background .25s,transform .25s var(--ease)}
+.brand:hover{background:#f4b9dc10;transform:translateY(-1px)}
+.brand-mark{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;border:1px solid #f4b9dc55;background:linear-gradient(145deg,#f4b9dc25,#cbbaf510);color:var(--pink);font-size:19px;box-shadow:inset 0 1px #ffffff20}
+.menu-toggle{width:43px;height:43px;border:1px solid #ffffff20;border-radius:14px;background:#ffffff08;display:grid;place-items:center;cursor:pointer;font-size:21px;color:var(--pink);transition:transform .3s var(--ease),background .25s,border-color .25s}
+.menu-toggle:hover{transform:rotate(7deg);background:#f4b9dc14;border-color:#f4b9dc55}
+.settings-panel{position:fixed;z-index:60;top:86px;right:max(15px,calc((100vw - 920px)/2));width:min(330px,calc(100vw - 30px));padding:20px;border:1px solid #ffffff20;border-radius:23px;background:#201a2cf5;box-shadow:0 24px 70px #05030bcc;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);opacity:0;visibility:hidden;transform:translateY(-9px) scale(.98);transform-origin:top right;transition:opacity .22s ease,transform .3s var(--ease),visibility .22s}
+.settings-panel.open{opacity:1;visibility:visible;transform:none}
+.settings-title{margin:0;font:700 1.1rem var(--display)}
+.settings-subtitle{margin:5px 0 18px;color:#a99bb7;font-size:.65rem;font-weight:800;letter-spacing:.16em}
+.setting-label{display:block;margin:14px 0 7px;color:#c9bed2;font-size:.76rem;font-weight:700}
+.setting-select{width:100%;padding:12px 13px;border:1px solid #ffffff20;border-radius:12px;background:#15111f;color:var(--text);outline:none}
+.setting-select:focus{border-color:var(--pink);box-shadow:0 0 0 3px #f4b9dc18}
+.setting-hint{margin:12px 0 16px;color:#a99bb7;font-size:.72rem;line-height:1.55}
+.menu-sakura{padding-top:14px;border-top:1px solid var(--line)}
+.sakura-toggle{width:100%;min-height:45px;border:1px solid #f4b9dc35;border-radius:13px;background:#f4b9dc12;color:#ffe1f0;font-weight:700;cursor:pointer;transition:background .25s,transform .25s,border-color .25s}
+.sakura-toggle:hover{transform:translateY(-2px);background:#f4b9dc20}
+.sakura-toggle[aria-pressed=true]{background:var(--pink);color:#42283c;border-color:var(--pink)}
+.page{width:min(790px,calc(100% - 30px));margin:0 auto;padding:116px 0 45px}
+.card{position:relative;isolation:isolate;overflow:hidden;padding:clamp(25px,6vw,58px);border:1px solid #ffffff1b;border-radius:32px;background:radial-gradient(ellipse at 95% 0%,#c58bb31c,transparent 36%),linear-gradient(145deg,#211b2df5,#171421fa 72%);box-shadow:0 28px 85px #05030b88,inset 0 1px #ffffff19;animation:card-in .9s .08s var(--ease) both;transition:border-color .35s,box-shadow .35s}
+@keyframes card-in{from{opacity:0;transform:translateY(22px) scale(.99)}to{opacity:1;transform:none}}
+.card::before{content:"";position:absolute;z-index:-1;top:-235px;right:-140px;width:340px;height:340px;border:1px solid #f4b9dc25;border-radius:50%;box-shadow:0 0 0 28px #f4b9dc08,0 0 0 62px #cbbaf506;animation:orbit 22s ease-in-out infinite alternate;pointer-events:none}
+@keyframes orbit{to{transform:translate(-25px,22px) rotate(18deg)}}
+.card::after{content:"";position:absolute;z-index:-1;bottom:-190px;left:-175px;width:270px;height:270px;border-radius:50%;background:#a66ab0;filter:blur(90px);opacity:.16;pointer-events:none}
+.card:hover{border-color:#f4b9dc35;box-shadow:0 32px 95px #05030b99,inset 0 1px #ffffff20}
+.profile{display:grid;grid-template-columns:116px minmax(0,1fr);align-items:center;gap:25px}
+.avatar-frame{position:relative;display:block;width:116px;aspect-ratio:1;padding:4px;border:0;border-radius:30px;background:linear-gradient(145deg,var(--pink),#9880d2);box-shadow:0 0 0 7px #f4b9dc0d,0 18px 42px #08050d70;cursor:pointer;overflow:hidden;transition:border-radius .65s var(--ease),transform .35s var(--ease),box-shadow .4s}
+.avatar-frame:focus-visible,.handle-copy:focus-visible,.menu-toggle:focus-visible{outline:2px solid white;outline-offset:4px}
+.avatar{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:24px;transition:border-radius .65s var(--ease),filter .35s}
+.avatar-frame:hover .avatar{filter:brightness(1.07)}
+.avatar-frame:active{transform:scale(.97)}
+.avatar-frame[data-style=orbit]{border-radius:50%;background:conic-gradient(from 30deg,var(--pink),#9880d2,#a8d8df,var(--pink))}
+.avatar-frame[data-style=orbit] .avatar{border-radius:50%}
+.avatar-frame[data-style=soft]{border-radius:25px;background:linear-gradient(135deg,#f8d5e9,#cbbaf5,#a9dce6)}
+.avatar-frame[data-style=minimal]{border-radius:20px;padding:3px;background:linear-gradient(145deg,#fff9,#ffffff16)}
+.avatar-frame[data-style=hexagon]{border-radius:24%/14%}
+.avatar-frame[data-style=diamond]{border-radius:30% 12%}
+.avatar-frame[data-style=octagon]{border-radius:27%}
+.avatar-frame[data-style=squircle]{border-radius:36%}
+.avatar-frame[data-style=star]{border-radius:38% 18%}
+.avatar-frame[data-style=ticket]{border-radius:12px 30px}
+.avatar-frame[data-style=leaf]{border-radius:50% 18%}
+.eyebrow{margin:0 0 9px;color:var(--pink);font-size:.7rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.eyebrow.typing::after,.typed::after{content:"";display:inline-block;width:2px;height:.85em;margin-left:4px;vertical-align:-.06em;background:var(--pink);animation:blink .8s steps(1,end) infinite}
+@keyframes blink{50%{opacity:0}}
+h1{margin:0;font:700 clamp(2.55rem,8vw,4.6rem)/.98 var(--display);letter-spacing:-.075em;text-shadow:0 8px 35px #f4b9dc13}
+.title-dot{color:var(--pink)}
+.handle{margin:12px 0 0;color:var(--muted);font-size:.94rem}
+.handle-copy{display:inline-flex;align-items:center;gap:8px;padding:3px 0;border:0;background:none;color:inherit;cursor:pointer}
+.copy-icon{font-size:.8rem;opacity:.65;transition:opacity .2s,color .2s}
+.handle-copy:hover .copy-icon{opacity:1;color:var(--pink)}
+.intro{margin:38px 0 39px;padding:21px 23px;border:1px solid #ffffff13;border-radius:19px;background:linear-gradient(100deg,#ffffff08,#f4b9dc08);color:#ded3e4;font-size:1rem;line-height:1.8}
+.intro strong{color:#fff0f8}
+.section-head{display:flex;align-items:center;gap:14px;margin:0 0 17px;color:#c9bed2;font-size:.7rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase}
+.section-head::after{content:"";height:1px;flex:1;background:var(--line)}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.social-link{position:relative;isolation:isolate;overflow:hidden;min-height:66px;padding:0 18px;display:flex;align-items:center;gap:13px;border:1px solid #ffffff20;border-radius:17px;background:#ffffff05;color:#f6eff9;font-weight:700;font-size:.94rem;transition:transform .28s var(--ease),background .28s,border-color .28s,box-shadow .28s}
+.social-link::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(180px circle at var(--spot-x,50%) var(--spot-y,50%),#f4b9dc18,transparent 70%);opacity:0;transition:opacity .25s}
+.social-link:hover{transform:translateY(-4px);background:#f4b9dc0b;border-color:#f4b9dc65;box-shadow:0 12px 28px #08050d45}
+.social-link:hover::before,.social-link.spot-active::before{opacity:1}
+.social-link:active{transform:scale(.975)}
+.social-icon{width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;border:1px solid #f4b9dc22;border-radius:11px;background:#f4b9dc0c;color:var(--pink);font-size:17px}
+.device-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:34px}
+.device-item{min-width:0;min-height:68px;padding:13px 14px;display:flex;align-items:center;gap:12px;border:1px solid #ffffff12;border-radius:15px;background:#100e1838;transition:background .25s,border-color .25s,transform .25s}
+.device-item:hover{transform:translateY(-2px);border-color:#f4b9dc35;background:#f4b9dc09}
+.device-icon{width:32px;height:32px;display:grid;place-items:center;flex:0 0 auto;border-radius:10px;background:#cbbaf512;color:var(--lilac);font-size:16px}
+.device-copy{min-width:0;display:grid;gap:3px}
+.device-label{color:#a99db4;font-size:.66rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.device-value{overflow:hidden;color:#f4edf8;font-size:.84rem;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+.site-version{grid-column:1/-1;padding-top:5px;text-align:center;color:#93869e;font-size:.69rem;letter-spacing:.06em}
+.back{width:100%;min-height:52px;margin-top:23px;display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid #f4b9dc35;border-radius:15px;background:linear-gradient(100deg,#f4b9dc1b,#cbbaf514);color:#ffe7f3;font-weight:700;transition:transform .28s var(--ease),background .25s,border-color .25s}
+.back:hover{transform:translateY(-3px);background:linear-gradient(100deg,#f4b9dc2b,#cbbaf522);border-color:#f4b9dc70}
+.bottom-note{padding:22px 0 0;text-align:center;color:#93869e;font-size:.75rem}
+.back-to-top{position:fixed;z-index:30;right:max(18px,calc((100vw - 850px)/2));bottom:max(18px,env(safe-area-inset-bottom));width:46px;height:46px;border:1px solid #ffffff24;border-radius:15px;background:#211b2deF;color:var(--pink);font-size:21px;box-shadow:0 10px 30px #05030b70;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .3s var(--ease),visibility .25s;cursor:pointer}
+.back-to-top.visible{opacity:1;visibility:visible;transform:none}
+.copy-toast{position:fixed;z-index:80;left:50%;bottom:24px;transform:translate(-50%,14px);padding:12px 17px;display:flex;align-items:center;gap:9px;border:1px solid #ffffff20;border-radius:14px;background:#211b2df5;box-shadow:0 14px 40px #05030b88;color:#f7eaf4;font-size:.83rem;font-weight:700;opacity:0;visibility:hidden;transition:opacity .2s,transform .3s var(--ease),visibility .2s}
+.copy-toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#sakura-layer,.season-layer{position:fixed;inset:0;z-index:20;overflow:hidden;pointer-events:none}
+.sakura-petal,.season-particle{position:absolute;top:-35px;left:var(--left);color:var(--particle-color,var(--pink));font-size:var(--size,15px);opacity:.75;animation:fall var(--duration,9s) linear forwards;will-change:transform}
+.sakura-petal{width:var(--width,9px);height:var(--height,14px);border-radius:100% 0 100% 0;background:linear-gradient(145deg,#ffe5f3,#d98dbd);opacity:var(--petal-opacity,.65)}
+@keyframes fall{to{transform:translate3d(var(--drift,30px),110vh,0) rotate(var(--spin,180deg));opacity:0}}
+.loader{position:fixed;z-index:120;inset:0;display:grid;place-items:center;background:#100d19;opacity:1;visibility:visible;transition:opacity .65s var(--ease),visibility .65s}
+.loader.out{opacity:0;visibility:hidden;pointer-events:none}
+.loader-inner{display:grid;justify-items:center;gap:17px}
+.loader-avatar{width:82px;height:82px;object-fit:cover;border-radius:25px;padding:3px;background:linear-gradient(145deg,var(--pink),var(--lilac));box-shadow:0 0 0 8px #f4b9dc0c,0 12px 38px #0008;animation:loader-float 1.8s ease-in-out infinite}
+@keyframes loader-float{50%{transform:translateY(-6px)}}
+.loader-line{width:110px;height:3px;border-radius:10px;background:#ffffff12;overflow:hidden}
+.loader-line::after{content:"";display:block;width:42%;height:100%;border-radius:10px;background:linear-gradient(90deg,var(--pink),var(--lilac));animation:loading 1.15s ease-in-out infinite}
+@keyframes loading{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
+.loader-welcome{color:#d7c8df;font:600 .83rem var(--display);letter-spacing:.08em;opacity:0;transform:translateY(5px);transition:opacity .35s,transform .35s}
+.loader-welcome.show{opacity:1;transform:none}
+.reveal{opacity:0;transform:translateY(13px);transition:opacity .65s var(--ease),transform .65s var(--ease);transition-delay:var(--delay,0ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.card-sheen{position:absolute;inset:-60% -100%;z-index:2;pointer-events:none;background:linear-gradient(110deg,transparent 43%,#ffffff07 50%,transparent 57%);transform:translateX(-35%);animation:sheen 11s ease-in-out infinite}
+@keyframes sheen{0%,65%{transform:translateX(-35%)}85%,100%{transform:translateX(35%)}}
+.tap-ripple{position:absolute;width:18px;height:18px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#f8d9ec75,#d6c4fa30 48%,transparent 72%);transform:translate(-50%,-50%) scale(0);animation:ripple .65s var(--ease) forwards}
+@keyframes ripple{to{opacity:0;transform:translate(-50%,-50%) scale(8)}}
+.card.mobile-tap-glow{animation:tap-glow .65s ease-out}
+@keyframes tap-glow{45%{box-shadow:0 28px 85px #05030b88,inset 0 1px #fff2,0 0 55px #f4b9dc55}}
+.avatar-frame.mobile-avatar-aura{animation:avatar-aura .7s var(--ease)}
+@keyframes avatar-aura{45%{box-shadow:0 0 0 12px #f4b9dc25,0 0 34px #dca7e080}}
+.social-link.mobile-icon-pop .social-icon{animation:icon-pop .48s var(--ease)}
+@keyframes icon-pop{42%{transform:scale(1.2) rotate(-8deg)}72%{transform:scale(.95) rotate(4deg)}}
+.section-head.mobile-heading-pulse::after{animation:heading-pulse .55s ease}
+@keyframes heading-pulse{45%{opacity:.4;transform:scaleX(.35);transform-origin:left}}
+.device-item.mobile-tile-shine{animation:tile-shine .58s ease}
+@keyframes tile-shine{40%{background:linear-gradient(110deg,#f4b9dc20,#cbbaf51c,#100e1838);border-color:#f4b9dc65}}
+@media(min-width:900px){.card{transform:perspective(1400px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transform-style:preserve-3d;transition:transform .22s ease,border-color .35s,box-shadow .35s}.card.tilt-active{will-change:transform}}
+@media(max-width:600px){.page{padding-top:102px}.topbar{min-height:58px;border-radius:19px}.card{border-radius:25px;padding:25px 20px}.profile{grid-template-columns:84px minmax(0,1fr);gap:16px}.avatar-frame{width:84px;border-radius:23px}.avatar{border-radius:18px}h1{font-size:clamp(2.2rem,10vw,3.3rem)}.handle{font-size:.82rem}.intro{margin:29px 0 31px;padding:17px 18px;font-size:.92rem}.links{gap:9px}.social-link{min-height:59px;padding:0 12px;gap:9px;font-size:.84rem;border-radius:15px}.social-icon{width:30px;height:30px;font-size:15px}.device-info{gap:8px;margin-top:27px}.device-item{min-height:64px;padding:10px;gap:8px}.device-icon{width:29px;height:29px}.device-value{font-size:.77rem}.device-label{font-size:.59rem}.settings-panel{top:80px}.bottom-note{padding-bottom:10px}}
+@media(max-width:370px){.profile{grid-template-columns:72px minmax(0,1fr);gap:13px}.avatar-frame{width:72px}.social-link{padding:0 9px;font-size:.78rem}.device-item{padding:8px}.device-value{font-size:.7rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.cursor-glow,.card-sheen{display:none!important}.reveal{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
-  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
-  <div class="loader" id="loader" role="status" aria-label="Loading">
-    <div class="loader-inner">
-      <img class="loader-avatar" id="loader-avatar" src="profile.png" alt="" width="88" height="88" decoding="async" fetchpriority="high">
-      <div class="loader-line" aria-hidden="true"></div>
-      <div class="loader-welcome" id="loader-welcome" aria-live="polite">Welcome!</div>
-    </div>
-  </div>
-  <header class="topbar">
-    <a class="brand" href="./" aria-label="Refresh page" title="Refresh page">
-      <span class="brand-mark"><md-icon>person</md-icon></span>
-      <span>programeieimc</span>
-    </a>
-    <div style="display:flex;align-items:center;gap:8px">
-      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open appearance settings" aria-expanded="false"><md-icon>menu</md-icon></button>
-    </div>
-  </header>
-  <div id="sakura-layer" aria-hidden="true"></div>
-  <aside class="settings-panel" id="settings-panel" aria-label="Appearance settings">
-    <h2 class="settings-title">Appearance</h2>
-    <p class="settings-subtitle">PERSONALIZE YOUR SPACE</p>
-    <label class="setting-label" for="font-choice">Font</label>
-    <select class="setting-select" id="font-choice">
-      <optgroup label="Modern">
-        <option value="DM Sans">DM Sans</option>
-        <option value="Inter">Inter</option>
-        <option value="Manrope">Manrope</option>
-        <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
-        <option value="Space Grotesk">Space Grotesk</option>
-        <option value="Outfit">Outfit</option>
-        <option value="Rubik">Rubik</option>
-        <option value="Fira Sans">Fira Sans</option>
-        <option value="IBM Plex Sans">IBM Plex Sans</option>
-        <option value="Ubuntu">Ubuntu</option>
-      </optgroup>
-      <optgroup label="Rounded & Cute">
-        <option value="Nunito">Nunito</option>
-        <option value="Comfortaa">Comfortaa</option>
-        <option value="Quicksand">Quicksand</option>
-        <option value="Poppins">Poppins</option>
-      </optgroup>
-      <optgroup label="Display & Thai">
-        <option value="Raleway">Raleway</option>
-        <option value="Lora">Lora</option>
-        <option value="Playfair Display">Playfair Display</option>
-        <option value="Prompt">Prompt</option>
-        <option value="Kanit">Kanit</option>
-      </optgroup>
-    </select>
-    <label class="setting-label" for="frame-choice">Profile shape</label>
-    <select class="setting-select" id="frame-choice">
-      <optgroup label="Classic">
-        <option value="classic">Rounded square</option>
-        <option value="orbit">Circle</option>
-        <option value="soft">Pastel rounded</option>
-        <option value="minimal">Minimal square</option>
-      </optgroup>
-      <optgroup label="Geometric">
-        <option value="hexagon">Hexagon</option>
-        <option value="diamond">Diamond</option>
-        <option value="octagon">Octagon</option>
-        <option value="squircle">Squircle</option>
-      </optgroup>
-      <optgroup label="Playful">
-        <option value="star">Star</option>
-        <option value="ticket">Ticket</option>
-        <option value="leaf">Leaf</option>
-      </optgroup>
-    </select>
-    <p class="setting-hint">Choose a font and profile shape. You can also tap your profile picture to cycle through shapes.</p>
-    <div class="menu-sakura">
-      <span class="setting-label">Sakura effect</span>
-      <md-filled-tonal-button class="sakura-toggle" id="sakura-toggle" aria-pressed="false" aria-label="Enable Sakura">
-        <md-icon slot="icon">local_florist</md-icon><span id="sakura-label">Sakura</span>
-      </md-filled-tonal-button>
-    </div>
-  </aside>
-  <main class="layout page">
-    <section class="card" aria-labelledby="title">
-      <header class="profile">
-        <button class="avatar-frame" id="avatar-frame" type="button" data-style="classic" aria-label="Change profile frame"><img class="avatar" src="profile.png" alt="Profile picture" width="112" height="112" decoding="async" fetchpriority="high"></button>
-        <div>
-          <p class="eyebrow">Hello, there</p>
-          <h1 id="title"><span id="typed-title" class="typed"></span><span class="title-dot">.</span></h1>
-          <p class="handle"><button class="handle-copy" id="handle-copy" type="button" aria-label="Copy username @programeieimc" title="Copy username"><span id="typed-handle" class="typed"></span><md-icon aria-hidden="true">content_copy</md-icon></button></p>
-        </div>
-      </header>
-      <p class="intro">Hi! I'm <strong>programeieimc</strong>.</p>
-      <h2 class="section-head">Links</h2>
-      <nav class="links" aria-label="Social links">
-        <md-outlined-button class="social-link" href="https://discord.com/oauth2/authorize?client_id=1580147955304898728&amp;scope=applications.commands%20bot&amp;permissions=8" target="_blank" rel="noopener noreferrer"><md-icon slot="icon">auto_awesome</md-icon>Yume</md-outlined-button>
-        <md-outlined-button class="social-link" href="https://www.tiktok.com/@programeieimc" target="_blank" rel="noopener noreferrer"><md-icon slot="icon">music_note</md-icon>TikTok</md-outlined-button>
-        <md-outlined-button class="social-link" href="https://m.youtube.com/channel/UC6HnwdLbbO0nq5Hthsd0y-Q" target="_blank" rel="noopener noreferrer"><md-icon slot="icon">smart_display</md-icon>YouTube</md-outlined-button>
-        <md-outlined-button class="social-link" href="https://hpdn.app/programxp" target="_blank" rel="noopener noreferrer"><md-icon slot="icon">public</md-icon>HPDN</md-outlined-button>
-        <md-outlined-button class="social-link" href="https://easydonate.app/programeiei" target="_blank" rel="noopener noreferrer"><md-icon slot="icon">favorite</md-icon>EasyDonate</md-outlined-button>
-      </nav>
-      <div class="device-info" aria-label="Detected device information">
-        <div class="device-item">
-          <md-icon id="device-icon">devices</md-icon>
-          <div class="device-copy"><span class="device-label">Device</span><span class="device-value" id="device-type">Detecting…</span></div>
-        </div>
-        <div class="device-item">
-          <md-icon id="platform-icon">computer</md-icon>
-          <div class="device-copy"><span class="device-label">Platform</span><span class="device-value" id="platform-name">Detecting…</span></div>
-        </div>
-        
-        <div class="device-item" id="time-toggle" role="button" tabindex="0" aria-label="Switch clock to 12-hour format" title="Tap to switch between 24-hour and 12-hour time">
-          <md-icon>schedule</md-icon>
-          <div class="device-copy"><span class="device-label">Local time</span><span class="device-value time-value" id="local-time">--:--:--</span></div>
-        </div>
-        <div class="device-item">
-          <md-icon>calendar_month</md-icon>
-          <div class="device-copy"><span class="device-label">Date</span><span class="device-value date-value" id="local-date">Loading…</span></div>
-        </div>
-        <div class="site-version">Website version · v1.2.8</div>
-      </div>
-      <md-filled-button class="back" href="https://linktr.ee/ProgrameieiMc"><md-icon slot="icon">arrow_back</md-icon>Go back to Linktree</md-filled-button>
-    </section>
-    <div class="bottom-note">© <span id="year"></span> programeieimc</div>
-  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top"><md-icon>keyboard_arrow_up</md-icon></button>
-  <div class="copy-toast" id="copy-toast" role="status" aria-live="polite"><md-icon>check_circle</md-icon><span>Username copied!</span></div>
-  </main>
-  <script>
-    const loader = document.getElementById("loader");
-    const title = document.getElementById("typed-title");
-    const handle = document.getElementById("typed-handle");
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    // Seasonal appearance follows the visitor's local calendar date.
-    const seasonalLayer = document.getElementById("sakura-layer");
-    const profileImages = [document.querySelector(".avatar"), document.getElementById("loader-avatar")];
-    let seasonTimer = null;
-    function getSeason(date = new Date()) {
-      const month = date.getMonth() + 1, day = date.getDate();
-      if (month === 12 && day >= 25 && day <= 28) return "christmas";
-      if ((month === 12 && day === 30) || (month === 12 && day === 31) || (month === 1 && day === 1)) return "newyear";
-      if (month === 10 && day === 31) return "halloween";
-      return "normal";
-    }
-    function makeSeasonParticle(season) {
-      if (document.hidden || seasonalLayer.childElementCount >= (season === "christmas" ? 24 : 12)) return;
-      const particle = document.createElement("span");
-      particle.className = "season-particle";
-      const symbols = season === "christmas" ? ["❄","✦","❅"] : season === "halloween" ? ["✦","·","🦇"] : ["✦","★","✨"];
-      particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-      particle.style.setProperty("--left", (Math.random() * 100) + "vw");
-      particle.style.setProperty("--size", (season === "christmas" ? 10 + Math.random() * 12 : 12 + Math.random() * 10) + "px");
-      particle.style.setProperty("--duration", (season === "christmas" ? 8 + Math.random() * 5 : 7 + Math.random() * 4) + "s");
-      particle.style.setProperty("--drift", (Math.random() * 100 - 50) + "px");
-      particle.style.setProperty("--spin", (Math.random() * 240 - 120) + "deg");
-      particle.style.setProperty("--particle-color", season === "christmas" ? "#e8f7ff" : season === "halloween" ? "#ffb46e" : "#ffe6a3");
-      seasonalLayer.appendChild(particle);
-      particle.addEventListener("animationend", () => particle.remove(), { once:true });
-    }
-    function applySeason() {
-      const season = getSeason();
-      document.body.classList.remove("season-christmas","season-halloween","season-newyear");
-      if (season !== "normal") document.body.classList.add("season-" + season);
-      const avatarSrc = season === "christmas" ? "profile-cm.png" : "profile.png";
-      profileImages.forEach(img => {
-        if (img && !img.src.endsWith("/" + avatarSrc)) img.src = avatarSrc;
-      });
-      if (seasonTimer !== null) window.clearInterval(seasonTimer);
-      seasonTimer = null;
-      seasonalLayer.querySelectorAll(".season-particle").forEach(el => el.remove());
-      if (season !== "normal" && !reduced) {
-        makeSeasonParticle(season);
-        seasonTimer = window.setInterval(() => makeSeasonParticle(season), season === "christmas" ? 420 : 850);
-      }
-    }
-    applySeason();
-    window.setInterval(() => {
-      const nextSeason = getSeason();
-      const active = ["christmas","halloween","newyear"].find(name => document.body.classList.contains("season-" + name)) || "normal";
-      if (nextSeason !== active) applySeason();
-    }, 60000);
-    let revealed = false;
-    let typingStarted = false;
-
-    function startTyping() {
-      if (typingStarted) return;
-      typingStarted = true;
-
-      if (reduced) {
-        title.textContent = "About Me";
-        handle.textContent = "@programeieimc";
-        title.classList.remove("typed");
-        handle.classList.remove("typed");
-        return;
-      }
-
-      const type = (node, value, delay, done) => {
-        let i = 0;
-        node.textContent = "";
-        node.classList.add("typed");
-
-        const tick = () => {
-          node.textContent = value.slice(0, i);
-          i += 1;
-          if (i <= value.length) {
-            window.setTimeout(tick, delay);
-          } else {
-            node.classList.remove("typed");
-            if (done) window.setTimeout(done, 220);
-          }
-        };
-        tick();
-      };
-
-      type(title, "About Me", 105, () => type(handle, "@programeieimc", 76));
-    }
-
-    function reveal() {
-      if (revealed) return;
-      revealed = true;
-      const welcome = document.getElementById("loader-welcome");
-      welcome.classList.add("show");
-
-      window.setTimeout(() => {
-        document.body.classList.add("ready");
-        loader.classList.add("out");
-
-        // Start the text animation only after the loader begins leaving the screen.
-        window.setTimeout(startTyping, 520);
-        window.setTimeout(() => loader.remove(), 850);
-      }, 680);
-    }
-
-    window.addEventListener("load", () => window.setTimeout(reveal, 420), { once: true });
-    window.setTimeout(reveal, 4500);
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    function detectDevice() {
-      const ua = navigator.userAgent || "";
-      const platform = navigator.userAgentData?.platform || navigator.platform || "";
-      const mobileHint = navigator.userAgentData?.mobile;
-      const isTablet = /iPad|Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua));
-      const isMobile = mobileHint ?? (/Android|iPhone|iPod|Mobile/i.test(ua));
-      const device = isTablet ? "Tablet" : isMobile ? "Mobile" : "Desktop";
-      let os = "Unknown platform";
-      if (/Android/i.test(ua) || /Android/i.test(platform)) os = "Android";
-      else if (/iPhone|iPad|iPod/i.test(ua) || /iPhone|iPad|iPod/i.test(platform)) os = "iOS";
-      else if (/Win/i.test(platform) || /Windows/i.test(ua)) os = "Windows";
-      else if (/Mac/i.test(platform) || /Mac OS/i.test(ua)) os = "macOS";
-      else if (/Linux/i.test(platform) || /Linux/i.test(ua)) os = "Linux";
-      document.getElementById("device-type").textContent = device;
-      document.getElementById("platform-name").textContent = os;
-      document.getElementById("device-icon").textContent = device === "Desktop" ? "desktop_windows" : device === "Tablet" ? "tablet" : "smartphone";
-      document.getElementById("platform-icon").textContent = os === "Linux" ? "terminal" : os === "Android" || os === "iOS" ? "smartphone" : os === "macOS" ? "laptop_mac" : "computer";
-    }
-    detectDevice();
-
-    // Live clock and date use the visitor's own local timezone and Thai calendar format.
-    const timeNode = document.getElementById("local-time");
-    const dateNode = document.getElementById("local-date");
-    let use24Hour = true;
-    function formatLocalTime(date) {
-      return new Intl.DateTimeFormat("th-TH", {
-        hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: !use24Hour
-      }).format(date);
-    }
-    const dateFormatter = new Intl.DateTimeFormat("th-TH", {
-      weekday: "short", day: "numeric", month: "long", year: "numeric"
-    });
-    let activeGreeting = "";
-    let greetingTypingTimer = null;
-    function typeGreeting(node, value) {
-      if (greetingTypingTimer !== null) window.clearTimeout(greetingTypingTimer);
-      node.classList.remove("is-typing");
-      if (reduced) {
-        node.textContent = value;
-        return;
-      }
-      node.textContent = "";
-      node.classList.add("is-typing");
-      let index = 0;
-      const typeNext = () => {
-        node.textContent = value.slice(0, index + 1);
-        index += 1;
-        if (index < value.length) {
-          greetingTypingTimer = window.setTimeout(typeNext, 72);
-        } else {
-          greetingTypingTimer = window.setTimeout(() => {
-            node.classList.remove("is-typing");
-            greetingTypingTimer = null;
-          }, 650);
-        }
-      };
-      typeNext();
-    }
-    function updateLocalClock() {
-      const now = new Date();
-      const nextTime = formatLocalTime(now);
-      if (timeNode.textContent !== nextTime) {
-        timeNode.textContent = nextTime;
-        if (!reduced && timeNode.animate) timeNode.animate(
-          [{ opacity: .55, transform: "translateY(2px) scale(.985)" }, { opacity: 1, transform: "translateY(0) scale(1)" }],
-          { duration: 260, easing: "cubic-bezier(.16,1,.3,1)" }
-        );
-      }
-      dateNode.textContent = dateFormatter.format(now);
-      const hour = now.getHours();
-      const greeting = hour >= 5 && hour < 12 ? "Good morning"
-        : hour >= 12 && hour < 17 ? "Good afternoon"
-        : hour >= 17 && hour < 21 ? "Good evening"
-        : "Good night";
-      const eyebrow = document.querySelector(".eyebrow");
-      if (eyebrow && greeting !== activeGreeting) {
-        activeGreeting = greeting;
-        typeGreeting(eyebrow, greeting);
-      }
-    }
-    const timeToggle = document.getElementById("time-toggle");
-    function toggleClockFormat() {
-      use24Hour = !use24Hour;
-      timeToggle.setAttribute("aria-label", "Switch clock to " + (use24Hour ? "12-hour" : "24-hour") + " format");
-      timeToggle.title = use24Hour ? "24-hour clock · tap for 12-hour" : "12-hour clock · tap for 24-hour";
-      if (!reduced && timeNode.animate) {
-        timeNode.animate(
-          [{ opacity: .35, transform: "translateY(3px)" }, { opacity: 1, transform: "translateY(0)" }],
-          { duration: 320, easing: "cubic-bezier(.16,1,.3,1)" }
-        );
-      }
-      updateLocalClock();
-    }
-    timeToggle.addEventListener("click", toggleClockFormat);
-    timeToggle.addEventListener("keydown", event => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        toggleClockFormat();
-      }
-    });
-    updateLocalClock();
-    window.setInterval(updateLocalClock, 1000);
-
-    // Lightweight scroll progress indicator, updated at most once per frame.
-    const progressBar = document.getElementById("scroll-progress");
-    let progressFrame = 0;
-    function updateScrollProgress() {
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
-      progressBar.style.transform = "scaleX(" + Math.min(1, Math.max(0, progress)) + ")";
-      progressFrame = 0;
-    }
-    window.addEventListener("scroll", () => {
-      if (!progressFrame) progressFrame = window.requestAnimationFrame(updateScrollProgress);
-    }, { passive: true });
-    window.addEventListener("resize", updateScrollProgress, { passive: true });
-
-    updateScrollProgress();
-
-    // Floating return-to-top control; visibility updates are frame-throttled.
-    const topButton = document.getElementById("back-to-top");
-    let topButtonFrame = 0;
-    function updateTopButton() {
-      topButton.classList.toggle("visible", window.scrollY > 320);
-      topButtonFrame = 0;
-    }
-    window.addEventListener("scroll", () => {
-      if (!topButtonFrame) topButtonFrame = window.requestAnimationFrame(updateTopButton);
-    }, { passive: true });
-    topButton.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
-    });
-
-    // One-tap username copy with an accessible confirmation toast.
-    const copyHandle = document.getElementById("handle-copy");
-    const copyToast = document.getElementById("copy-toast");
-    let copyToastTimer = null;
-    copyHandle.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText("@programeieimc");
-        copyToast.classList.add("show");
-        if (copyToastTimer !== null) window.clearTimeout(copyToastTimer);
-        copyToastTimer = window.setTimeout(() => {
-          copyToast.classList.remove("show");
-          copyToastTimer = null;
-        }, 1900);
-      } catch {
-        copyToast.querySelector("span").textContent = "Copy unavailable in this browser";
-        copyToast.querySelector("md-icon").textContent = "info";
-        copyToast.classList.add("show");
-        if (copyToastTimer !== null) window.clearTimeout(copyToastTimer);
-        copyToastTimer = window.setTimeout(() => {
-          copyToast.classList.remove("show");
-          copyToast.querySelector("span").textContent = "Username copied!";
-          copyToast.querySelector("md-icon").textContent = "check_circle";
-          copyToastTimer = null;
-        }, 2200);
-      }
-    });
-
-
-    // Desktop card tilt follows the pointer with a small, frame-throttled angle.
-    const profileCard = document.querySelector(".card");
-    const tiltPointer = window.matchMedia("(any-hover: hover) and (any-pointer: fine)");
-    if (profileCard && tiltPointer.matches && !reduced) {
-      let tiltFrame = 0, tiltX = 0, tiltY = 0;
-      profileCard.addEventListener("pointermove", event => {
-        if (event.pointerType !== "mouse") return;
-        const rect = profileCard.getBoundingClientRect();
-        const px = (event.clientX - rect.left) / rect.width;
-        const py = (event.clientY - rect.top) / rect.height;
-        tiltX = (0.5 - py) * 2.2;
-        tiltY = (px - 0.5) * 2.8;
-        if (!tiltFrame) tiltFrame = window.requestAnimationFrame(() => {
-          profileCard.style.setProperty("--tilt-x", tiltX.toFixed(2) + "deg");
-          profileCard.style.setProperty("--tilt-y", tiltY.toFixed(2) + "deg");
-          profileCard.classList.add("tilt-active");
-          tiltFrame = 0;
-        });
-      }, { passive: true });
-      profileCard.addEventListener("pointerleave", () => {
-        profileCard.style.setProperty("--tilt-x", "0deg");
-        profileCard.style.setProperty("--tilt-y", "0deg");
-      });
-    }
-
-    // Add a slow, low-contrast sheen above the card background.
-    const sheenCard = document.querySelector(".card");
-    if (sheenCard && !reduced) {
-      const sheen = document.createElement("span");
-      sheen.className = "card-sheen";
-      sheen.setAttribute("aria-hidden", "true");
-      sheenCard.prepend(sheen);
-    }
-
-    // Magnetic social tiles: tiny mouse-only attraction, reset smoothly on exit.
-    const magneticTiles = document.querySelectorAll("md-outlined-button.social-link");
-    if (window.matchMedia("(any-hover: hover) and (any-pointer: fine)").matches && !reduced) {
-      magneticTiles.forEach(tile => {
-        tile.addEventListener("pointermove", event => {
-          if (event.pointerType !== "mouse") return;
-          const rect = tile.getBoundingClientRect();
-          const x = (event.clientX - rect.left) / rect.width - .5;
-          const y = (event.clientY - rect.top) / rect.height - .5;
-          tile.style.setProperty("--mag-x", (x * 5).toFixed(1) + "px");
-          tile.style.setProperty("--mag-y", (y * 4).toFixed(1) + "px");
-        }, { passive: true });
-        tile.addEventListener("pointerleave", () => {
-          tile.style.setProperty("--mag-x", "0px");
-          tile.style.setProperty("--mag-y", "0px");
-        });
-      });
-    }
-
-    // Brief glow pulse gives social links a tactile press response.
-    document.querySelectorAll("md-outlined-button.social-link").forEach(link => {
-      link.addEventListener("click", () => {
-        link.classList.remove("tap-feedback");
-        void link.offsetWidth;
-        link.classList.add("tap-feedback");
-      });
-      link.addEventListener("animationend", () => link.classList.remove("tap-feedback"));
-    });
-
-    const button = document.getElementById("sakura-toggle");
-    const sakuraLabel = document.getElementById("sakura-label");
-    const layer = document.getElementById("sakura-layer");
-    let timer = null;
-    let sakuraEnabled = false;
-    function petal() {
-      if (document.hidden || layer.childElementCount >= 10) return;
-      const el = document.createElement("span");
-      el.className = "sakura-petal";
-      el.setAttribute("aria-hidden", "true");
-      el.style.setProperty("--left", (Math.random() * 100) + "vw");
-      el.style.setProperty("--width", (7 + Math.random() * 5) + "px");
-      el.style.setProperty("--height", (10 + Math.random() * 7) + "px");
-      el.style.setProperty("--duration", (8.5 + Math.random() * 1.8) + "s");
-      el.style.setProperty("--drift", (Math.random() * 110 - 55) + "px");
-      el.style.setProperty("--spin", (Math.random() * 420 - 210) + "deg");
-      el.style.setProperty("--petal-opacity", (.48 + Math.random() * .25).toFixed(2));
-      layer.appendChild(el);
-      el.addEventListener("animationend", () => el.remove(), { once: true });
-    }
-    function stop() {
-      sakuraEnabled = false;
-      if (timer !== null) window.clearInterval(timer);
-      timer = null;
-      layer.replaceChildren();
-      button.setAttribute("aria-pressed", "false");
-      button.setAttribute("aria-label", "Enable Sakura");
-      sakuraLabel.textContent = "Sakura";
-      button.querySelector("md-icon").textContent = "local_florist";
-    }
-    button.addEventListener("click", () => {
-      if (sakuraEnabled) { stop(); return; }
-      sakuraEnabled = true;
-      button.setAttribute("aria-pressed", "true");
-      button.setAttribute("aria-label", "Disable Sakura");
-      sakuraLabel.textContent = "Sakura On";
-      button.querySelector("md-icon").textContent = "spa";
-      petal();
-      timer = window.setInterval(petal, 1050);
-    });
-
-
-    // Desktop-only cursor ambience: one lightweight animation frame at a time.
-    const cursorGlow = document.getElementById("cursor-glow");
-    const desktopPointer = window.matchMedia("(any-hover: hover) and (any-pointer: fine)");
-    if (cursorGlow && desktopPointer.matches && !reduced) {
-      let glowFrame = 0, glowX = -600, glowY = -600;
-      window.addEventListener("pointermove", event => {
-        // External Bluetooth/USB mice on tablets are exposed as mouse pointer events.
-        if (event.pointerType !== "mouse") return;
-        glowX = event.clientX;
-        glowY = event.clientY;
-        document.body.classList.add("pointer-active");
-        if (!glowFrame) {
-          glowFrame = window.requestAnimationFrame(() => {
-            cursorGlow.style.transform = `translate3d(${glowX - 260}px,${glowY - 260}px,0)`;
-            glowFrame = 0;
-          });
-        }
-      }, { passive: true });
-      const hidePointerGlow = () => document.body.classList.remove("pointer-active");
-      window.addEventListener("pointerout", event => {
-        if (event.pointerType === "mouse" && !event.relatedTarget) hidePointerGlow();
-      }, { passive: true });
-      window.addEventListener("blur", hidePointerGlow);
-      window.addEventListener("pointercancel", event => {
-        if (event.pointerType === "mouse") hidePointerGlow();
-      }, { passive: true });
-      document.addEventListener("visibilitychange", () => {
-        if (document.hidden) hidePointerGlow();
-      });
-    }
-
-
-    // Scroll reveal: content enters gently without delaying the initial profile.
-    const revealItems = document.querySelectorAll(".intro, .section-head, .links, .device-info, .bottom-note");
-    if (!reduced && "IntersectionObserver" in window) {
-      const revealObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-revealed");
-          observer.unobserve(entry.target);
-        });
-      }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
-      revealItems.forEach((item, index) => {
-        item.classList.add("reveal-on-scroll");
-        item.style.setProperty("--reveal-delay", Math.min(index % 3, 2) * 65 + "ms");
-        revealObserver.observe(item);
-      });
-    }
-
-    // Soft pointer spotlight on each social tile (desktop pointer only).
-    const socialTiles = document.querySelectorAll("md-outlined-button.social-link");
-    if (window.matchMedia("(any-hover: hover) and (any-pointer: fine)").matches && !reduced) {
-      socialTiles.forEach(tile => {
-        tile.addEventListener("pointermove", event => {
-          const rect = tile.getBoundingClientRect();
-          tile.style.setProperty("--spot-x", (event.clientX - rect.left) + "px");
-          tile.style.setProperty("--spot-y", (event.clientY - rect.top) + "px");
-          tile.classList.add("spot-active");
-        }, { passive: true });
-        tile.addEventListener("pointerleave", () => tile.classList.remove("spot-active"));
-      });
-    }
-
-    // Expanding ripple follows the exact click point on social tiles.
-    if (!reduced) socialTiles.forEach(tile => {
-      tile.addEventListener("pointerdown", event => {
-        if (event.pointerType === "mouse" && event.button !== 0) return;
-        const rect = tile.getBoundingClientRect();
-        const ripple = document.createElement("span");
-        ripple.className = "social-ripple";
-        ripple.setAttribute("aria-hidden", "true");
-        ripple.style.left = (event.clientX - rect.left) + "px";
-        ripple.style.top = (event.clientY - rect.top) + "px";
-        tile.appendChild(ripple);
-        ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
-      }, { passive: true });
-    });
-
-    const menuToggle = document.getElementById("menu-toggle");
-    const settingsPanel = document.getElementById("settings-panel");
-    const fontChoice = document.getElementById("font-choice");
-    const frameChoice = document.getElementById("frame-choice");
-
-    // Keyboard shortcuts: Ctrl/Cmd + K opens settings; Escape closes them.
-    document.addEventListener("keydown", event => {
-      const editing = event.target.closest("input, textarea, select, [contenteditable='true']");
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k" && !event.altKey) {
-        event.preventDefault();
-        const currentlyOpen = settingsPanel.classList.contains("open");
-        if (!currentlyOpen) {
-          settingsPanel.classList.add("open");
-          menuToggle.setAttribute("aria-expanded", "true");
-          menuToggle.setAttribute("aria-label", "Close appearance settings");
-          menuToggle.querySelector("md-icon").textContent = "close";
-          menuToggle.classList.add("shortcut-pulse");
-          window.setTimeout(() => menuToggle.classList.remove("shortcut-pulse"), 650);
-        }
-      } else if (event.key === "Escape" && settingsPanel.classList.contains("open")) {
-        settingsPanel.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open appearance settings");
-        menuToggle.querySelector("md-icon").textContent = "menu";
-        menuToggle.focus();
-      }
-    });
-
-
-    const avatarFrame = document.getElementById("avatar-frame");
-    // Touch-first enhancements: six new mobile-only details plus existing gestures.
-    const touchMode = window.matchMedia("(hover: none), (pointer: coarse)");
-    if (touchMode.matches) {
-      const mobileTopbar = document.querySelector(".topbar");
-      let compactFrame = 0;
-      let compactState = false;
-      const updateCompactBar = () => {
-        const y = Math.max(0, window.scrollY || 0);
-        // Hysteresis prevents the compact state flickering during touch overscroll.
-        if (!compactState && y > 90) compactState = true;
-        else if (compactState && y < 42) compactState = false;
-        if (mobileTopbar.classList.contains("mobile-compact") !== compactState) {
-          mobileTopbar.classList.toggle("mobile-compact", compactState);
-        }
-        compactFrame = 0;
-      };
-      window.addEventListener("scroll", () => {
-        if (!compactFrame) compactFrame = window.requestAnimationFrame(updateCompactBar);
-      }, { passive: true });
-      updateCompactBar();
-
-      if (!reduced) {
-        const pulseOnce = (element, className) => {
-          element.classList.remove(className);
-          void element.offsetWidth;
-          element.classList.add(className);
-        };
-        const card = document.querySelector(".card");
-        card.addEventListener("pointerdown", event => {
-          if (event.pointerType === "touch" && event.target === card) pulseOnce(card, "mobile-tap-glow");
-        }, { passive: true });
-        card.addEventListener("animationend", event => {
-          if (event.animationName === "mobile-card-glow") card.classList.remove("mobile-tap-glow");
-        });
-        avatarFrame.addEventListener("pointerdown", event => {
-          if (event.pointerType === "touch") pulseOnce(avatarFrame, "mobile-avatar-aura");
-        }, { passive: true });
-        avatarFrame.addEventListener("animationend", event => {
-          if (event.animationName === "mobile-avatar-aura") avatarFrame.classList.remove("mobile-avatar-aura");
-        });
-        document.querySelectorAll("md-outlined-button.social-link").forEach(tile => {
-          tile.addEventListener("pointerdown", event => {
-            if (event.pointerType === "touch") pulseOnce(tile, "mobile-icon-pop");
-          }, { passive: true });
-          tile.addEventListener("animationend", event => {
-            if (event.animationName === "mobile-icon-pop") tile.classList.remove("mobile-icon-pop");
-          });
-        });
-        document.querySelectorAll(".section-head").forEach(heading => {
-          heading.addEventListener("pointerdown", event => {
-            if (event.pointerType === "touch") pulseOnce(heading, "mobile-heading-pulse");
-          }, { passive: true });
-          heading.addEventListener("animationend", event => {
-            if (event.animationName === "mobile-heading-pulse") heading.classList.remove("mobile-heading-pulse");
-          });
-        });
-        document.querySelectorAll(".device-item").forEach(tile => {
-          tile.addEventListener("pointerdown", event => {
-            if (event.pointerType === "touch") pulseOnce(tile, "mobile-tile-shine");
-          }, { passive: true });
-          tile.addEventListener("animationend", event => {
-            if (event.animationName === "mobile-tile-shine") tile.classList.remove("mobile-tile-shine");
-          });
-        });
-      }
-    }
-    if (touchMode.matches && !reduced) {
-      const touchTargets = document.querySelectorAll(".menu-toggle, .sakura-toggle, .handle-copy, .back-to-top, md-filled-button.back, md-outlined-button.social-link");
-      touchTargets.forEach(target => {
-        target.addEventListener("pointerdown", event => {
-          if (event.pointerType !== "touch") return;
-          const rect = target.getBoundingClientRect();
-          const ripple = document.createElement("span");
-          ripple.className = "mobile-touch-ripple";
-          ripple.setAttribute("aria-hidden", "true");
-          ripple.style.left = (event.clientX - rect.left) + "px";
-          ripple.style.top = (event.clientY - rect.top) + "px";
-          const oldPosition = target.style.position;
-          const oldOverflow = target.style.overflow;
-          if (getComputedStyle(target).position === "static") target.style.position = "relative";
-          target.style.overflow = "hidden";
-          target.appendChild(ripple);
-          ripple.addEventListener("animationend", () => {
-            ripple.remove();
-            target.style.position = oldPosition;
-            target.style.overflow = oldOverflow;
-          }, { once: true });
-        }, { passive: true });
-      });
-
-      document.querySelectorAll(".device-item").forEach(item => {
-        item.addEventListener("pointerdown", event => {
-          if (event.pointerType !== "touch") return;
-          item.classList.remove("touch-pulse");
-          void item.offsetWidth;
-          item.classList.add("touch-pulse");
-        }, { passive: true });
-        item.addEventListener("animationend", () => item.classList.remove("touch-pulse"));
-      });
-
-      let swipeStartX = 0, swipeStartY = 0, swipeActive = false, suppressAvatarClick = false;
-      avatarFrame.addEventListener("pointerdown", event => {
-        if (event.pointerType !== "touch") return;
-        swipeStartX = event.clientX;
-        swipeStartY = event.clientY;
-        swipeActive = true;
-      }, { passive: true });
-      avatarFrame.addEventListener("pointerup", event => {
-        if (!swipeActive || event.pointerType !== "touch") return;
-        swipeActive = false;
-        const dx = event.clientX - swipeStartX;
-        const dy = event.clientY - swipeStartY;
-        if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
-        const direction = dx < 0 ? 1 : -1;
-        const current = frameStyles.indexOf(avatarFrame.dataset.style);
-        const next = frameStyles[(current + direction + frameStyles.length) % frameStyles.length];
-        setFrame(next);
-        frameChoice.value = next;
-        avatarFrame.classList.add("swipe-change");
-        window.setTimeout(() => avatarFrame.classList.remove("swipe-change"), 650);
-        suppressAvatarClick = true;
-        window.setTimeout(() => { suppressAvatarClick = false; }, 450);
-      }, { passive: true });
-      avatarFrame.addEventListener("pointercancel", () => { swipeActive = false; }, { passive: true });
-      avatarFrame.addEventListener("click", event => {
-        if (!suppressAvatarClick) return;
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        suppressAvatarClick = false;
-      }, true);
-    }
-    const frameStyles = ["classic", "orbit", "soft", "minimal", "hexagon", "diamond", "octagon", "squircle", "star", "ticket", "leaf"];
-    const fontStyles = ["DM Sans", "Space Grotesk", "Nunito", "Outfit", "Prompt", "Inter", "Manrope", "Plus Jakarta Sans", "Kanit", "Rubik", "Poppins", "Raleway", "Comfortaa", "Quicksand", "Ubuntu", "Fira Sans", "IBM Plex Sans", "Lora", "Playfair Display"];
-    function setFont(font) {
-      document.documentElement.style.setProperty("--site-font", '"' + font + '", sans-serif');
-      document.body.style.fontFamily = '"' + font + '", sans-serif';
-      document.querySelectorAll(".brand,.eyebrow,.handle,.intro,.section-head,.device-info,.bottom-note,.setting-select").forEach(el => el.style.fontFamily = '"' + font + '", sans-serif');
-      document.querySelectorAll("h1").forEach(el => el.style.fontFamily = '"' + font + '", sans-serif');
-      document.querySelectorAll("md-outlined-button.social-link").forEach(el => el.style.setProperty("--md-outlined-button-label-text-font", '"' + font + '", sans-serif'));
-      document.querySelectorAll("md-filled-button.back").forEach(el => el.style.setProperty("--md-filled-button-label-text-font", '"' + font + '", sans-serif'));
-      localStorage.setItem("about-font", font);
-    }
-    let frameAnimationTimer = null;
-    function setFrame(style) {
-      if (!frameStyles.includes(style)) return;
-      if (avatarFrame.dataset.style === style) return;
-      avatarFrame.classList.remove("is-changing");
-      void avatarFrame.offsetWidth;
-      avatarFrame.dataset.style = style;
-      avatarFrame.classList.add("is-changing");
-      if (frameAnimationTimer !== null) window.clearTimeout(frameAnimationTimer);
-      frameAnimationTimer = window.setTimeout(() => {
-        avatarFrame.classList.remove("is-changing");
-        frameAnimationTimer = null;
-      }, 560);
-      localStorage.setItem("about-frame", style);
-    }
-    const savedFont = localStorage.getItem("about-font") || "DM Sans";
-    const savedFrame = localStorage.getItem("about-frame") || "classic";
-    fontChoice.value = fontStyles.includes(savedFont) ? savedFont : "DM Sans";
-    setFont(fontChoice.value);
-    setFrame(frameStyles.includes(savedFrame) ? savedFrame : "classic");
-    frameChoice.value = avatarFrame.dataset.style;
-    fontChoice.addEventListener("change", () => setFont(fontChoice.value));
-    frameChoice.addEventListener("change", () => setFrame(frameChoice.value));
-    avatarFrame.addEventListener("click", () => {
-      const next = frameStyles[(frameStyles.indexOf(avatarFrame.dataset.style) + 1) % frameStyles.length];
-      setFrame(next);
-      frameChoice.value = next;
-    });
-    menuToggle.addEventListener("click", () => {
-      const open = settingsPanel.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(open));
-      menuToggle.setAttribute("aria-label", open ? "Close appearance settings" : "Open appearance settings");
-      menuToggle.querySelector("md-icon").textContent = open ? "close" : "menu";
-    });
-    document.addEventListener("click", event => {
-      if (!settingsPanel.contains(event.target) && !menuToggle.contains(event.target) && settingsPanel.classList.contains("open")) {
-        settingsPanel.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.querySelector("md-icon").textContent = "menu";
-      }
-    });
-  </script>
-</body>
-</html>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div><div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+<div class="loader" id="loader" role="status" aria-label="Loading"><div class="loader-inner"><img class="loader-avatar" id="loader-avatar" src="profile.png" alt="" width="82" height="82"><div class="loader-line"></div><div class="loader-welcome" id="loader-welcome">Welcome!</div></div></div>
+<header class="topbar"><a class="brand" href="./" aria-label="Refresh page" title="Refresh page"><span class="brand-mark">✦</span><span>programeieimc</span></a><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open appearance settings" aria-expanded="false">☰</button></header>
+<div id="sakura-layer" aria-hidden="true"></div>
+<aside class="settings-panel" id="settings-panel" aria-label="Appearance settings">
+<h2 class="settings-title">Appearance</h2><p class="settings-subtitle">PERSONALIZE YOUR SPACE</p>
+<label class="setting-label" for="font-choice">Font</label><select class="setting-select" id="font-choice">
+<optgroup label="Modern"><option>DM Sans</option><option>Inter</option><option>Manrope</option><option>Plus Jakarta Sans</option><option>Space Grotesk</option><option>Outfit</option><option>Rubik</option><option>Fira Sans</option><option>IBM Plex Sans</option><option>Ubuntu</option></optgroup>
+<optgroup label="Rounded & Cute"><option>Nunito</option><option>Comfortaa</option><option>Quicksand</option><option>Poppins</option></optgroup>
+<optgroup label="Display & Thai"><option>Raleway</option><option>Lora</option><option>Playfair Display</option><option>Prompt</option><option>Kanit</option></optgroup></select>
+<label class="setting-label" for="frame-choice">Profile shape</label><select class="setting-select" id="frame-choice">
+<optgroup label="Classic"><option value="classic">Rounded square</option><option value="orbit">Circle</option><option value="soft">Pastel rounded</option><option value="minimal">Minimal square</option></optgroup>
+<optgroup label="Geometric"><option value="hexagon">Hexagon</option><option value="diamond">Diamond</option><option value="octagon">Octagon</option><option value="squircle">Squircle</option></optgroup>
+<optgroup label="Playful"><option value="star">Star</option><option value="ticket">Ticket</option><option value="leaf">Leaf</option></optgroup></select>
+<p class="setting-hint">Choose a font and profile shape. You can also tap your profile picture or swipe it sideways to change shapes.</p>
+<div class="menu-sakura"><span class="setting-label">Sakura effect</span><button class="sakura-toggle" id="sakura-toggle" type="button" aria-pressed="false">✿ &nbsp;<span id="sakura-label">Sakura</span></button></div>
+</aside>
+<main class="page">
+<section class="card" aria-labelledby="title">
+<header class="profile"><button class="avatar-frame" id="avatar-frame" type="button" data-style="classic" aria-label="Change profile frame"><img class="avatar" src="profile.png" alt="Profile picture" width="116" height="116" decoding="async"></button><div><p class="eyebrow" id="greeting">Hello, there</p><h1 id="title"><span id="typed-title" class="typed"></span><span class="title-dot">.</span></h1><p class="handle"><button class="handle-copy" id="handle-copy" type="button" aria-label="Copy username @programeieimc" title="Copy username"><span id="typed-handle" class="typed"></span><span class="copy-icon" aria-hidden="true">▢</span></button></p></div></header>
+<p class="intro reveal">Hi! I'm <strong>programeieimc</strong>.</p>
+<h2 class="section-head reveal">Links</h2>
+<nav class="links reveal" aria-label="Social links">
+<a class="social-link" href="https://discord.com/oauth2/authorize?client_id=1580147955304898728&amp;scope=applications.commands%20bot&amp;permissions=8" target="_blank" rel="noopener noreferrer"><span class="social-icon">✧</span>Yume</a>
+<a class="social-link" href="https://www.tiktok.com/@programeieimc" target="_blank" rel="noopener noreferrer"><span class="social-icon">♪</span>TikTok</a>
+<a class="social-link" href="https://m.youtube.com/channel/UC6HnwdLbbO0nq5Hthsd0y-Q" target="_blank" rel="noopener noreferrer"><span class="social-icon">▶</span>YouTube</a>
+<a class="social-link" href="https://hpdn.app/programxp" target="_blank" rel="noopener noreferrer"><span class="social-icon">◎</span>HPDN</a>
+<a class="social-link" href="https://easydonate.app/programeiei" target="_blank" rel="noopener noreferrer"><span class="social-icon">♡</span>EasyDonate</a>
+</nav>
+<div class="device-info reveal" aria-label="Detected device information">
+<div class="device-item"><span class="device-icon" id="device-icon">▣</span><div class="device-copy"><span class="device-label">Device</span><span class="device-value" id="device-type">Detecting…</span></div></div>
+<div class="device-item"><span class="device-icon" id="platform-icon">⌘</span><div class="device-copy"><span class="device-label">Platform</span><span class="device-value" id="platform-name">Detecting…</span></div></div>
+<div class="device-item" id="time-toggle" role="button" tabindex="0" aria-label="Switch clock to 12-hour format" title="Tap to switch between 24-hour and 12-hour time"><span class="device-icon">◷</span><div class="device-copy"><span class="device-label">Local time</span><span class="device-value" id="local-time">--:--:--</span></div></div>
+<div class="device-item"><span class="device-icon">▦</span><div class="device-copy"><span class="device-label">Date</span><span class="device-value" id="local-date">Loading…</span></div></div>
+<div class="site-version">Website version · v2.0.0</div>
+</div>
+<a class="back" href="https://linktr.ee/ProgrameieiMc"><span aria-hidden="true">←</span>Go back to Linktree</a>
+</section><footer class="bottom-note">© <span id="year"></span> programeieimc</footer>
+</main>
+<button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
+<div class="copy-toast" id="copy-toast" role="status" aria-live="polite"><span>✓</span><span id="toast-text">Username copied!</span></div>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const loader=$("loader"),avatar=$("avatar-frame"),title=$("typed-title"),handle=$("typed-handle");
+let started=false;
+function typeText(node,value,delay,done){if(reduced){node.textContent=value;if(done)done();return}let i=0;node.textContent="";const tick=()=>{node.textContent=value.slice(0,i++);if(i<=value.length)setTimeout(tick,delay);else{node.classList.remove("typed");if(done)setTimeout(done,180)}};tick()}
+function revealLoader(){if(started)return;started=true;$("loader-welcome").classList.add("show");setTimeout(()=>{document.body.classList.add("ready");loader.classList.add("out");setTimeout(()=>{typeText(title,"About Me",85,()=>typeText(handle,"@programeieimc",60))},320);setTimeout(()=>loader.remove(),720)},430)}
+window.addEventListener("load",()=>setTimeout(revealLoader,220),{once:true});setTimeout(revealLoader,3500);
+$("year").textContent=new Date().getFullYear();
+const profileImages=[document.querySelector(".avatar"),$("loader-avatar")];
+function getSeason(d=new Date()){const m=d.getMonth()+1,day=d.getDate();if(m===12&&day>=25&&day<=28)return"christmas";if((m===12&&(day===30||day===31))||(m===1&&day===1))return"newyear";if(m===10&&day===31)return"halloween";return"normal"}
+function applySeason(){const season=getSeason();document.body.classList.remove("season-christmas","season-halloween","season-newyear");if(season!=="normal")document.body.classList.add("season-"+season);const src=season==="christmas"?"profile-cm.png":"profile.png";profileImages.forEach(img=>{if(img&&!img.src.endsWith("/"+src))img.src=src});}
+applySeason();setInterval(applySeason,60000);
+const fonts=["DM Sans","Inter","Manrope","Plus Jakarta Sans","Space Grotesk","Outfit","Rubik","Fira Sans","IBM Plex Sans","Ubuntu","Nunito","Comfortaa","Quicksand","Poppins","Raleway","Lora","Playfair Display","Prompt","Kanit"];
+const shapes=["classic","orbit","soft","minimal","hexagon","diamond","octagon","squircle","star","ticket","leaf"];
+const fontChoice=$("font-choice"),frameChoice=$("frame-choice");
+function setFont(font){if(!fonts.includes(font))font="DM Sans";document.documentElement.style.setProperty("--font",'"'+font+'",sans-serif');fontChoice.value=font;try{localStorage.setItem("about-font",font)}catch(e){}}
+function setFrame(shape){if(!shapes.includes(shape))shape="classic";avatar.dataset.style=shape;frameChoice.value=shape;avatar.animate&& !reduced&&avatar.animate([{filter:"brightness(1)"},{filter:"brightness(1.13)"},{filter:"brightness(1)"}],{duration:420,easing:"cubic-bezier(.16,1,.3,1)"});try{localStorage.setItem("about-frame",shape)}catch(e){}}
+let savedFont="DM Sans",savedShape="classic";try{savedFont=localStorage.getItem("about-font")||savedFont;savedShape=localStorage.getItem("about-frame")||savedShape}catch(e){}
+setFont(savedFont);setFrame(savedShape);fontChoice.addEventListener("change",()=>setFont(fontChoice.value));frameChoice.addEventListener("change",()=>setFrame(frameChoice.value));
+avatar.addEventListener("click",()=>setFrame(shapes[(shapes.indexOf(avatar.dataset.style)+1)%shapes.length]));
+let swipeX=0,swipeY=0;avatar.addEventListener("pointerdown",e=>{if(e.pointerType==="touch"){swipeX=e.clientX;swipeY=e.clientY}},{passive:true});avatar.addEventListener("pointerup",e=>{if(e.pointerType!=="touch")return;const dx=e.clientX-swipeX,dy=e.clientY-swipeY;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.25){const dir=dx<0?1:-1;setFrame(shapes[(shapes.indexOf(avatar.dataset.style)+dir+shapes.length)%shapes.length]);avatar.dataset.swiped="1";setTimeout(()=>delete avatar.dataset.swiped,350)}},{passive:true});avatar.addEventListener("click",e=>{if(avatar.dataset.swiped==="1"){e.preventDefault();e.stopImmediatePropagation()}},true);
+const menu=$("menu-toggle"),panel=$("settings-panel");
+function setMenu(open){panel.classList.toggle("open",open);menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Close appearance settings":"Open appearance settings");menu.textContent=open?"×":"☰"}
+menu.addEventListener("click",()=>setMenu(!panel.classList.contains("open")));
+document.addEventListener("click",e=>{if(panel.classList.contains("open")&&!panel.contains(e.target)&&!menu.contains(e.target))setMenu(false)});
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();setMenu(!panel.classList.contains("open"))}if(e.key==="Escape"&&panel.classList.contains("open")){setMenu(false);menu.focus()}});
+const sakuraButton=$("sakura-toggle"),sakuraLayer=$("sakura-layer");let sakuraTimer=null,sakuraOn=false;
+function makePetal(){if(document.hidden||sakuraLayer.childElementCount>=9)return;const p=document.createElement("span");p.className="sakura-petal";p.style.setProperty("--left",Math.random()*100+"vw");p.style.setProperty("--width",7+Math.random()*5+"px");p.style.setProperty("--height",10+Math.random()*7+"px");p.style.setProperty("--duration",8+Math.random()*3+"s");p.style.setProperty("--drift",Math.random()*110-55+"px");p.style.setProperty("--spin",Math.random()*420-210+"deg");sakuraLayer.appendChild(p);p.addEventListener("animationend",()=>p.remove(),{once:true})}
+function toggleSakura(){sakuraOn=!sakuraOn;sakuraButton.setAttribute("aria-pressed",String(sakuraOn));$("sakura-label").textContent=sakuraOn?"Sakura On":"Sakura";if(sakuraOn){makePetal();sakuraTimer=setInterval(makePetal,1000)}else{clearInterval(sakuraTimer);sakuraTimer=null;sakuraLayer.replaceChildren()}}
+sakuraButton.addEventListener("click",toggleSakura);
+function detectDevice(){const ua=navigator.userAgent||"",platform=navigator.userAgentData?.platform||navigator.platform||"",tablet=/iPad|Tablet|PlayBook|Silk/i.test(ua)||(/Android/i.test(ua)&&!/Mobile/i.test(ua)),mobile=navigator.userAgentData?.mobile??(/Android|iPhone|iPod|Mobile/i.test(ua));const device=tablet?"Tablet":mobile?"Mobile":"Desktop";let os="Unknown platform";if(/Android/i.test(ua+platform))os="Android";else if(/iPhone|iPad|iPod/i.test(ua+platform))os="iOS";else if(/Win|Windows/i.test(platform+ua))os="Windows";else if(/Mac/i.test(platform+ua))os="macOS";else if(/Linux/i.test(platform+ua))os="Linux";$("device-type").textContent=device;$("platform-name").textContent=os;$("device-icon").textContent=device==="Desktop"?"▣":device==="Tablet"?"▤":"▯";$("platform-icon").textContent=os==="Linux"?"⌘":os==="Android"||os==="iOS"?"▯":os==="macOS"?"⌘":"▣"}
+detectDevice();
+let use24=true,activeGreeting="";
+const timeNode=$("local-time"),dateNode=$("local-date"),timeToggle=$("time-toggle");
+function updateClock(){const now=new Date();timeNode.textContent=new Intl.DateTimeFormat("th-TH",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:!use24}).format(now);dateNode.textContent=new Intl.DateTimeFormat("th-TH",{weekday:"short",day:"numeric",month:"long",year:"numeric"}).format(now);const h=now.getHours(),g=h>=5&&h<12?"Good morning":h>=12&&h<17?"Good afternoon":h>=17&&h<21?"Good evening":"Good night";if(g!==activeGreeting){activeGreeting=g;const node=$("greeting");node.classList.remove("typing");node.textContent="";if(reduced)node.textContent=g;else{node.classList.add("typing");typeText(node,g,65,()=>node.classList.remove("typing"))}}}
+function toggleClock(){use24=!use24;timeToggle.setAttribute("aria-label","Switch clock to "+(use24?"12-hour":"24-hour")+" format");updateClock()}
+timeToggle.addEventListener("click",toggleClock);timeToggle.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleClock()}});updateClock();setInterval(updateClock,1000);
+const progress=$("scroll-progress"),topButton=$("back-to-top");let scrollFrame=0;
+function onScroll(){if(scrollFrame)return;scrollFrame=requestAnimationFrame(()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform="scaleX("+(max>0?Math.max(0,Math.min(1,scrollY/max)):0)+")";topButton.classList.toggle("visible",scrollY>320);scrollFrame=0})}
+addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll,{passive:true});onScroll();topButton.addEventListener("click",()=>scrollTo({top:0,behavior:reduced?"auto":"smooth"}));
+const toast=$("copy-toast");let toastTimer=null;
+$("handle-copy").addEventListener("click",async()=>{let message="Username copied!";try{await navigator.clipboard.writeText("@programeieimc")}catch(e){message="Copy unavailable in this browser"}$("toast-text").textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),1900)});
+const desktop=matchMedia("(any-hover:hover) and (any-pointer:fine)").matches;
+if(desktop&&!reduced){const glow=$("cursor-glow");let gx=0,gy=0,frame=0;addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;gx=e.clientX;gy=e.clientY;document.body.classList.add("pointer-active");if(!frame)frame=requestAnimationFrame(()=>{glow.style.transform="translate3d("+(gx-260)+"px,"+(gy-260)+"px,0)";frame=0})},{passive:true});addEventListener("blur",()=>document.body.classList.remove("pointer-active"));addEventListener("pointerout",e=>{if(e.pointerType==="mouse"&&!e.relatedTarget)document.body.classList.remove("pointer-active")},{passive:true});
+document.querySelectorAll(".social-link").forEach(tile=>{tile.addEventListener("pointermove",e=>{const r=tile.getBoundingClientRect();tile.style.setProperty("--spot-x",e.clientX-r.left+"px");tile.style.setProperty("--spot-y",e.clientY-r.top+"px");tile.classList.add("spot-active")},{passive:true});tile.addEventListener("pointerleave",()=>tile.classList.remove("spot-active"))});
+const card=document.querySelector(".card");let tiltFrame=0;card.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||tiltFrame)return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;tiltFrame=requestAnimationFrame(()=>{card.style.setProperty("--tilt-x",((.5-y)*1.7)+"deg");card.style.setProperty("--tilt-y",((x-.5)*2)+"deg");card.classList.add("tilt-active");tiltFrame=0})},{passive:true});card.addEventListener("pointerleave",()=>{card.style.setProperty("--tilt-x","0deg");card.style.setProperty("--tilt-y","0deg")})}
+const card=document.querySelector(".card");if(!reduced){const sheen=document.createElement("span");sheen.className="card-sheen";sheen.setAttribute("aria-hidden","true");card.prepend(sheen)}
+if("IntersectionObserver"in window&&!reduced){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target)}}),{threshold:.1,rootMargin:"0px 0px -24px 0px"});document.querySelectorAll(".reveal").forEach((el,i)=>{el.style.setProperty("--delay",Math.min(i,2)*55+"ms");observer.observe(el)})}else document.querySelectorAll(".reveal").forEach(el=>el.classList.add("is-visible"));
+function pulse(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
+if(matchMedia("(hover:none),(pointer:coarse)").matches&&!reduced){card.addEventListener("pointerdown",e=>{if(e.pointerType==="touch")pulse(card,"mobile-tap-glow")},{passive:true});avatar.addEventListener("pointerdown",e=>{if(e.pointerType==="touch")pulse(avatar,"mobile-avatar-aura")},{passive:true});document.querySelectorAll(".social-link").forEach(el=>el.addEventListener("pointerdown",e=>{if(e.pointerType==="touch")pulse(el,"mobile-icon-pop")},{passive:true}));document.querySelectorAll(".section-head").forEach(el=>el.addEventListener("pointerdown",e=>{if(e.pointerType==="touch")pulse(el,"mobile-heading-pulse")},{passive:true}));document.querySelectorAll(".device-item").forEach(el=>el.addEventListener("pointerdown",e=>{if(e.pointerType==="touch")pulse(el,"mobile-tile-shine")},{passive:true}));
+document.querySelectorAll(".menu-toggle,.sakura-toggle,.handle-copy,.back-to-top,.social-link").forEach(el=>el.addEventListener("pointerdown",e=>{if(e.pointerType!=="touch")return;const r=el.getBoundingClientRect(),rip=document.createElement("span");rip.className="tap-ripple";rip.style.left=e.clientX-r.left+"px";rip.style.top=e.clientY-r.top+"px";const old=el.style.position;if(getComputedStyle(el).position==="static")el.style.position="relative";el.style.overflow="hidden";el.appendChild(rip);rip.addEventListener("animationend",()=>{rip.remove();el.style.position=old},{once:true})},{passive:true}))}
+if(reduced){document.querySelectorAll(".reveal").forEach(el=>el.classList.add("is-visible"))}
+})();
+</script>
+</body></html>
