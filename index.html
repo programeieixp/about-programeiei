@@ -211,13 +211,11 @@
     }
     .loader.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; }
     .loader-content { display: grid; justify-items: center; gap: 22px; }
-    .loader-mark {
-      width: 76px; height: 76px; display: grid; place-items: center;
-      border: 1px solid #f5b5dc70; border-radius: 26px;
-      color: #ffe2f2; background: linear-gradient(145deg,#f5b5dc30,#d7bdf718);
+    .loader-avatar {
+      width: 104px; height: 104px; display: block; object-fit: cover;
+      border: 2px solid #f5b5dc; border-radius: 32px;
       box-shadow: 0 0 0 8px #f5b5dc0c, 0 18px 55px #08050d80;
-      font: 700 2rem "Space Grotesk",sans-serif;
-      animation: loader-float 2s ease-in-out infinite;
+      animation: loader-float 3s ease-in-out infinite;
     }
     .loader-name { color: #f5edf8; font: 700 .9rem "Space Grotesk",sans-serif; letter-spacing: .18em; }
     .loader-track { width: 116px; height: 3px; overflow: hidden; border-radius: 99px; background: #ffffff20; }
@@ -227,17 +225,61 @@
       animation: loader-progress 1.15s ease-in-out infinite;
     }
     @keyframes loader-progress { from { transform: translateX(-110%); } to { transform: translateX(260%); } }
-    @keyframes loader-float { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-7px) rotate(3deg); } }
+    @keyframes loader-float { 0%,100% { transform: translateY(0) rotate(-2deg) scale(1); } 50% { transform: translateY(-8px) rotate(2deg) scale(1.025); } }
+    .sakura-toggle {
+      position: fixed; z-index: 30; right: max(20px, env(safe-area-inset-right));
+      bottom: max(20px, env(safe-area-inset-bottom));
+      --md-filled-tonal-button-container-height: 52px;
+      --md-filled-tonal-button-container-shape: 999px;
+      --md-filled-tonal-button-label-text-font: "DM Sans",sans-serif;
+      --md-filled-tonal-button-label-text-weight: 700;
+      --md-filled-tonal-button-container-color: #39283f;
+      --md-filled-tonal-button-label-text-color: #ffd9ec;
+      --md-filled-tonal-button-icon-color: #f5b5dc;
+      box-shadow: 0 10px 32px #08050d80, 0 0 0 1px #f5b5dc30;
+      opacity: 0; transform: translateY(12px) scale(.96); pointer-events: none;
+      transition: opacity .65s var(--ease-out), transform .65s var(--ease-out), filter .3s;
+    }
+    body.page-ready .sakura-toggle { opacity: 1; transform: none; pointer-events: auto; }
+    .sakura-toggle:hover { filter: brightness(1.15); transform: translateY(-3px); }
+    .sakura-toggle[aria-pressed="true"] {
+      --md-filled-tonal-button-container-color: #efb9df;
+      --md-filled-tonal-button-label-text-color: #48223b;
+      --md-filled-tonal-button-icon-color: #48223b;
+    }
+    #sakura-layer { position: fixed; inset: 0; z-index: 12; overflow: hidden; pointer-events: none; }
+    .sakura-petal {
+      position: absolute; top: -48px; left: var(--left); color: #ffc5e2;
+      font-size: var(--size); opacity: 0; line-height: 1;
+      text-shadow: 0 2px 12px #f5b5dc70;
+      animation: sakura-fall var(--duration) linear forwards;
+      will-change: transform, opacity;
+    }
+    @keyframes sakura-fall {
+      0% { opacity: 0; transform: translate3d(0,-8vh,0) rotate(0deg); }
+      10% { opacity: .9; }
+      85% { opacity: .8; }
+      100% { opacity: 0; transform: translate3d(var(--drift),110vh,0) rotate(var(--spin)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .loader-avatar { animation: none; }
+      .sakura-petal { animation-duration: 8s !important; }
+    }
   </style>
 </head>
 <body>
   <div class="loader" id="page-loader" role="status" aria-label="Loading website">
     <div class="loader-content">
-      <div class="loader-mark">P.</div>
+      <img class="loader-avatar" src="profile.png" alt="">
       <div class="loader-name">PROGRAMEIEIMC</div>
       <div class="loader-track" aria-hidden="true"></div>
     </div>
   </div>
+  <div id="sakura-layer" aria-hidden="true"></div>
+  <md-filled-tonal-button class="sakura-toggle" id="sakura-toggle" aria-pressed="false" aria-label="เปิดเอฟเฟกต์ซากุระ">
+    <md-icon slot="icon">local_florist</md-icon>
+    Sakura
+  </md-filled-tonal-button>
   <main class="shell">
     <div class="topbar"><span>Personal website</span><span class="status"><i class="status-dot"></i> Around the internet</span></div>
     <section class="panel" aria-labelledby="title">
@@ -274,6 +316,39 @@
     };
     window.addEventListener("load", () => window.setTimeout(revealPage, 550), { once: true });
     window.setTimeout(revealPage, 5000);
+
+    const sakuraButton = document.getElementById("sakura-toggle");
+    const sakuraLayer = document.getElementById("sakura-layer");
+    let sakuraTimer = null;
+    const makePetal = () => {
+      if (sakuraLayer.childElementCount > 34) return;
+      const petal = document.createElement("span");
+      petal.className = "sakura-petal";
+      petal.textContent = Math.random() > .35 ? "🌸" : "✿";
+      petal.style.setProperty("--left", Math.random() * 100 + "vw");
+      petal.style.setProperty("--size", (12 + Math.random() * 15) + "px");
+      petal.style.setProperty("--duration", (6 + Math.random() * 5) + "s");
+      petal.style.setProperty("--drift", (Math.random() * 180 - 90) + "px");
+      petal.style.setProperty("--spin", (Math.random() * 600 - 300) + "deg");
+      sakuraLayer.appendChild(petal);
+      petal.addEventListener("animationend", () => petal.remove(), { once: true });
+    };
+    const stopSakura = () => {
+      window.clearInterval(sakuraTimer);
+      sakuraTimer = null;
+      sakuraLayer.replaceChildren();
+      sakuraButton.setAttribute("aria-pressed", "false");
+      sakuraButton.setAttribute("aria-label", "เปิดเอฟเฟกต์ซากุระ");
+      sakuraButton.innerHTML = '<md-icon slot="icon">local_florist</md-icon>Sakura';
+    };
+    sakuraButton.addEventListener("click", () => {
+      if (sakuraTimer) { stopSakura(); return; }
+      sakuraButton.setAttribute("aria-pressed", "true");
+      sakuraButton.setAttribute("aria-label", "ปิดเอฟเฟกต์ซากุระ");
+      sakuraButton.innerHTML = '<md-icon slot="icon">spa</md-icon>Sakura On';
+      for (let i = 0; i < 12; i++) window.setTimeout(makePetal, i * 90);
+      sakuraTimer = window.setInterval(makePetal, 260);
+    });
 
     document.getElementById("year").textContent = new Date().getFullYear();
 
