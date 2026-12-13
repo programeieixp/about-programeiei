@@ -10,7 +10,19 @@
   <title>programeieimc — About Me</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap" rel="stylesheet">
+  <script type="importmap">
+    {
+      "imports": {
+        "@material/web/": "https://esm.run/@material/web/"
+      }
+    }
+  </script>
+  <script type="module">
+    import '@material/web/all.js';
+    import {styles as typeStyles} from '@material/web/typography/md-typescale-styles.js';
+    document.adoptedStyleSheets.push(typeStyles.styleSheet);
+  </script>
   <style>
     :root {
       color-scheme: dark;
@@ -30,6 +42,21 @@
       --shape-md: 18px;
       --ease-out: cubic-bezier(.22, 1, .36, 1);
       --ease-spring: cubic-bezier(.2, .9, .25, 1);
+      --md-sys-color-primary: #f5b5dc;
+      --md-sys-color-on-primary: #48223b;
+      --md-sys-color-primary-container: #633c57;
+      --md-sys-color-on-primary-container: #ffdaed;
+      --md-sys-color-secondary: #d7bdf7;
+      --md-sys-color-on-secondary: #392b50;
+      --md-sys-color-surface: #211a2b;
+      --md-sys-color-surface-container: #2d2438;
+      --md-sys-color-surface-container-high: #382b43;
+      --md-sys-color-on-surface: #f5edf8;
+      --md-sys-color-on-surface-variant: #cbbbd2;
+      --md-sys-color-outline: #51445a;
+      --md-sys-color-outline-variant: #51445a;
+      --md-ref-typeface-brand: "DM Sans", sans-serif;
+      --md-ref-typeface-plain: "DM Sans", sans-serif;
     }
     * { box-sizing: border-box; }
     /* Disable long-press text selection across the page without blocking taps. */
@@ -118,43 +145,39 @@
     }
     .section-title::after { content: ""; height: 1px; flex: 1; background: var(--outline); }
     .links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .link { animation: link-enter .8s var(--ease-out) both; }
-    .link:nth-child(1) { animation-delay: .08s; }
-    .link:nth-child(2) { animation-delay: .14s; }
-    .link:nth-child(3) { animation-delay: .20s; }
-    .link:nth-child(4) { animation-delay: .26s; }
-    .link:nth-child(5) { animation-delay: .32s; }
-    .link {
-      min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 14px 17px; border: 1px solid #ffffff18; border-radius: 22px;
-      background: linear-gradient(135deg, #ffffff0c, #ffffff04);
-      box-shadow: inset 0 1px #ffffff08;
-      transition: background .45s var(--ease-out), border-color .45s, transform .5s var(--ease-out), box-shadow .45s;
-      -webkit-tap-highlight-color: transparent;
+    md-outlined-button.social-link {
+      width: 100%; min-height: 68px; --md-outlined-button-container-height: 68px;
+      --md-outlined-button-container-shape: 22px;
+      --md-outlined-button-label-text-font: "DM Sans", sans-serif;
+      --md-outlined-button-label-text-size: .98rem;
+      --md-outlined-button-label-text-weight: 700;
+      --md-outlined-button-outline-color: #ffffff20;
+      --md-outlined-button-label-text-color: var(--on-surface);
+      transition: transform .45s var(--ease-out), filter .4s;
+      animation: link-enter .8s var(--ease-out) both;
     }
-    .link:hover { background: linear-gradient(120deg, #f5b5dc20, #d7bdf71a); border-color: #e6acd47a; transform: translateY(-5px); box-shadow: 0 16px 32px #08050d55, inset 0 1px #ffffff16; }
-    .link:active { transform: scale(.975); background: #44334d; }
-    .link:focus-visible, .back:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
-    .link-label { display: flex; align-items: center; gap: 12px; font-weight: 700; }
-    .link-icon {
-      width: 40px; height: 40px; display: grid; place-items: center; flex: 0 0 auto;
-      border-radius: 14px; background: #f5b5dc18; color: var(--primary); font-size: 1rem; font-weight: 800;
-      transition: transform .45s var(--ease-out), background .4s, border-radius .45s;
-    }
-    .arrow { color: var(--muted); font-size: 1.1rem; transition: transform .2s, color .2s; }
-    .link:hover .arrow { transform: translate(3px,-3px); color: var(--primary); }
-    .link:hover .link-icon { transform: scale(1.07) rotate(-4deg); background: #f5b5dc28; border-radius: 16px; }
-    .link:active .link-icon { transform: scale(.92); }
-    .back {
-      min-height: 60px; display: flex; align-items: center; justify-content: center; gap: 10px;
-      margin-top: 24px; padding: 17px 24px; border: 1px solid #ffffff38; border-radius: 999px;
-      color: var(--on-primary); background: linear-gradient(110deg, #f8c3e2, #d8c2fa);
-      font-weight: 800; letter-spacing: .01em;
-      box-shadow: 0 8px 24px #dba8df30, inset 0 1px #ffffffa0;
+    md-outlined-button.social-link:hover { transform: translateY(-4px); filter: brightness(1.12); }
+    md-outlined-button.social-link:active { transform: scale(.975); }
+    md-outlined-button.social-link:nth-child(1) { animation-delay: .08s; }
+    md-outlined-button.social-link:nth-child(2) { animation-delay: .14s; }
+    md-outlined-button.social-link:nth-child(3) { animation-delay: .20s; }
+    md-outlined-button.social-link:nth-child(4) { animation-delay: .26s; }
+    md-outlined-button.social-link:nth-child(5) { animation-delay: .32s; }
+    md-icon { font-family: "Material Symbols Rounded"; font-weight: normal; font-style: normal; font-size: 21px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-feature-settings: "liga"; -webkit-font-smoothing: antialiased; }
+    md-filled-button.back {
+      width: 100%; margin-top: 24px; --md-filled-button-container-height: 60px;
+      --md-filled-button-container-shape: 999px;
+      --md-filled-button-label-text-font: "DM Sans", sans-serif;
+      --md-filled-button-label-text-size: .98rem;
+      --md-filled-button-label-text-weight: 800;
+      --md-filled-button-container-color: #efb9df;
+      --md-filled-button-label-text-color: #48223b;
+      --md-filled-button-hover-container-color: #f8c9e8;
+      box-shadow: 0 8px 24px #dba8df30;
       transition: transform .45s var(--ease-out), filter .4s, box-shadow .45s;
     }
-    .back:hover { transform: translateY(-4px); filter: saturate(1.08) brightness(1.05); box-shadow: 0 14px 34px #dba8df50, inset 0 1px #ffffffb0; }
-    .back:active { transform: scale(.98); }
+    md-filled-button.back:hover { transform: translateY(-3px); filter: saturate(1.08) brightness(1.05); box-shadow: 0 14px 34px #dba8df50; }
+    md-filled-button.back:active { transform: scale(.98); }
     footer { display: flex; justify-content: space-between; gap: 12px; margin: 22px 8px 0; color: #a99bb1; font-size: .72rem; letter-spacing: .04em; animation: fade-up 1s .25s var(--ease-out) both; }
     @keyframes enter { from { opacity: 0; transform: translateY(28px) scale(.975); filter: blur(8px); } to { opacity: 1; transform: none; filter: blur(0); } }
     @keyframes fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
@@ -170,7 +193,7 @@
       .profile { align-items: flex-start; gap: 16px; }
       .avatar { width: 82px; height: 82px; border-radius: 24px; }
       .links { grid-template-columns: 1fr; gap: 11px; }
-      .link { min-height: 66px; }
+      md-outlined-button.social-link { --md-outlined-button-container-height: 64px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
@@ -194,13 +217,13 @@
       <p class="intro">Hi! I'm <strong>programeieimc</strong>.</p>
       <h2 class="section-title">Find me around the web</h2>
       <nav class="links" aria-label="Social links">
-        <a class="link" href="https://discord.com/oauth2/authorize?client_id=1580147955304898728&amp;scope=applications.commands%20bot&amp;permissions=8" target="_blank" rel="noopener noreferrer"><span class="link-label"><span class="link-icon">✦</span>Yume</span><span class="arrow">↗</span></a>
-        <a class="link" href="https://www.tiktok.com/@programeieimc" target="_blank" rel="noopener noreferrer"><span class="link-label"><span class="link-icon">♪</span>TikTok</span><span class="arrow">↗</span></a>
-        <a class="link" href="https://m.youtube.com/channel/UC6HnwdLbbO0nq5Hthsd0y-Q" target="_blank" rel="noopener noreferrer"><span class="link-label"><span class="link-icon">▶</span>YouTube</span><span class="arrow">↗</span></a>
-        <a class="link" href="https://hpdn.app/programxp" target="_blank" rel="noopener noreferrer"><span class="link-label"><span class="link-icon">✳</span>HPDN</span><span class="arrow">↗</span></a>
-        <a class="link" href="https://easydonate.app/programeiei" target="_blank" rel="noopener noreferrer"><span class="link-label"><span class="link-icon">♡</span>EasyDonate</span><span class="arrow">↗</span></a>
+        <md-outlined-button class="social-link" href="https://discord.com/oauth2/authorize?client_id=1580147955304898728&amp;scope=applications.commands%20bot&amp;permissions=8" target="_blank" rel="noopener noreferrer"><md-icon slot="icon">auto_awesome</md-icon>Yume</md-outlined-button>
+        <md-outlined-button class="social-link" href="https://www.tiktok.com/@programeieimc" target="_blank" rel="noopener noreferrer"><md-icon slot="icon">music_note</md-icon>TikTok</md-outlined-button>
+        <md-outlined-button class="social-link" href="https://m.youtube.com/channel/UC6HnwdLbbO0nq5Hthsd0y-Q" target="_blank" rel="noopener noreferrer"><md-icon slot="icon">smart_display</md-icon>YouTube</md-outlined-button>
+        <md-outlined-button class="social-link" href="https://hpdn.app/programxp" target="_blank" rel="noopener noreferrer"><md-icon slot="icon">public</md-icon>HPDN</md-outlined-button>
+        <md-outlined-button class="social-link" href="https://easydonate.app/programeiei" target="_blank" rel="noopener noreferrer"><md-icon slot="icon">favorite</md-icon>EasyDonate</md-outlined-button>
       </nav>
-      <a class="back" href="https://linktr.ee/ProgrameieiMc"><span>←</span> Go back to Linktree</a>
+      <md-filled-button class="back" href="https://linktr.ee/ProgrameieiMc"><md-icon slot="icon">arrow_back</md-icon>Go back to Linktree</md-filled-button>
     </section>
     <footer><span>© <span id="year"></span> programeieimc</span><span>MADE WITH CARE</span></footer>
   </main>
