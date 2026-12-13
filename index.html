@@ -875,10 +875,162 @@
       }
     }
 
+  
+    /* v1.1.5 visual refresh: refined desktop menu + pointer-following ambient light */
+    .topbar {
+      width: min(100% - 48px, 1040px);
+      padding: 9px 10px 9px 16px;
+      border-color: #e9c8f02b;
+      background: linear-gradient(115deg, #241b31df, #171421e8 72%);
+      box-shadow: 0 16px 54px #05030b70, inset 0 1px #ffffff1b, 0 0 34px #dca7e00b;
+      backdrop-filter: blur(24px) saturate(145%);
+      -webkit-backdrop-filter: blur(24px) saturate(145%);
+    }
+    .brand { gap: 12px; letter-spacing: -.035em; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 14px;
+      background: linear-gradient(145deg,#f2b9dc20,#cdbbf510);
+      box-shadow: inset 0 1px #ffffff22, 0 5px 22px #08050d55, 0 0 22px #f2b9dc10;
+    }
+    .menu-toggle {
+      width: 46px; height: 46px; border-radius: 16px;
+      border-color: #f2b9dc36;
+      background: linear-gradient(145deg,#f2b9dc17,#cdbbf50a);
+      box-shadow: inset 0 1px #ffffff1b, 0 5px 18px #05030b40;
+      transition: transform .55s cubic-bezier(.16,1,.3,1), background .35s, border-color .35s, box-shadow .35s;
+    }
+    .menu-toggle:hover {
+      transform: rotate(90deg) scale(1.045);
+      border-color: #f2b9dc88;
+      background: linear-gradient(145deg,#f2b9dc30,#cdbbf51c);
+      box-shadow: 0 0 0 5px #f2b9dc0c, 0 8px 28px #08050d55, 0 0 26px #f2b9dc2b;
+    }
+    .menu-toggle:active { transform: rotate(90deg) scale(.94); }
+    .settings-panel {
+      top: 88px;
+      right: max(24px, calc((100vw - 1040px)/2));
+      width: min(372px, calc(100vw - 36px));
+      max-height: min( min(760px, calc(100dvh - 112px)), 760px);
+      overflow: auto;
+      padding: 22px;
+      border: 1px solid #f2b9dc38;
+      border-radius: 28px;
+      background:
+        radial-gradient(ellipse at 100% 0%, #cdbbf51c, transparent 42%),
+        radial-gradient(ellipse at 0% 100%, #f2b9dc12, transparent 45%),
+        linear-gradient(145deg, #292136f7, #171421f5 76%);
+      box-shadow: 0 30px 90px #030208b8, 0 0 0 1px #ffffff08, 0 0 48px #cdbbf514, inset 0 1px #ffffff20;
+      backdrop-filter: blur(30px) saturate(155%);
+      -webkit-backdrop-filter: blur(30px) saturate(155%);
+      transform-origin: top right;
+      transform: translate3d(0,-14px,0) scale(.94);
+      clip-path: inset(0 round 28px);
+      transition: opacity .34s ease, transform .58s cubic-bezier(.16,1,.3,1), visibility .34s;
+      scrollbar-width: thin;
+      scrollbar-color: #9b83cf66 transparent;
+    }
+    .settings-panel::before {
+      content: ""; position: absolute; inset: 0 18px auto; height: 1px;
+      background: linear-gradient(90deg,transparent,#f8d8edaa,#cdbbf588,transparent);
+      pointer-events: none;
+    }
+    .settings-panel.open { transform: translate3d(0,0,0) scale(1); }
+    .settings-title {
+      display: flex; align-items: center; gap: 11px;
+      margin: 0 0 5px; font-size: 1.18rem; letter-spacing: -.035em;
+    }
+    .settings-title::before {
+      content: "tune"; font: 22px "Material Symbols Rounded";
+      display: grid; place-items: center; width: 40px; height: 40px;
+      color: #ffe0f1; border: 1px solid #f2b9dc38; border-radius: 14px;
+      background: linear-gradient(145deg,#f2b9dc25,#cdbbf51a);
+      box-shadow: inset 0 1px #ffffff18, 0 7px 20px #08050d30;
+    }
+    .settings-panel::after {
+      content: "PERSONALIZE YOUR SPACE";
+      display: block; margin: 0 0 20px 51px;
+      color: #a99ab9; font-size: .58rem; font-weight: 800; letter-spacing: .17em;
+    }
+    .setting-label {
+      margin: 17px 0 8px; color: #e0d2e9;
+      font-size: .72rem; letter-spacing: .055em;
+    }
+    .setting-select {
+      min-height: 48px; padding: 12px 15px;
+      border: 1px solid #ffffff20; border-radius: 15px;
+      background: linear-gradient(120deg,#171421ed,#211b2cf2);
+      box-shadow: inset 0 1px #ffffff0b, 0 5px 16px #08050d20;
+      transition: border-color .3s, background .3s, box-shadow .3s, transform .3s;
+      cursor: pointer;
+    }
+    .setting-select:hover, .setting-select:focus {
+      border-color: #f2b9dc88; background: #241d30;
+      box-shadow: 0 0 0 4px #f2b9dc0d, 0 8px 22px #08050d30;
+    }
+    .setting-select:focus-visible { outline: 2px solid #f2b9dc88; outline-offset: 3px; }
+    .setting-hint {
+      margin: 14px 0 17px; padding: 12px 13px;
+      border: 1px solid #ffffff12; border-radius: 14px;
+      background: #ffffff06; color: #b8aabd; font-size: .7rem;
+    }
+    .menu-sakura {
+      padding-top: 16px; border-top: 1px solid #ffffff18;
+    }
+    .menu-sakura .setting-label { margin: 0 0 10px; }
+    .menu-sakura .sakura-toggle {
+      min-height: 50px; border-radius: 15px;
+      box-shadow: inset 0 1px #ffffff15, 0 8px 24px #08050d30;
+    }
+    .cursor-glow {
+      position: fixed; z-index: 0; inset: 0 auto auto 0;
+      width: 520px; height: 520px; border-radius: 50%;
+      pointer-events: none; opacity: 0;
+      background: radial-gradient(circle, #dca7e018 0%, #b99be00c 28%, transparent 68%);
+      transform: translate3d(-50%,-50%,0);
+      transition: opacity .45s ease;
+      will-change: transform;
+      mix-blend-mode: screen;
+    }
+    body.pointer-active .cursor-glow { opacity: 1; }
+    .card { transition: border-color .45s ease, box-shadow .55s ease, transform .55s cubic-bezier(.16,1,.3,1); }
+    .card:hover { transform: translateY(-2px); }
+    .intro, .device-info, .device-item, .bottom-note { transition: border-color .4s, background .4s, box-shadow .4s, transform .5s cubic-bezier(.16,1,.3,1); }
+    .intro:hover { border-color: #f2b9dc2d; background: linear-gradient(100deg,#ffffff0b,#f2b9dc0d); }
+    .settings-panel :focus-visible { outline-color: #f2b9dc; }
+    @media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+      body { cursor: default; }
+      .settings-panel { width: 390px; padding: 25px; }
+      .settings-panel.open { animation: menu-arrive .62s cubic-bezier(.16,1,.3,1) both; }
+      @keyframes menu-arrive {
+        0% { filter: blur(5px); }
+        100% { filter: blur(0); }
+      }
+      .cursor-glow { display: block; }
+    }
+    @media (max-width: 899px), (hover: none), (pointer: coarse) {
+      .cursor-glow { display: none; }
+    }
+    @media (max-width: 560px) {
+      .topbar { width: calc(100% - 24px); padding: 7px 8px 7px 12px; }
+      .menu-toggle { width: 43px; height: 43px; border-radius: 15px; }
+      .settings-panel {
+        top: 76px; right: 12px; width: min(360px,calc(100vw - 24px));
+        max-height: calc(100dvh - 92px); padding: 19px; border-radius: 23px;
+        transform-origin: top right;
+      }
+      .settings-title::before { width: 36px; height: 36px; border-radius: 12px; }
+      .settings-panel::after { margin-left: 47px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cursor-glow { display: none !important; }
+      .settings-panel, .menu-toggle, .setting-select, .card { transition-duration: .01ms !important; }
+    }
+
   </style>
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
   <div class="loader" id="loader" role="status" aria-label="Loading">
     <div class="loader-inner">
       <img class="loader-avatar" id="loader-avatar" src="profile.png" alt="" width="88" height="88" decoding="async" fetchpriority="high">
@@ -1184,6 +1336,29 @@
       petal();
       timer = window.setInterval(petal, 1050);
     });
+
+
+    // Desktop-only cursor ambience: one lightweight animation frame at a time.
+    const cursorGlow = document.getElementById("cursor-glow");
+    const desktopPointer = window.matchMedia("(min-width: 900px) and (hover: hover) and (pointer: fine)");
+    if (cursorGlow && desktopPointer.matches && !reduced) {
+      let glowFrame = 0, glowX = -600, glowY = -600;
+      window.addEventListener("pointermove", event => {
+        glowX = event.clientX;
+        glowY = event.clientY;
+        if (!glowFrame) {
+          glowFrame = window.requestAnimationFrame(() => {
+            cursorGlow.style.transform = `translate3d(${glowX - 260}px,${glowY - 260}px,0)`;
+            document.body.classList.add("pointer-active");
+            glowFrame = 0;
+          });
+        }
+      }, { passive: true });
+      document.documentElement.addEventListener("pointerleave", () => document.body.classList.remove("pointer-active"));
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) document.body.classList.remove("pointer-active");
+      });
+    }
 
     const menuToggle = document.getElementById("menu-toggle");
     const settingsPanel = document.getElementById("settings-panel");
