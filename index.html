@@ -200,7 +200,7 @@
     }
     .avatar-frame:focus-visible { outline: 2px solid #fff0f8; outline-offset: 6px; }
     /* Shape styling stays on the frame; the portrait itself keeps a clear, consistent crop. */
-    .avatar-frame { overflow: hidden; will-change: border-radius, transform; transition: border-radius .72s cubic-bezier(.22,1,.36,1), background .45s ease, box-shadow .45s ease, transform .3s ease; }
+    .avatar-frame { overflow: hidden; will-change: border-radius, transform; transition: border-radius .9s cubic-bezier(.16,1,.3,1), background .65s ease, box-shadow .65s ease, transform .5s cubic-bezier(.16,1,.3,1); }
     .avatar-frame[data-style="orbit"] { border-radius: 50%; background: conic-gradient(from 30deg, #f2b9dc, #9b83cf, #a8d8df, #f2b9dc); box-shadow: 0 0 0 5px #f2b9dc12, 0 0 28px #dca7e05a; }
     .avatar-frame[data-style="soft"] { border-radius: 25px; background: linear-gradient(135deg,#f8d5e9,#cdbbf5,#a9dce6); box-shadow: 0 0 0 3px #ffffff18, 0 15px 36px #08050d70; }
     .avatar-frame[data-style="minimal"] { border-radius: 22px; padding: 3px; background: linear-gradient(145deg,#ffffff8a,#ffffff16); box-shadow: 0 8px 28px #08050d70; }
@@ -214,7 +214,7 @@
     .avatar {
       display: block; width: 100%; height: 100%; object-fit: cover; object-position: center;
       border-radius: 23px; background: var(--surface);
-      transition: border-radius .72s cubic-bezier(.22,1,.36,1), filter .35s ease;
+      transition: border-radius .9s cubic-bezier(.16,1,.3,1), filter .5s ease;
       will-change: border-radius, filter;
     }
     .avatar-frame[data-style="orbit"] .avatar { border-radius: 50%; }
@@ -511,6 +511,46 @@
       .device-value { font-size: .73rem; }
       .device-label { font-size: .57rem; }
       md-outlined-button.social-link { --md-outlined-button-container-height: 61px; }
+    }
+    /* Extra-smooth desktop pointer interactions. */
+    @media (hover: hover) and (pointer: fine) {
+      .menu-toggle, .brand, .brand-mark, .sakura-toggle,
+      .setting-select, .back, md-outlined-button.social-link,
+      .avatar-frame, .device-item, .site-version, .card {
+        transition-duration: .48s;
+        transition-timing-function: cubic-bezier(.16,1,.3,1);
+      }
+      md-outlined-button.social-link:hover {
+        transform: translateY(-5px) scale(1.012);
+        box-shadow: 0 16px 34px #08050d50, 0 0 18px #f2b9dc12;
+      }
+      .menu-toggle:hover { transform: rotate(90deg) scale(1.06); }
+      .setting-select:hover { border-color: #f2b9dc65; background: #211b2c; }
+      .back:hover { transform: translateY(-4px) scale(1.008); }
+    }
+    /* Touch devices get a clear, quick press response without sticky hover states. */
+    @media (hover: none), (pointer: coarse) {
+      .menu-toggle, .sakura-toggle, .setting-select,
+      md-outlined-button.social-link, md-filled-button.back,
+      .avatar-frame {
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+      }
+      .menu-toggle, .sakura-toggle, .setting-select,
+      md-outlined-button.social-link, md-filled-button.back,
+      .avatar-frame {
+        transition: transform .22s cubic-bezier(.2,.8,.2,1),
+                    background-color .25s ease, box-shadow .25s ease,
+                    border-color .25s ease;
+      }
+      .menu-toggle:active, .sakura-toggle:active,
+      md-outlined-button.social-link:active, md-filled-button.back:active,
+      .avatar-frame:active {
+        transform: scale(.965);
+        filter: brightness(1.12);
+      }
+      .setting-select:active { border-color: #f2b9dc80; }
+      .settings-panel { transition-duration: .3s; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
