@@ -30,8 +30,12 @@
       --shape-md: 18px;
     }
     * { box-sizing: border-box; }
-    /* Prevent accidental text selection; links and controls remain clickable. */
-    body { -webkit-user-select: none; user-select: none; }
+    /* Disable long-press text selection across the page without blocking taps. */
+    *, *::before, *::after {
+      -webkit-user-select: none !important;
+      user-select: none !important;
+      -webkit-touch-callout: none;
+    }
     img { -webkit-user-drag: none; user-drag: none; }
     html { scroll-behavior: smooth; }
     body {
