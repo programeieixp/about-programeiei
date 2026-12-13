@@ -148,6 +148,43 @@ h1{margin:0;font:700 clamp(2.55rem,8vw,4.6rem)/.98 var(--display);letter-spacing
 @media(max-width:600px){.page{padding-top:102px}.topbar{min-height:58px;border-radius:19px}.card{border-radius:25px;padding:25px 20px}.profile{grid-template-columns:84px minmax(0,1fr);gap:16px}.avatar-frame{width:84px;border-radius:23px}.avatar{border-radius:18px}h1{font-size:clamp(2.2rem,10vw,3.3rem)}.handle{font-size:.82rem}.intro{margin:29px 0 31px;padding:17px 18px;font-size:.92rem}.links{gap:9px}.social-link{min-height:59px;padding:0 12px;gap:9px;font-size:.84rem;border-radius:15px}.social-icon{width:30px;height:30px;font-size:15px}.device-info{gap:8px;margin-top:27px}.device-item{min-height:64px;padding:10px;gap:8px}.device-icon{width:29px;height:29px}.device-value{font-size:.77rem}.device-label{font-size:.59rem}.settings-panel{top:80px}.bottom-note{padding-bottom:10px}}
 @media(max-width:370px){.profile{grid-template-columns:72px minmax(0,1fr);gap:13px}.avatar-frame{width:72px}.social-link{padding:0 9px;font-size:.78rem}.device-item{padding:8px}.device-value{font-size:.7rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.cursor-glow,.card-sheen{display:none!important}.reveal{opacity:1;transform:none}}
+
+/* v2.1.0 — a completely new personalization studio */
+.menu-scrim{position:fixed;inset:0;z-index:58;background:#080610a8;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
+.menu-scrim.open{opacity:1;visibility:visible}
+.settings-panel{position:fixed;z-index:60;top:50%;left:50%;right:auto;width:min(680px,calc(100vw - 34px));padding:0;overflow:hidden;border:1px solid #f4b9dc32;border-radius:28px;background:linear-gradient(145deg,#241d31f7,#15111ffb);box-shadow:0 35px 110px #030208c9,inset 0 1px #ffffff19;opacity:0;visibility:hidden;transform:translate(-50%,-46%) scale(.96);transform-origin:center;transition:opacity .28s ease,transform .42s cubic-bezier(.16,1,.3,1),visibility .28s}
+.settings-panel.open{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}
+.studio-head{display:flex;justify-content:space-between;align-items:flex-start;padding:25px 27px 19px;border-bottom:1px solid #ffffff13;background:radial-gradient(ellipse at 10% 0%,#f4b9dc16,transparent 65%)}
+.studio-kicker,.studio-foot,.studio-section-title span{font-size:.61rem;font-weight:800;letter-spacing:.17em;color:#dcaed0}
+.settings-title{margin:7px 0 0;font:700 1.65rem var(--display);letter-spacing:-.06em}
+.settings-title span{color:var(--pink)}
+.settings-subtitle{margin:4px 0 0;font-size:.62rem;letter-spacing:.15em}
+.studio-close{width:39px;height:39px;border:1px solid #ffffff20;border-radius:13px;background:#ffffff08;color:#f6d9ec;font-size:1.5rem;cursor:pointer;transition:transform .25s,background .25s}
+.studio-close:hover{transform:rotate(90deg);background:#f4b9dc18}
+.studio-layout{display:grid;grid-template-columns:164px minmax(0,1fr);min-height:340px}
+.studio-nav{padding:20px 12px;border-right:1px solid #ffffff12;background:#100d19a8}
+.studio-tab{width:100%;display:grid;grid-template-columns:27px 1fr auto;align-items:center;gap:7px;margin-bottom:8px;padding:13px 10px;border:1px solid transparent;border-radius:13px;background:transparent;color:#a99db4;text-align:left;cursor:pointer;transition:.25s}
+.studio-tab>span{font-size:1.05rem;color:var(--pink)}.studio-tab b{font-size:.77rem}.studio-tab small{font-size:.58rem;opacity:.55}
+.studio-tab:hover,.studio-tab.active{border-color:#f4b9dc28;background:linear-gradient(100deg,#f4b9dc18,#cbbaf508);color:#fff0f8}
+.studio-content{padding:23px 26px 25px;min-width:0}
+.studio-page{display:none;animation:studio-in .32s var(--ease)}.studio-page.active{display:block}
+@keyframes studio-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.studio-section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+.studio-section-title i{font-size:.68rem;color:#a99db4;font-style:normal}
+.studio-section-title.shape-heading{margin-top:25px}
+.setting-label{margin:0 0 8px;font-size:.72rem;color:#ded0e6}
+.setting-select{padding:13px 14px;border-radius:13px;background:#110e1a;border-color:#ffffff1c}
+.setting-hint{margin:12px 0 0;font-size:.7rem;line-height:1.65}
+.effect-card{display:flex;align-items:center;gap:13px;padding:17px;border:1px solid #f4b9dc30;border-radius:17px;background:linear-gradient(110deg,#f4b9dc13,#cbbaf508)}
+.effect-symbol{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#f4b9dc18;color:#ffd8ed;font-size:1.35rem}
+.effect-card>div{min-width:0;flex:1;display:grid;gap:5px}.effect-card b{font-size:.86rem}.effect-card small{font-size:.68rem;color:#aa9db6;line-height:1.4}
+.effect-card .sakura-toggle{width:auto;min-width:78px;padding:0 12px;min-height:38px;font-size:.7rem}
+.studio-tip{display:flex;gap:10px;margin-top:17px;padding:13px 14px;border-radius:13px;background:#ffffff06;color:#b9adc5}.studio-tip>span{color:var(--pink)}.studio-tip p{margin:0;font-size:.69rem;line-height:1.6}
+.studio-foot{display:flex;justify-content:space-between;padding:13px 27px;border-top:1px solid #ffffff12;color:#8f829a;font-size:.55rem}
+.menu-toggle{font-size:0}.menu-toggle::before{content:"✳";font-size:21px;transition:transform .4s var(--ease)}.menu-toggle[aria-expanded=true]::before{transform:rotate(45deg)}
+@media(max-width:560px){.settings-panel{top:auto;bottom:0;left:0;right:0;width:100%;max-height:min(82dvh,650px);border-radius:25px 25px 0 0;transform:translateY(35px) scale(.98);padding-bottom:env(safe-area-inset-bottom)}.settings-panel.open{transform:translateY(0) scale(1)}.studio-head{padding:21px 20px 16px}.studio-layout{grid-template-columns:1fr;min-height:0}.studio-nav{display:flex;gap:8px;padding:11px 15px;border-right:0;border-bottom:1px solid #ffffff12}.studio-tab{margin:0;flex:1;padding:10px 9px;grid-template-columns:22px 1fr auto}.studio-content{padding:19px 20px 22px}.studio-foot{padding:12px 20px}.effect-card{padding:14px}.settings-title{font-size:1.45rem}}
+@media(prefers-reduced-motion:reduce){.settings-panel,.menu-scrim,.studio-page{transition:none;animation:none}}
+
 </style>
 </head>
 <body>
@@ -155,18 +192,22 @@ h1{margin:0;font:700 clamp(2.55rem,8vw,4.6rem)/.98 var(--display);letter-spacing
 <div class="loader" id="loader" role="status" aria-label="Loading"><div class="loader-inner"><img class="loader-avatar" id="loader-avatar" src="profile.png" alt="" width="82" height="82"><div class="loader-line"></div><div class="loader-welcome" id="loader-welcome">Welcome!</div></div></div>
 <header class="topbar"><a class="brand" href="./" aria-label="Refresh page" title="Refresh page"><span class="brand-mark">✦</span><span>programeieimc</span></a><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open appearance settings" aria-expanded="false">☰</button></header>
 <div id="sakura-layer" aria-hidden="true"></div>
-<aside class="settings-panel" id="settings-panel" aria-label="Appearance settings">
-<h2 class="settings-title">Appearance</h2><p class="settings-subtitle">PERSONALIZE YOUR SPACE</p>
-<label class="setting-label" for="font-choice">Font</label><select class="setting-select" id="font-choice">
+<div class="menu-scrim" id="menu-scrim"></div>
+<aside class="settings-panel" id="settings-panel" aria-label="Personalization studio" aria-hidden="true">
+<div class="studio-head"><div><span class="studio-kicker">CONTROL CENTER / 01</span><h2 class="settings-title">Your space<span> ✦</span></h2><p class="settings-subtitle">MAKE IT FEEL LIKE YOU</p></div><button class="studio-close" id="studio-close" type="button" aria-label="Close menu">×</button></div>
+<div class="studio-layout"><nav class="studio-nav" aria-label="Menu sections"><button class="studio-tab active" type="button" data-tab="identity"><span>◈</span><b>Identity</b><small>01</small></button><button class="studio-tab" type="button" data-tab="motion"><span>✧</span><b>Atmosphere</b><small>02</small></button></nav>
+<div class="studio-content">
+<section class="studio-page active" data-page="identity"><div class="studio-section-title"><span>01 — TYPOGRAPHY</span><i>Type system</i></div><label class="setting-label" for="font-choice">Choose your typeface</label><select class="setting-select" id="font-choice">
 <optgroup label="Modern"><option>DM Sans</option><option>Inter</option><option>Manrope</option><option>Plus Jakarta Sans</option><option>Space Grotesk</option><option>Outfit</option><option>Rubik</option><option>Fira Sans</option><option>IBM Plex Sans</option><option>Ubuntu</option></optgroup>
 <optgroup label="Rounded & Cute"><option>Nunito</option><option>Comfortaa</option><option>Quicksand</option><option>Poppins</option></optgroup>
 <optgroup label="Display & Thai"><option>Raleway</option><option>Lora</option><option>Playfair Display</option><option>Prompt</option><option>Kanit</option></optgroup></select>
-<label class="setting-label" for="frame-choice">Profile shape</label><select class="setting-select" id="frame-choice">
+<div class="studio-section-title shape-heading"><span>02 — AVATAR GEOMETRY</span><i>Frame style</i></div><label class="setting-label" for="frame-choice">Profile silhouette</label><select class="setting-select" id="frame-choice">
 <optgroup label="Classic"><option value="classic">Rounded square</option><option value="orbit">Circle</option><option value="soft">Pastel rounded</option><option value="minimal">Minimal square</option></optgroup>
 <optgroup label="Geometric"><option value="hexagon">Hexagon</option><option value="diamond">Diamond</option><option value="octagon">Octagon</option><option value="squircle">Squircle</option></optgroup>
 <optgroup label="Playful"><option value="star">Star</option><option value="ticket">Ticket</option><option value="leaf">Leaf</option></optgroup></select>
-<p class="setting-hint">Choose a font and profile shape. You can also tap your profile picture or swipe it sideways to change shapes.</p>
-<div class="menu-sakura"><span class="setting-label">Sakura effect</span><button class="sakura-toggle" id="sakura-toggle" type="button" aria-pressed="false">✿ &nbsp;<span id="sakura-label">Sakura</span></button></div>
+<p class="setting-hint">Your avatar is interactive too — tap it to cycle through every frame, or swipe left and right.</p></section>
+<section class="studio-page" data-page="motion"><div class="studio-section-title"><span>03 — AMBIENCE</span><i>Live effects</i></div><div class="effect-card"><span class="effect-symbol">✿</span><div><b>Sakura drift</b><small>Soft petals floating across your screen</small></div><button class="sakura-toggle" id="sakura-toggle" type="button" aria-pressed="false"><span id="sakura-label">Enable</span></button></div><div class="studio-tip"><span>✦</span><p>Effects are lightweight and pause naturally when the page is in the background.</p></div></section>
+</div></div><div class="studio-foot"><span>PERSONALIZATION STUDIO</span><span>V 2.1.0</span></div>
 </aside>
 <main class="page">
 <section class="card" aria-labelledby="title">
@@ -185,7 +226,7 @@ h1{margin:0;font:700 clamp(2.55rem,8vw,4.6rem)/.98 var(--display);letter-spacing
 <div class="device-item"><span class="device-icon" id="platform-icon">⌘</span><div class="device-copy"><span class="device-label">Platform</span><span class="device-value" id="platform-name">Detecting…</span></div></div>
 <div class="device-item" id="time-toggle" role="button" tabindex="0" aria-label="Switch clock to 12-hour format" title="Tap to switch between 24-hour and 12-hour time"><span class="device-icon">◷</span><div class="device-copy"><span class="device-label">Local time</span><span class="device-value" id="local-time">--:--:--</span></div></div>
 <div class="device-item"><span class="device-icon">▦</span><div class="device-copy"><span class="device-label">Date</span><span class="device-value" id="local-date">Loading…</span></div></div>
-<div class="site-version">Website version · v2.0.0</div>
+<div class="site-version">Website version · v2.1.0</div>
 </div>
 <a class="back" href="https://linktr.ee/ProgrameieiMc"><span aria-hidden="true">←</span>Go back to Linktree</a>
 </section><footer class="bottom-note">© <span id="year"></span> programeieimc</footer>
@@ -217,9 +258,12 @@ setFont(savedFont);setFrame(savedShape);fontChoice.addEventListener("change",()=
 avatar.addEventListener("click",()=>setFrame(shapes[(shapes.indexOf(avatar.dataset.style)+1)%shapes.length]));
 let swipeX=0,swipeY=0;avatar.addEventListener("pointerdown",e=>{if(e.pointerType==="touch"){swipeX=e.clientX;swipeY=e.clientY}},{passive:true});avatar.addEventListener("pointerup",e=>{if(e.pointerType!=="touch")return;const dx=e.clientX-swipeX,dy=e.clientY-swipeY;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.25){const dir=dx<0?1:-1;setFrame(shapes[(shapes.indexOf(avatar.dataset.style)+dir+shapes.length)%shapes.length]);avatar.dataset.swiped="1";setTimeout(()=>delete avatar.dataset.swiped,350)}},{passive:true});avatar.addEventListener("click",e=>{if(avatar.dataset.swiped==="1"){e.preventDefault();e.stopImmediatePropagation()}},true);
 const menu=$("menu-toggle"),panel=$("settings-panel");
-function setMenu(open){panel.classList.toggle("open",open);menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Close appearance settings":"Open appearance settings");menu.textContent=open?"×":"☰"}
+const scrim=$("menu-scrim"),closeStudio=$("studio-close");
+function setMenu(open){panel.classList.toggle("open",open);scrim.classList.toggle("open",open);panel.setAttribute("aria-hidden",String(!open));menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Close personalization studio":"Open personalization studio");document.body.style.overflow=open?"hidden":""}
+function setStudioTab(name){document.querySelectorAll(".studio-tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));document.querySelectorAll(".studio-page").forEach(p=>p.classList.toggle("active",p.dataset.page===name))}
+document.querySelectorAll(".studio-tab").forEach(b=>b.addEventListener("click",()=>setStudioTab(b.dataset.tab)));
 menu.addEventListener("click",()=>setMenu(!panel.classList.contains("open")));
-document.addEventListener("click",e=>{if(panel.classList.contains("open")&&!panel.contains(e.target)&&!menu.contains(e.target))setMenu(false)});
+closeStudio.addEventListener("click",()=>setMenu(false));scrim.addEventListener("click",()=>setMenu(false));
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();setMenu(!panel.classList.contains("open"))}if(e.key==="Escape"&&panel.classList.contains("open")){setMenu(false);menu.focus()}});
 const sakuraButton=$("sakura-toggle"),sakuraLayer=$("sakura-layer");let sakuraTimer=null,sakuraOn=false;
 function makePetal(){if(document.hidden||sakuraLayer.childElementCount>=9)return;const p=document.createElement("span");p.className="sakura-petal";p.style.setProperty("--left",Math.random()*100+"vw");p.style.setProperty("--width",7+Math.random()*5+"px");p.style.setProperty("--height",10+Math.random()*7+"px");p.style.setProperty("--duration",8+Math.random()*3+"s");p.style.setProperty("--drift",Math.random()*110-55+"px");p.style.setProperty("--spin",Math.random()*420-210+"deg");sakuraLayer.appendChild(p);p.addEventListener("animationend",()=>p.remove(),{once:true})}
