@@ -24,7 +24,7 @@
   <title>programeieimc — About Me</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Nunito:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&family=Prompt:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Kanit:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Nunito:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&family=Prompt:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Kanit:wght@400;500;600;700;800&family=Rubik:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Raleway:wght@400;500;600;700;800&family=Comfortaa:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Ubuntu:wght@400;500;600;700&family=Fira+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap" rel="stylesheet">
   <script type="importmap">
     {"imports":{"@material/web/":"https://esm.run/@material/web/"}}
   </script>
@@ -205,6 +205,29 @@
     .avatar-frame[data-style="orbit"] .avatar { border-radius: 50%; }
     .avatar-frame[data-style="soft"] .avatar { border-radius: 20px; }
     .avatar-frame[data-style="minimal"] .avatar { border-radius: 19px; }
+    .avatar-frame[data-style="hexagon"], .avatar-frame[data-style="hexagon"] .avatar {
+      clip-path: polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%);
+      border-radius: 0;
+    }
+    .avatar-frame[data-style="diamond"], .avatar-frame[data-style="diamond"] .avatar {
+      clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%); border-radius: 0;
+    }
+    .avatar-frame[data-style="octagon"], .avatar-frame[data-style="octagon"] .avatar {
+      clip-path: polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%); border-radius: 0;
+    }
+    .avatar-frame[data-style="squircle"] { border-radius: 34%; }
+    .avatar-frame[data-style="squircle"] .avatar { border-radius: 31%; }
+    .avatar-frame[data-style="star"], .avatar-frame[data-style="star"] .avatar {
+      clip-path: polygon(50% 0%,61% 34%,98% 35%,68% 57%,79% 94%,50% 72%,21% 94%,32% 57%,2% 35%,39% 34%);
+      border-radius: 0;
+    }
+    .avatar-frame[data-style="ticket"], .avatar-frame[data-style="ticket"] .avatar {
+      clip-path: polygon(0 0,100% 0,100% 36%,92% 42%,92% 58%,100% 64%,100% 100%,0 100%,0 64%,8% 58%,8% 42%,0 36%);
+      border-radius: 0;
+    }
+    .avatar-frame[data-style="leaf"], .avatar-frame[data-style="leaf"] .avatar {
+      clip-path: ellipse(48% 50% at 50% 50%); border-radius: 0;
+    }
     .avatar {
       display: block; width: 100%; height: 100%; object-fit: cover;
       border-radius: 28px; background: var(--surface);
@@ -512,17 +535,53 @@
     <h2 class="settings-title">Appearance</h2>
     <label class="setting-label" for="font-choice">Font</label>
     <select class="setting-select" id="font-choice">
-      <option value="DM Sans">DM Sans</option>
-      <option value="Space Grotesk">Space Grotesk</option>
-      <option value="Nunito">Nunito</option>
-      <option value="Outfit">Outfit</option>
-      <option value="Prompt">Prompt</option>
-      <option value="Inter">Inter</option>
-      <option value="Manrope">Manrope</option>
-      <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
-      <option value="Kanit">Kanit</option>
+      <optgroup label="Modern">
+        <option value="DM Sans">DM Sans</option>
+        <option value="Inter">Inter</option>
+        <option value="Manrope">Manrope</option>
+        <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
+        <option value="Space Grotesk">Space Grotesk</option>
+        <option value="Outfit">Outfit</option>
+        <option value="Rubik">Rubik</option>
+        <option value="Fira Sans">Fira Sans</option>
+        <option value="IBM Plex Sans">IBM Plex Sans</option>
+        <option value="Ubuntu">Ubuntu</option>
+      </optgroup>
+      <optgroup label="Rounded & Cute">
+        <option value="Nunito">Nunito</option>
+        <option value="Comfortaa">Comfortaa</option>
+        <option value="Quicksand">Quicksand</option>
+        <option value="Poppins">Poppins</option>
+      </optgroup>
+      <optgroup label="Display & Thai">
+        <option value="Raleway">Raleway</option>
+        <option value="Lora">Lora</option>
+        <option value="Playfair Display">Playfair Display</option>
+        <option value="Prompt">Prompt</option>
+        <option value="Kanit">Kanit</option>
+      </optgroup>
     </select>
-    <p class="setting-hint">Tap your profile picture to change its frame.</p>
+    <label class="setting-label" for="frame-choice">Profile shape</label>
+    <select class="setting-select" id="frame-choice">
+      <optgroup label="Classic">
+        <option value="classic">Rounded square</option>
+        <option value="orbit">Circle</option>
+        <option value="soft">Pastel rounded</option>
+        <option value="minimal">Minimal square</option>
+      </optgroup>
+      <optgroup label="Geometric">
+        <option value="hexagon">Hexagon</option>
+        <option value="diamond">Diamond</option>
+        <option value="octagon">Octagon</option>
+        <option value="squircle">Squircle</option>
+      </optgroup>
+      <optgroup label="Playful">
+        <option value="star">Star</option>
+        <option value="ticket">Ticket</option>
+        <option value="leaf">Leaf</option>
+      </optgroup>
+    </select>
+    <p class="setting-hint">Choose a font and profile shape. You can also tap your profile picture to cycle through shapes.</p>
     <div class="menu-sakura">
       <span class="setting-label">Sakura effect</span>
       <md-filled-tonal-button class="sakura-toggle" id="sakura-toggle" aria-pressed="false" aria-label="Enable Sakura">
@@ -689,8 +748,10 @@
     const menuToggle = document.getElementById("menu-toggle");
     const settingsPanel = document.getElementById("settings-panel");
     const fontChoice = document.getElementById("font-choice");
+    const frameChoice = document.getElementById("frame-choice");
     const avatarFrame = document.getElementById("avatar-frame");
-    const frameStyles = ["classic", "orbit", "soft", "minimal"];
+    const frameStyles = ["classic", "orbit", "soft", "minimal", "hexagon", "diamond", "octagon", "squircle", "star", "ticket", "leaf"];
+    const fontStyles = ["DM Sans", "Space Grotesk", "Nunito", "Outfit", "Prompt", "Inter", "Manrope", "Plus Jakarta Sans", "Kanit", "Rubik", "Poppins", "Raleway", "Comfortaa", "Quicksand", "Ubuntu", "Fira Sans", "IBM Plex Sans", "Lora", "Playfair Display"];
     function setFont(font) {
       document.documentElement.style.setProperty("--site-font", '"' + font + '", sans-serif');
       document.body.style.fontFamily = '"' + font + '", sans-serif';
@@ -706,13 +767,16 @@
     }
     const savedFont = localStorage.getItem("about-font") || "DM Sans";
     const savedFrame = localStorage.getItem("about-frame") || "classic";
-    fontChoice.value = savedFont;
-    setFont(savedFont);
+    fontChoice.value = fontStyles.includes(savedFont) ? savedFont : "DM Sans";
+    setFont(fontChoice.value);
     setFrame(frameStyles.includes(savedFrame) ? savedFrame : "classic");
+    frameChoice.value = avatarFrame.dataset.style;
     fontChoice.addEventListener("change", () => setFont(fontChoice.value));
+    frameChoice.addEventListener("change", () => setFrame(frameChoice.value));
     avatarFrame.addEventListener("click", () => {
       const next = frameStyles[(frameStyles.indexOf(avatarFrame.dataset.style) + 1) % frameStyles.length];
       setFrame(next);
+      frameChoice.value = next;
     });
     menuToggle.addEventListener("click", () => {
       const open = settingsPanel.classList.toggle("open");
