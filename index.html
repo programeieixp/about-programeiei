@@ -671,7 +671,7 @@
     }
 
   
-    /* ===== v1.1.7 visual refresh ===== */
+    /* ===== v1.1.8 visual refresh ===== */
     :root {
       --ease: cubic-bezier(.16,1,.3,1);
       --pink: #f4c5e3;
@@ -885,7 +885,7 @@
     }
 
   
-    /* v1.1.7 visual refresh: refined desktop menu + pointer-following ambient light */
+    /* v1.1.8 visual refresh: refined desktop menu + pointer-following ambient light */
     .topbar {
       width: min(100% - 48px, 1040px);
       padding: 9px 10px 9px 16px;
@@ -1044,9 +1044,36 @@
       .eyebrow.greeting-change { animation: none !important; }
     }
 
+
+    /* v1.1.8 — scroll progress + interactive clock format */
+    .scroll-progress {
+      position: fixed; z-index: 90; inset: 0 auto auto 0;
+      width: 100%; height: 3px; pointer-events: none;
+      transform: scaleX(0); transform-origin: left center;
+      background: linear-gradient(90deg, #f4c5e3, #d0c2fb, #a9dce6);
+      box-shadow: 0 0 12px #f2b9dc88, 0 0 24px #cdbbf544;
+      will-change: transform;
+    }
+    #time-toggle { cursor: pointer; outline: none; }
+    #time-toggle:focus-visible {
+      border-color: #f2b9dcaa;
+      box-shadow: 0 0 0 3px #f2b9dc22, inset 0 1px #ffffff12;
+    }
+    #time-toggle .device-value::after {
+      content: " · tap to switch";
+      color: #bba8c4; font-size: .66em; font-weight: 500;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      #time-toggle:hover {
+        transform: translateY(-3px); border-color: #f2b9dc55;
+        background: #f2b9dc12; box-shadow: 0 9px 22px #08050d30, inset 0 1px #ffffff12;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) { .scroll-progress { box-shadow: none; } }
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
   <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
   <div class="loader" id="loader" role="status" aria-label="Loading">
@@ -1154,7 +1181,7 @@
           <div class="device-copy"><span class="device-label">Platform</span><span class="device-value" id="platform-name">Detecting…</span></div>
         </div>
         
-        <div class="device-item">
+        <div class="device-item" id="time-toggle" role="button" tabindex="0" aria-label="Switch clock to 12-hour format" title="Tap to switch between 24-hour and 12-hour time">
           <md-icon>schedule</md-icon>
           <div class="device-copy"><span class="device-label">Local time</span><span class="device-value time-value" id="local-time">--:--:--</span></div>
         </div>
@@ -1162,7 +1189,7 @@
           <md-icon>calendar_month</md-icon>
           <div class="device-copy"><span class="device-label">Date</span><span class="device-value date-value" id="local-date">Loading…</span></div>
         </div>
-        <div class="site-version">Website version · v1.1.7</div>
+        <div class="site-version">Website version · v1.1.8</div>
       </div>
       <md-filled-button class="back" href="https://linktr.ee/ProgrameieiMc"><md-icon slot="icon">arrow_back</md-icon>Go back to Linktree</md-filled-button>
     </section>
@@ -1301,9 +1328,12 @@
     // Live clock and date use the visitor's own local timezone and Thai calendar format.
     const timeNode = document.getElementById("local-time");
     const dateNode = document.getElementById("local-date");
-    const timeFormatter = new Intl.DateTimeFormat("th-TH", {
-      hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
-    });
+    let use24Hour = true;
+    function formatLocalTime(date) {
+      return new Intl.DateTimeFormat("th-TH", {
+        hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: !use24Hour
+      }).format(date);
+    }
     const dateFormatter = new Intl.DateTimeFormat("th-TH", {
       weekday: "short", day: "numeric", month: "long", year: "numeric"
     });
@@ -1335,7 +1365,7 @@
     }
     function updateLocalClock() {
       const now = new Date();
-      timeNode.textContent = timeFormatter.format(now);
+      timeNode.textContent = formatLocalTime(now);
       dateNode.textContent = dateFormatter.format(now);
       const hour = now.getHours();
       const greeting = hour >= 5 && hour < 12 ? "Good morning"
@@ -1348,8 +1378,43 @@
         typeGreeting(eyebrow, greeting);
       }
     }
+    const timeToggle = document.getElementById("time-toggle");
+    function toggleClockFormat() {
+      use24Hour = !use24Hour;
+      timeToggle.setAttribute("aria-label", "Switch clock to " + (use24Hour ? "12-hour" : "24-hour") + " format");
+      timeToggle.title = use24Hour ? "24-hour clock · tap for 12-hour" : "12-hour clock · tap for 24-hour";
+      if (!reduced && timeNode.animate) {
+        timeNode.animate(
+          [{ opacity: .35, transform: "translateY(3px)" }, { opacity: 1, transform: "translateY(0)" }],
+          { duration: 320, easing: "cubic-bezier(.16,1,.3,1)" }
+        );
+      }
+      updateLocalClock();
+    }
+    timeToggle.addEventListener("click", toggleClockFormat);
+    timeToggle.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggleClockFormat();
+      }
+    });
     updateLocalClock();
     window.setInterval(updateLocalClock, 1000);
+
+    // Lightweight scroll progress indicator, updated at most once per frame.
+    const progressBar = document.getElementById("scroll-progress");
+    let progressFrame = 0;
+    function updateScrollProgress() {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+      progressBar.style.transform = "scaleX(" + Math.min(1, Math.max(0, progress)) + ")";
+      progressFrame = 0;
+    }
+    window.addEventListener("scroll", () => {
+      if (!progressFrame) progressFrame = window.requestAnimationFrame(updateScrollProgress);
+    }, { passive: true });
+    window.addEventListener("resize", updateScrollProgress, { passive: true });
+    updateScrollProgress();
 
     const button = document.getElementById("sakura-toggle");
     const sakuraLabel = document.getElementById("sakura-label");
