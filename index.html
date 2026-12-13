@@ -72,15 +72,23 @@
     }
     a { color: inherit; text-decoration: none; }
     .topbar {
-      position: fixed; z-index: 40; top: max(18px, env(safe-area-inset-top));
-      left: 0; right: 0; width: min(100% - 36px, 940px); margin: auto;
+      position: fixed; z-index: 40; top: max(16px, env(safe-area-inset-top));
+      left: 0; right: 0; width: min(100% - 32px, 920px); margin: auto;
+      padding: 8px 9px 8px 13px;
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      border: 1px solid #ffffff1c; border-radius: 999px;
+      background: linear-gradient(110deg,#211b2dcc,#171421d9);
+      box-shadow: 0 12px 40px #05040a55, inset 0 1px #ffffff12;
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
       animation: fade-down .8s var(--ease) both;
     }
     .brand {
       display: inline-flex; align-items: center; gap: 11px;
-      color: #eee4f1; font: 700 .9rem "Space Grotesk", sans-serif; letter-spacing: -.02em;
+      min-height: 42px; padding: 2px 12px 2px 2px; border-radius: 999px;
+      color: #f6edf8; font: 700 .92rem "Space Grotesk", sans-serif; letter-spacing: -.025em;
+      transition: background .35s, color .35s, transform .35s var(--ease);
     }
+    .brand:hover { background: #f2b9dc0c; color: #ffe2f1; transform: translateY(-1px); }
     .brand-mark {
       width: 38px; height: 38px; flex: 0 0 auto; display: block;
       padding: 2px; overflow: hidden; border: 1px solid #f2b9dc70;
@@ -114,8 +122,9 @@
       padding: clamp(26px, 6vw, 54px);
       border: 1px solid #ffffff1c; border-radius: 34px;
       background: linear-gradient(145deg, #211b2cf2, #171521f5 72%);
-      box-shadow: 0 32px 100px #05040a88, inset 0 1px #ffffff14;
-      backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px);
+      box-shadow: 0 38px 110px #05040a99, inset 0 1px #ffffff18, 0 0 55px #d89bc40a;
+      backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
+      transition: border-color .5s, box-shadow .5s;
       animation: card-in 1s var(--ease) both;
     }
     .card::before {
@@ -127,8 +136,12 @@
     }
     .card::after {
       content: ""; position: absolute; z-index: -1; pointer-events: none;
-      width: 230px; height: 230px; left: -170px; bottom: -170px;
-      border-radius: 50%; background: #a66ab0; filter: blur(90px); opacity: .16;
+      width: 260px; height: 260px; left: -180px; bottom: -185px;
+      border-radius: 50%; background: #a66ab0; filter: blur(95px); opacity: .19;
+    }
+    .card:hover {
+      border-color: #f2b9dc35;
+      box-shadow: 0 42px 120px #05040aaa, inset 0 1px #ffffff20, 0 0 70px #d89bc410;
     }
     .profile {
       display: grid; grid-template-columns: 112px minmax(0,1fr);
@@ -274,7 +287,7 @@
     }
     @media (max-width: 560px) {
       body { padding: 92px 14px 28px; }
-      .topbar { width: calc(100% - 28px); }
+      .topbar { width: calc(100% - 24px); padding: 7px 7px 7px 10px; }
       .card { padding: 27px 21px; border-radius: 27px; }
       .profile { grid-template-columns: 82px minmax(0,1fr); gap: 17px; }
       .avatar-frame { width: 82px; border-radius: 25px; }
@@ -300,7 +313,7 @@
     </div>
   </div>
   <header class="topbar">
-    <a class="brand" href="https://linktr.ee/ProgrameieiMc" aria-label="programeieimc">
+    <a class="brand" href="./" aria-label="Refresh page" title="Refresh page">
       <span class="brand-mark"><img src="profile.png" alt=""></span>
       <span>programeieimc</span>
     </a>
