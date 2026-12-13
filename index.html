@@ -1310,6 +1310,26 @@
       .card-sheen { animation: none !important; }
       .section-head::before { transition: none !important; }
     }
+
+    /* v1.2.8 — stable mobile topbar: no glow/flicker at scroll boundaries */
+    @media (hover: none), (pointer: coarse) {
+      .topbar,
+      .topbar.mobile-compact {
+        width: calc(100% - 24px) !important;
+        box-shadow: 0 12px 32px #05040a55, inset 0 1px #ffffff12 !important;
+        transition: padding .28s cubic-bezier(.16,1,.3,1), background .28s ease !important;
+      }
+      .topbar.mobile-compact {
+        padding-top: 6px !important;
+        padding-bottom: 6px !important;
+        background: #1b1725f2 !important;
+      }
+      .menu-toggle,
+      .menu-toggle:active {
+        box-shadow: none !important;
+        filter: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1429,7 +1449,7 @@
           <md-icon>calendar_month</md-icon>
           <div class="device-copy"><span class="device-label">Date</span><span class="device-value date-value" id="local-date">Loading…</span></div>
         </div>
-        <div class="site-version">Website version · v1.2.7</div>
+        <div class="site-version">Website version · v1.2.8</div>
       </div>
       <md-filled-button class="back" href="https://linktr.ee/ProgrameieiMc"><md-icon slot="icon">arrow_back</md-icon>Go back to Linktree</md-filled-button>
     </section>
@@ -1926,8 +1946,15 @@
     if (touchMode.matches) {
       const mobileTopbar = document.querySelector(".topbar");
       let compactFrame = 0;
+      let compactState = false;
       const updateCompactBar = () => {
-        mobileTopbar.classList.toggle("mobile-compact", window.scrollY > 70);
+        const y = Math.max(0, window.scrollY || 0);
+        // Hysteresis prevents the compact state flickering during touch overscroll.
+        if (!compactState && y > 90) compactState = true;
+        else if (compactState && y < 42) compactState = false;
+        if (mobileTopbar.classList.contains("mobile-compact") !== compactState) {
+          mobileTopbar.classList.toggle("mobile-compact", compactState);
+        }
         compactFrame = 0;
       };
       window.addEventListener("scroll", () => {
