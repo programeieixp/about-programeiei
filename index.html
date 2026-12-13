@@ -360,6 +360,18 @@
       will-change: transform, opacity;
       pointer-events: none;
     }
+    .season-particle {
+      position: absolute; top: -34px; left: var(--left); color: var(--particle-color, #fff);
+      font-size: var(--size); opacity: 0; text-shadow: 0 2px 10px #0005;
+      animation: sakura-fall var(--duration) linear forwards; will-change: transform, opacity;
+    }
+    body.season-christmas { --pink:#f3c5d8; --lavender:#c5e7f5; }
+    body.season-halloween { --pink:#ffad66; --lavender:#b69be8; }
+    body.season-newyear { --pink:#f6d78b; --lavender:#b9d9f5; }
+    body.season-christmas .card { border-color:#d8edf044; }
+    body.season-halloween .card { border-color:#ffad6640; }
+    body.season-newyear .card { border-color:#f6d78b40; }
+
     .loader {
       position: fixed; inset: 0; z-index: 100;
       display: grid; place-items: center;
@@ -516,7 +528,7 @@
   <div class="grain" aria-hidden="true"></div>
   <div class="loader" id="loader" role="status" aria-label="Loading">
     <div class="loader-inner">
-      <img class="loader-avatar" src="profile.png" alt="" width="88" height="88" decoding="async" fetchpriority="high">
+      <img class="loader-avatar" id="loader-avatar" src="profile.png" alt="" width="88" height="88" decoding="async" fetchpriority="high">
       <div class="loader-line" aria-hidden="true"></div>
       <div class="loader-welcome" id="loader-welcome" aria-live="polite">Welcome!</div>
     </div>
@@ -628,6 +640,55 @@
     const title = document.getElementById("typed-title");
     const handle = document.getElementById("typed-handle");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Seasonal appearance follows the visitor's local calendar date.
+    const seasonalLayer = document.getElementById("sakura-layer");
+    const profileImages = [document.querySelector(".avatar"), document.getElementById("loader-avatar")];
+    let seasonTimer = null;
+    function getSeason(date = new Date()) {
+      const month = date.getMonth() + 1, day = date.getDate();
+      if (month === 12 && day >= 25 && day <= 28) return "christmas";
+      if ((month === 12 && day === 30) || (month === 12 && day === 31) || (month === 1 && day === 1)) return "newyear";
+      if (month === 10 && day === 31) return "halloween";
+      return "normal";
+    }
+    function makeSeasonParticle(season) {
+      if (document.hidden || seasonalLayer.childElementCount >= (season === "christmas" ? 24 : 12)) return;
+      const particle = document.createElement("span");
+      particle.className = "season-particle";
+      const symbols = season === "christmas" ? ["❄","✦","❅"] : season === "halloween" ? ["✦","·","🦇"] : ["✦","★","✨"];
+      particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      particle.style.setProperty("--left", (Math.random() * 100) + "vw");
+      particle.style.setProperty("--size", (season === "christmas" ? 10 + Math.random() * 12 : 12 + Math.random() * 10) + "px");
+      particle.style.setProperty("--duration", (season === "christmas" ? 8 + Math.random() * 5 : 7 + Math.random() * 4) + "s");
+      particle.style.setProperty("--drift", (Math.random() * 100 - 50) + "px");
+      particle.style.setProperty("--spin", (Math.random() * 240 - 120) + "deg");
+      particle.style.setProperty("--particle-color", season === "christmas" ? "#e8f7ff" : season === "halloween" ? "#ffb46e" : "#ffe6a3");
+      seasonalLayer.appendChild(particle);
+      particle.addEventListener("animationend", () => particle.remove(), { once:true });
+    }
+    function applySeason() {
+      const season = getSeason();
+      document.body.classList.remove("season-christmas","season-halloween","season-newyear");
+      if (season !== "normal") document.body.classList.add("season-" + season);
+      const avatarSrc = season === "christmas" ? "profile-cm.png" : "profile.png";
+      profileImages.forEach(img => {
+        if (img && !img.src.endsWith("/" + avatarSrc)) img.src = avatarSrc;
+      });
+      if (seasonTimer !== null) window.clearInterval(seasonTimer);
+      seasonTimer = null;
+      seasonalLayer.querySelectorAll(".season-particle").forEach(el => el.remove());
+      if (season !== "normal" && !reduced) {
+        makeSeasonParticle(season);
+        seasonTimer = window.setInterval(() => makeSeasonParticle(season), season === "christmas" ? 420 : 850);
+      }
+    }
+    applySeason();
+    window.setInterval(() => {
+      const nextSeason = getSeason();
+      const active = ["christmas","halloween","newyear"].find(name => document.body.classList.contains("season-" + name)) || "normal";
+      if (nextSeason !== active) applySeason();
+    }, 60000);
     let revealed = false;
     let typingStarted = false;
 
