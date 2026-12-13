@@ -1913,8 +1913,16 @@
           ripple.setAttribute("aria-hidden", "true");
           ripple.style.left = (event.clientX - rect.left) + "px";
           ripple.style.top = (event.clientY - rect.top) + "px";
+          const oldPosition = target.style.position;
+          const oldOverflow = target.style.overflow;
+          if (getComputedStyle(target).position === "static") target.style.position = "relative";
+          target.style.overflow = "hidden";
           target.appendChild(ripple);
-          ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+          ripple.addEventListener("animationend", () => {
+            ripple.remove();
+            target.style.position = oldPosition;
+            target.style.overflow = oldOverflow;
+          }, { once: true });
         }, { passive: true });
       });
 
