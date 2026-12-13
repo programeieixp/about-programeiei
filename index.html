@@ -251,17 +251,36 @@
     md-filled-button.back:hover { transform: translateY(-3px); filter: brightness(1.06); box-shadow: 0 14px 34px #dba8df40; }
     md-filled-button.back:active { transform: scale(.985); }
     .device-info {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-      margin: 20px 0 18px; padding: 14px 15px;
-      border: 1px solid #ffffff16; border-radius: 18px;
-      background: linear-gradient(120deg,#ffffff08,#f2b9dc08);
+      position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 11px;
+      margin: 22px 0 19px; padding: 15px;
+      border: 1px solid #ffffff19; border-radius: 22px;
+      background: linear-gradient(135deg,#ffffff09 0%,#f2b9dc0b 52%,#cdbbf508 100%);
+      box-shadow: inset 0 1px #ffffff0c, 0 10px 28px #08050d20;
     }
-    .device-item { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .device-item md-icon { color: var(--pink); font-size: 20px; flex: 0 0 auto; }
-    .device-copy { display: grid; gap: 2px; min-width: 0; }
-    .device-label { color: #988aa2; font-size: .65rem; letter-spacing: .08em; text-transform: uppercase; }
-    .device-value { color: #f7f1fa; font-size: .78rem; font-weight: 700; overflow-wrap: anywhere; }
-    .site-version { grid-column: 1 / -1; display: flex; justify-content: flex-end; color: #988aa2; font-size: .66rem; letter-spacing: .06em; }
+    .device-info::before {
+      content: "CURRENT SESSION"; grid-column: 1 / -1;
+      color: #a99ab2; font-size: .62rem; font-weight: 800;
+      letter-spacing: .15em;
+    }
+    .device-item {
+      display: flex; align-items: center; gap: 10px; min-width: 0;
+      padding: 11px 10px; border: 1px solid #ffffff10; border-radius: 15px;
+      background: #100e1838;
+    }
+    .device-item md-icon {
+      display: grid; place-items: center; width: 34px; height: 34px;
+      padding: 7px; border-radius: 11px; flex: 0 0 auto;
+      color: var(--pink); background: #f2b9dc12; font-size: 20px;
+    }
+    .device-copy { display: grid; gap: 4px; min-width: 0; }
+    .device-label { color: #a99ab2; font-size: .61rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .device-value { color: #fbf5fc; font-size: .82rem; font-weight: 700; overflow-wrap: anywhere; }
+    .site-version {
+      grid-column: 1 / -1; justify-self: end; display: inline-flex; align-items: center;
+      padding: 5px 9px; border: 1px solid #ffffff12; border-radius: 999px;
+      color: #b9aabd; background: #ffffff06; font: 600 .63rem "Space Grotesk",sans-serif;
+      letter-spacing: .04em;
+    }
     .bottom-note {
       display: flex; justify-content: center; margin: 19px 0 0;
       color: #84778e; font-size: .72rem; letter-spacing: .06em;
@@ -333,8 +352,11 @@
       .handle { font-size: .86rem; }
       .intro { margin: 29px 0 32px; padding: 17px 18px; font-size: .94rem; }
       .links { grid-template-columns: 1fr; gap: 10px; }
-      .device-info { gap: 12px 8px; padding: 13px; }
+      .device-info { gap: 9px; padding: 12px; border-radius: 19px; }
+      .device-item { gap: 8px; padding: 9px 7px; border-radius: 13px; }
+      .device-item md-icon { width: 30px; height: 30px; padding: 6px; font-size: 18px; }
       .device-value { font-size: .73rem; }
+      .device-label { font-size: .57rem; }
       md-outlined-button.social-link { --md-outlined-button-container-height: 61px; }
     }
     @media (prefers-reduced-motion: reduce) {
