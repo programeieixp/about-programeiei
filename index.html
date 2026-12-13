@@ -30,6 +30,9 @@
       --shape-md: 18px;
     }
     * { box-sizing: border-box; }
+    /* Prevent accidental text selection; links and controls remain clickable. */
+    body { -webkit-user-select: none; user-select: none; }
+    img { -webkit-user-drag: none; user-drag: none; }
     html { scroll-behavior: smooth; }
     body {
       min-height: 100vh; margin: 0; padding: 36px 18px;
