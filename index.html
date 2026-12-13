@@ -199,35 +199,27 @@
       transition: border-radius .35s var(--ease), background .35s, box-shadow .35s, transform .35s;
     }
     .avatar-frame:focus-visible { outline: 2px solid #fff0f8; outline-offset: 6px; }
+    /* All frame styles keep the full portrait visible; shapes animate through rounded corners. */
     .avatar-frame[data-style="orbit"] { border-radius: 50%; background: conic-gradient(from 30deg, #f2b9dc, #9b83cf, #a8d8df, #f2b9dc); box-shadow: 0 0 0 5px #f2b9dc12, 0 0 28px #dca7e05a; }
     .avatar-frame[data-style="soft"] { border-radius: 25px; background: linear-gradient(135deg,#f8d5e9,#cdbbf5,#a9dce6); box-shadow: 0 0 0 3px #ffffff18, 0 15px 36px #08050d70; }
     .avatar-frame[data-style="minimal"] { border-radius: 22px; padding: 3px; background: linear-gradient(145deg,#ffffff8a,#ffffff16); box-shadow: 0 8px 28px #08050d70; }
     .avatar-frame[data-style="orbit"] .avatar { border-radius: 50%; }
     .avatar-frame[data-style="soft"] .avatar { border-radius: 20px; }
     .avatar-frame[data-style="minimal"] .avatar { border-radius: 19px; }
-    .avatar-frame[data-style="hexagon"], .avatar-frame[data-style="hexagon"] .avatar {
-      clip-path: polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%);
-      border-radius: 0;
-    }
-    .avatar-frame[data-style="diamond"], .avatar-frame[data-style="diamond"] .avatar {
-      clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%); border-radius: 0;
-    }
-    .avatar-frame[data-style="octagon"], .avatar-frame[data-style="octagon"] .avatar {
-      clip-path: polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%); border-radius: 0;
-    }
+    .avatar-frame[data-style="hexagon"] { border-radius: 24% / 14%; }
+    .avatar-frame[data-style="hexagon"] .avatar { border-radius: 21% / 12%; }
+    .avatar-frame[data-style="diamond"] { border-radius: 34% 12% 34% 12%; }
+    .avatar-frame[data-style="diamond"] .avatar { border-radius: 30% 10% 30% 10%; }
+    .avatar-frame[data-style="octagon"] { border-radius: 28%; }
+    .avatar-frame[data-style="octagon"] .avatar { border-radius: 24%; }
     .avatar-frame[data-style="squircle"] { border-radius: 34%; }
     .avatar-frame[data-style="squircle"] .avatar { border-radius: 31%; }
-    .avatar-frame[data-style="star"], .avatar-frame[data-style="star"] .avatar {
-      clip-path: polygon(50% 0%,61% 34%,98% 35%,68% 57%,79% 94%,50% 72%,21% 94%,32% 57%,2% 35%,39% 34%);
-      border-radius: 0;
-    }
-    .avatar-frame[data-style="ticket"], .avatar-frame[data-style="ticket"] .avatar {
-      clip-path: polygon(0 0,100% 0,100% 36%,92% 42%,92% 58%,100% 64%,100% 100%,0 100%,0 64%,8% 58%,8% 42%,0 36%);
-      border-radius: 0;
-    }
-    .avatar-frame[data-style="leaf"], .avatar-frame[data-style="leaf"] .avatar {
-      clip-path: ellipse(48% 50% at 50% 50%); border-radius: 0;
-    }
+    .avatar-frame[data-style="star"] { border-radius: 42% 18% 42% 18%; }
+    .avatar-frame[data-style="star"] .avatar { border-radius: 38% 15% 38% 15%; }
+    .avatar-frame[data-style="ticket"] { border-radius: 12px 30px 12px 30px; }
+    .avatar-frame[data-style="ticket"] .avatar { border-radius: 9px 26px 9px 26px; }
+    .avatar-frame[data-style="leaf"] { border-radius: 50% 18% 50% 18%; }
+    .avatar-frame[data-style="leaf"] .avatar { border-radius: 46% 15% 46% 15%; }
     .avatar {
       display: block; width: 100%; height: 100%; object-fit: cover;
       border-radius: 28px; background: var(--surface);
@@ -235,6 +227,18 @@
     }
     .avatar-frame:hover .avatar { transform: scale(.96) rotate(2deg); }
     .avatar-frame:active { transform: scale(.96); }
+    .avatar-frame.is-changing { animation: frame-change .52s cubic-bezier(.2,.8,.2,1); }
+    .avatar-frame.is-changing .avatar { animation: portrait-change .52s cubic-bezier(.2,.8,.2,1); }
+    @keyframes frame-change {
+      0% { transform: scale(1) rotate(0); filter: brightness(1); }
+      45% { transform: scale(.94) rotate(2deg); filter: brightness(1.12); }
+      100% { transform: scale(1) rotate(0); filter: brightness(1); }
+    }
+    @keyframes portrait-change {
+      0% { opacity: 1; transform: scale(1); }
+      45% { opacity: .82; transform: scale(.965); }
+      100% { opacity: 1; transform: scale(1); }
+    }
     .eyebrow {
       margin: 0 0 9px; color: var(--pink); font-size: .7rem;
       font-weight: 800; letter-spacing: .19em; text-transform: uppercase;
@@ -822,8 +826,19 @@
       document.querySelectorAll("md-filled-button.back").forEach(el => el.style.setProperty("--md-filled-button-label-text-font", '"' + font + '", sans-serif'));
       localStorage.setItem("about-font", font);
     }
+    let frameAnimationTimer = null;
     function setFrame(style) {
+      if (!frameStyles.includes(style)) return;
+      if (avatarFrame.dataset.style === style) return;
+      avatarFrame.classList.remove("is-changing");
+      void avatarFrame.offsetWidth;
       avatarFrame.dataset.style = style;
+      avatarFrame.classList.add("is-changing");
+      if (frameAnimationTimer !== null) window.clearTimeout(frameAnimationTimer);
+      frameAnimationTimer = window.setTimeout(() => {
+        avatarFrame.classList.remove("is-changing");
+        frameAnimationTimer = null;
+      }, 560);
       localStorage.setItem("about-frame", style);
     }
     const savedFont = localStorage.getItem("about-font") || "DM Sans";
