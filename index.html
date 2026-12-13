@@ -264,7 +264,7 @@
       box-shadow: inset -2px -2px 4px #b96e9b24, 0 2px 9px #eeb8d52b;
       opacity: 0;
       transform-origin: center;
-      animation: sakura-fall var(--duration) cubic-bezier(.2,.55,.45,1) forwards;
+      animation: sakura-fall var(--duration) linear forwards;
       will-change: transform, opacity;
       pointer-events: none;
     }
@@ -301,11 +301,11 @@
     @keyframes loader-float { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-7px) rotate(2deg); } }
     @keyframes loading { from { transform: translateX(-120%); } to { transform: translateX(280%); } }
     @keyframes sakura-fall {
-      0% { opacity: 0; transform: translate3d(0,-3vh,0) rotate(0deg) scale(.82); }
-      10% { opacity: var(--petal-opacity); }
-      48% { transform: translate3d(calc(var(--drift) * .42),48vh,0) rotate(calc(var(--spin) * .45)) scale(1); }
-      88% { opacity: var(--petal-opacity); }
-      100% { opacity: 0; transform: translate3d(var(--drift),108vh,0) rotate(var(--spin)) scale(.88); }
+      0% { opacity: 0; transform: translate3d(0,-3vh,0) rotate(0deg) scale(.88); }
+      8% { opacity: var(--petal-opacity); }
+      50% { transform: translate3d(calc(var(--drift) * .5),52vh,0) rotate(calc(var(--spin) * .5)) scale(1); }
+      92% { opacity: var(--petal-opacity); }
+      100% { opacity: 0; transform: translate3d(var(--drift),108vh,0) rotate(var(--spin)) scale(.92); }
     }
     @media (max-width: 560px) {
       body::before, body::after { width: 260px; height: 260px; filter: blur(68px); }
@@ -417,7 +417,7 @@
       el.style.setProperty("--left", (Math.random() * 100) + "vw");
       el.style.setProperty("--width", (7 + Math.random() * 5) + "px");
       el.style.setProperty("--height", (10 + Math.random() * 7) + "px");
-      el.style.setProperty("--duration", (11 + Math.random() * 5) + "s");
+      el.style.setProperty("--duration", (8.5 + Math.random() * 1.8) + "s");
       el.style.setProperty("--drift", (Math.random() * 110 - 55) + "px");
       el.style.setProperty("--spin", (Math.random() * 420 - 210) + "deg");
       el.style.setProperty("--petal-opacity", (.48 + Math.random() * .25).toFixed(2));
