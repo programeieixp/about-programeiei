@@ -228,7 +228,7 @@
     @keyframes loader-float { 0%,100% { transform: translateY(0) rotate(-2deg) scale(1); } 50% { transform: translateY(-8px) rotate(2deg) scale(1.025); } }
     .sakura-toggle {
       position: fixed; z-index: 30; right: max(20px, env(safe-area-inset-right));
-      bottom: max(20px, env(safe-area-inset-bottom));
+      top: max(20px, env(safe-area-inset-top));
       --md-filled-tonal-button-container-height: 52px;
       --md-filled-tonal-button-container-shape: 999px;
       --md-filled-tonal-button-label-text-font: "DM Sans",sans-serif;
@@ -240,7 +240,14 @@
       opacity: 0; transform: translateY(12px) scale(.96); pointer-events: none;
       transition: opacity .65s var(--ease-out), transform .65s var(--ease-out), filter .3s;
     }
-    body.page-ready .sakura-toggle { opacity: 1; transform: none; pointer-events: auto; }
+    body.page-ready .sakura-toggle {
+      opacity: 1; transform: none; pointer-events: auto;
+      animation: sakura-button-glow 3.2s ease-in-out infinite;
+    }
+    @keyframes sakura-button-glow {
+      0%,100% { box-shadow: 0 10px 32px #08050d80, 0 0 0 1px #f5b5dc30; }
+      50% { box-shadow: 0 12px 36px #08050d90, 0 0 18px #f5b5dc65; }
+    }
     .sakura-toggle:hover { filter: brightness(1.15); transform: translateY(-3px); }
     .sakura-toggle[aria-pressed="true"] {
       --md-filled-tonal-button-container-color: #efb9df;
