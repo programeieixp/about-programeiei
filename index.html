@@ -354,6 +354,27 @@
     }
 
 
+
+    /* v1.2.1 — tiny card sparkles + keyboard shortcuts */
+    .card-sparkle {
+      position: absolute; z-index: 4; pointer-events: none; color: #f8d5ed;
+      font-size: var(--sparkle-size, 13px); line-height: 1;
+      text-shadow: 0 0 10px #f2b9dcbb, 0 0 20px #cdbbf588;
+      transform: translate(-50%, -50%) scale(.35) rotate(-18deg);
+      opacity: 0; animation: card-sparkle-pop .72s cubic-bezier(.16,1,.3,1) forwards;
+    }
+    @keyframes card-sparkle-pop {
+      15% { opacity: 1; }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--sparkle-dx)), calc(-50% + var(--sparkle-dy))) scale(1.25) rotate(38deg); }
+    }
+    .menu-toggle.shortcut-pulse {
+      box-shadow: 0 0 0 4px #f2b9dc20, 0 0 24px #f2b9dc55;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card-sparkle { display: none !important; }
+      .menu-toggle.shortcut-pulse { box-shadow: none !important; }
+    }
+
     /* v1.2.0 — subtle card tilt + tactile link feedback */
     @media (min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
       .card.tilt-active {
@@ -1254,7 +1275,7 @@
           <md-icon>calendar_month</md-icon>
           <div class="device-copy"><span class="device-label">Date</span><span class="device-value date-value" id="local-date">Loading…</span></div>
         </div>
-        <div class="site-version">Website version · v1.2.0</div>
+        <div class="site-version">Website version · v1.2.1</div>
       </div>
       <md-filled-button class="back" href="https://linktr.ee/ProgrameieiMc"><md-icon slot="icon">arrow_back</md-icon>Go back to Linktree</md-filled-button>
     </section>
@@ -1628,6 +1649,56 @@
     const settingsPanel = document.getElementById("settings-panel");
     const fontChoice = document.getElementById("font-choice");
     const frameChoice = document.getElementById("frame-choice");
+
+    // Small sparkle burst when tapping empty space inside the profile card.
+    const sparkleCard = document.querySelector(".card");
+    if (sparkleCard && !reduced) {
+      sparkleCard.addEventListener("pointerdown", event => {
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        if (event.target.closest("a, button, md-outlined-button, md-filled-button, select, input, textarea, [role='button']")) return;
+        if (sparkleCard.querySelectorAll(".card-sparkle").length > 18) return;
+        const bounds = sparkleCard.getBoundingClientRect();
+        const glyphs = ["✦", "✧", "⋆"];
+        for (let i = 0; i < 5; i++) {
+          const sparkle = document.createElement("span");
+          sparkle.className = "card-sparkle";
+          sparkle.setAttribute("aria-hidden", "true");
+          sparkle.textContent = glyphs[i % glyphs.length];
+          sparkle.style.left = (event.clientX - bounds.left + (Math.random() - .5) * 34) + "px";
+          sparkle.style.top = (event.clientY - bounds.top + (Math.random() - .5) * 34) + "px";
+          sparkle.style.setProperty("--sparkle-size", (10 + Math.random() * 9) + "px");
+          sparkle.style.setProperty("--sparkle-dx", (Math.random() * 52 - 26) + "px");
+          sparkle.style.setProperty("--sparkle-dy", (Math.random() * 52 - 26) + "px");
+          sparkleCard.appendChild(sparkle);
+          sparkle.addEventListener("animationend", () => sparkle.remove(), { once: true });
+        }
+      }, { passive: true });
+    }
+
+    // Keyboard shortcuts: Ctrl/Cmd + K opens settings; Escape closes them.
+    document.addEventListener("keydown", event => {
+      const editing = event.target.closest("input, textarea, select, [contenteditable='true']");
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k" && !event.altKey) {
+        event.preventDefault();
+        const currentlyOpen = settingsPanel.classList.contains("open");
+        if (!currentlyOpen) {
+          settingsPanel.classList.add("open");
+          menuToggle.setAttribute("aria-expanded", "true");
+          menuToggle.setAttribute("aria-label", "Close appearance settings");
+          menuToggle.querySelector("md-icon").textContent = "close";
+          menuToggle.classList.add("shortcut-pulse");
+          window.setTimeout(() => menuToggle.classList.remove("shortcut-pulse"), 650);
+        }
+      } else if (event.key === "Escape" && settingsPanel.classList.contains("open")) {
+        settingsPanel.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open appearance settings");
+        menuToggle.querySelector("md-icon").textContent = "menu";
+        menuToggle.focus();
+      }
+    });
+
+
     const avatarFrame = document.getElementById("avatar-frame");
     const frameStyles = ["classic", "orbit", "soft", "minimal", "hexagon", "diamond", "octagon", "squircle", "star", "ticket", "leaf"];
     const fontStyles = ["DM Sans", "Space Grotesk", "Nunito", "Outfit", "Prompt", "Inter", "Manrope", "Plus Jakarta Sans", "Kanit", "Rubik", "Poppins", "Raleway", "Comfortaa", "Quicksand", "Ubuntu", "Fira Sans", "IBM Plex Sans", "Lora", "Playfair Display"];
