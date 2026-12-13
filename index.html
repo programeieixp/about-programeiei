@@ -946,10 +946,9 @@
       background: linear-gradient(145deg,#f2b9dc25,#cdbbf51a);
       box-shadow: inset 0 1px #ffffff18, 0 7px 20px #08050d30;
     }
-    .settings-panel::after {
-      content: "PERSONALIZE YOUR SPACE";
-      display: block; margin: 0 0 20px 51px;
-      color: #a99ab9; font-size: .58rem; font-weight: 800; letter-spacing: .17em;
+    .settings-subtitle {
+      margin: 0 0 18px 51px; color: #a99ab9;
+      font-size: .58rem; font-weight: 800; letter-spacing: .17em;
     }
     .setting-label {
       margin: 17px 0 8px; color: #e0d2e9;
@@ -1019,7 +1018,7 @@
         transform-origin: top right;
       }
       .settings-title::before { width: 36px; height: 36px; border-radius: 12px; }
-      .settings-panel::after { margin-left: 47px; }
+      .settings-subtitle { margin-left: 47px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .cursor-glow { display: none !important; }
@@ -1050,6 +1049,7 @@
   <div id="sakura-layer" aria-hidden="true"></div>
   <aside class="settings-panel" id="settings-panel" aria-label="Appearance settings">
     <h2 class="settings-title">Appearance</h2>
+    <p class="settings-subtitle">PERSONALIZE YOUR SPACE</p>
     <label class="setting-label" for="font-choice">Font</label>
     <select class="setting-select" id="font-choice">
       <optgroup label="Modern">
