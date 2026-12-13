@@ -290,6 +290,35 @@
       border-color: #f2b9dc70; box-shadow: 0 12px 28px #08050d40;
     }
     md-outlined-button.social-link:active { transform: scale(.975); }
+    /* v1.2.5 — four touch-first mobile interactions */
+    .mobile-touch-ripple {
+      position: absolute; z-index: 8; width: 18px; height: 18px; border-radius: 50%;
+      pointer-events: none; transform: translate(-50%,-50%) scale(0);
+      background: radial-gradient(circle, #f8d9ec70 0%, #d6c4fa32 48%, transparent 72%);
+      animation: mobile-touch-ripple .62s cubic-bezier(.16,1,.3,1) forwards;
+    }
+    @keyframes mobile-touch-ripple {
+      0% { opacity: .85; transform: translate(-50%,-50%) scale(.25); }
+      100% { opacity: 0; transform: translate(-50%,-50%) scale(8); }
+    }
+    .card.touch-lit {
+      background-image: radial-gradient(circle 150px at var(--touch-x,50%) var(--touch-y,50%), #f2b9dc16, transparent 75%), radial-gradient(ellipse at 92% 0%, #c58bb31a, transparent 38%), linear-gradient(145deg, #211b2cf5, #171521f7 72%);
+    }
+    .device-item.touch-pulse { animation: device-touch-pulse .48s cubic-bezier(.16,1,.3,1); }
+    @keyframes device-touch-pulse {
+      0%,100% { transform: scale(1); border-color: #ffffff10; }
+      45% { transform: scale(.975); border-color: #f2b9dc70; box-shadow: 0 0 22px #f2b9dc20; }
+    }
+    .avatar-frame.swipe-change { animation: frame-change .62s ease-out; }
+    @media (hover: none), (pointer: coarse) {
+      .mobile-touch-ripple { display: block; }
+      .card { transition: background-image .25s ease; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mobile-touch-ripple { display: none !important; }
+      .device-item.touch-pulse, .avatar-frame.swipe-change { animation: none !important; }
+    }
+
     /* v1.2.4 — five subtle interaction details */
     md-outlined-button.social-link {
       translate: var(--mag-x, 0px) var(--mag-y, 0px);
@@ -1338,7 +1367,7 @@
           <md-icon>calendar_month</md-icon>
           <div class="device-copy"><span class="device-label">Date</span><span class="device-value date-value" id="local-date">Loading…</span></div>
         </div>
-        <div class="site-version">Website version · v1.2.4</div>
+        <div class="site-version">Website version · v1.2.5</div>
       </div>
       <md-filled-button class="back" href="https://linktr.ee/ProgrameieiMc"><md-icon slot="icon">arrow_back</md-icon>Go back to Linktree</md-filled-button>
     </section>
@@ -1848,6 +1877,79 @@
 
 
     const avatarFrame = document.getElementById("avatar-frame");
+    // Touch-first enhancements: card glow, tactile ripples, tile pulse and avatar swipe.
+    const touchMode = window.matchMedia("(hover: none), (pointer: coarse)");
+    if (touchMode.matches && !reduced) {
+      const touchCard = document.querySelector(".card");
+      let touchGlowTimer = 0;
+      touchCard.addEventListener("pointerdown", event => {
+        if (event.pointerType !== "touch") return;
+        const rect = touchCard.getBoundingClientRect();
+        touchCard.style.setProperty("--touch-x", (event.clientX - rect.left) + "px");
+        touchCard.style.setProperty("--touch-y", (event.clientY - rect.top) + "px");
+        touchCard.classList.add("touch-lit");
+        window.clearTimeout(touchGlowTimer);
+        touchGlowTimer = window.setTimeout(() => touchCard.classList.remove("touch-lit"), 850);
+      }, { passive: true });
+
+      const touchTargets = document.querySelectorAll(".menu-toggle, .sakura-toggle, .handle-copy, .back-to-top, md-filled-button.back, md-outlined-button.social-link");
+      touchTargets.forEach(target => {
+        target.addEventListener("pointerdown", event => {
+          if (event.pointerType !== "touch") return;
+          const rect = target.getBoundingClientRect();
+          const ripple = document.createElement("span");
+          ripple.className = "mobile-touch-ripple";
+          ripple.setAttribute("aria-hidden", "true");
+          ripple.style.left = (event.clientX - rect.left) + "px";
+          ripple.style.top = (event.clientY - rect.top) + "px";
+          if (getComputedStyle(target).position === "static") target.style.position = "relative";
+          target.style.overflow = "hidden";
+          target.appendChild(ripple);
+          ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+        }, { passive: true });
+      });
+
+      document.querySelectorAll(".device-item").forEach(item => {
+        item.addEventListener("pointerdown", event => {
+          if (event.pointerType !== "touch") return;
+          item.classList.remove("touch-pulse");
+          void item.offsetWidth;
+          item.classList.add("touch-pulse");
+        }, { passive: true });
+        item.addEventListener("animationend", () => item.classList.remove("touch-pulse"));
+      });
+
+      let swipeStartX = 0, swipeStartY = 0, swipeActive = false, suppressAvatarClick = false;
+      avatarFrame.addEventListener("pointerdown", event => {
+        if (event.pointerType !== "touch") return;
+        swipeStartX = event.clientX;
+        swipeStartY = event.clientY;
+        swipeActive = true;
+      }, { passive: true });
+      avatarFrame.addEventListener("pointerup", event => {
+        if (!swipeActive || event.pointerType !== "touch") return;
+        swipeActive = false;
+        const dx = event.clientX - swipeStartX;
+        const dy = event.clientY - swipeStartY;
+        if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
+        const direction = dx < 0 ? 1 : -1;
+        const current = frameStyles.indexOf(avatarFrame.dataset.style);
+        const next = frameStyles[(current + direction + frameStyles.length) % frameStyles.length];
+        setFrame(next);
+        frameChoice.value = next;
+        avatarFrame.classList.add("swipe-change");
+        window.setTimeout(() => avatarFrame.classList.remove("swipe-change"), 650);
+        suppressAvatarClick = true;
+        window.setTimeout(() => { suppressAvatarClick = false; }, 450);
+      }, { passive: true });
+      avatarFrame.addEventListener("pointercancel", () => { swipeActive = false; }, { passive: true });
+      avatarFrame.addEventListener("click", event => {
+        if (!suppressAvatarClick) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        suppressAvatarClick = false;
+      }, true);
+    }
     const frameStyles = ["classic", "orbit", "soft", "minimal", "hexagon", "diamond", "octagon", "squircle", "star", "ticket", "leaf"];
     const fontStyles = ["DM Sans", "Space Grotesk", "Nunito", "Outfit", "Prompt", "Inter", "Manrope", "Plus Jakarta Sans", "Kanit", "Rubik", "Poppins", "Raleway", "Comfortaa", "Quicksand", "Ubuntu", "Fira Sans", "IBM Plex Sans", "Lora", "Playfair Display"];
     function setFont(font) {
