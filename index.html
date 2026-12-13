@@ -1156,6 +1156,41 @@
       }
     }
     @media (prefers-reduced-motion: reduce) { .scroll-progress { box-shadow: none; } }
+
+    /* v1.2.2 — four lightweight interaction details */
+    @keyframes avatar-aura {
+      0%, 100% { box-shadow: 0 0 0 6px #f2b9dc0c, 0 14px 34px #08050d66, 0 0 18px #f2b9dc18; }
+      50% { box-shadow: 0 0 0 10px #f2b9dc12, 0 16px 38px #08050d70, 0 0 34px #cdbbf544; }
+    }
+    .avatar-frame { animation: avatar-in 1s .18s var(--ease) both, avatar-aura 4.8s 1.2s ease-in-out infinite; }
+    .social-link { position: relative; overflow: hidden; isolation: isolate; }
+    .social-link::after {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      opacity: 0; background: radial-gradient(220px circle at var(--spot-x,50%) var(--spot-y,50%), #f2b9dc22, transparent 72%);
+      transition: opacity .28s ease;
+    }
+    .social-link.spot-active::after { opacity: 1; }
+    .social-ripple {
+      position: absolute; z-index: 2; width: 18px; height: 18px; border-radius: 50%;
+      pointer-events: none; background: #f2b9dc35; border: 1px solid #f8d5ed66;
+      transform: translate(-50%,-50%) scale(.15); opacity: .8;
+      animation: social-ripple-out .62s cubic-bezier(.16,1,.3,1) forwards;
+    }
+    @keyframes social-ripple-out {
+      to { transform: translate(-50%,-50%) scale(9); opacity: 0; }
+    }
+    .reveal-on-scroll {
+      opacity: 0; transform: translateY(18px) scale(.99);
+      transition: opacity .75s cubic-bezier(.16,1,.3,1), transform .75s cubic-bezier(.16,1,.3,1);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+    .reveal-on-scroll.is-revealed { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .avatar-frame { animation: avatar-in 1ms both !important; }
+      .social-ripple { display: none !important; }
+      .reveal-on-scroll { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .social-link::after { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -1275,7 +1310,7 @@
           <md-icon>calendar_month</md-icon>
           <div class="device-copy"><span class="device-label">Date</span><span class="device-value date-value" id="local-date">Loading…</span></div>
         </div>
-        <div class="site-version">Website version · v1.2.1</div>
+        <div class="site-version">Website version · v1.2.2</div>
       </div>
       <md-filled-button class="back" href="https://linktr.ee/ProgrameieiMc"><md-icon slot="icon">arrow_back</md-icon>Go back to Linktree</md-filled-button>
     </section>
@@ -1644,6 +1679,53 @@
         if (document.hidden) document.body.classList.remove("pointer-active");
       });
     }
+
+
+    // Scroll reveal: content enters gently without delaying the initial profile.
+    const revealItems = document.querySelectorAll(".intro, .section-head, .links, .device-info, .bottom-note");
+    if (!reduced && "IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-revealed");
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+      revealItems.forEach((item, index) => {
+        item.classList.add("reveal-on-scroll");
+        item.style.setProperty("--reveal-delay", Math.min(index % 3, 2) * 65 + "ms");
+        revealObserver.observe(item);
+      });
+    }
+
+    // Soft pointer spotlight on each social tile (desktop pointer only).
+    const socialTiles = document.querySelectorAll("md-outlined-button.social-link");
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !reduced) {
+      socialTiles.forEach(tile => {
+        tile.addEventListener("pointermove", event => {
+          const rect = tile.getBoundingClientRect();
+          tile.style.setProperty("--spot-x", (event.clientX - rect.left) + "px");
+          tile.style.setProperty("--spot-y", (event.clientY - rect.top) + "px");
+          tile.classList.add("spot-active");
+        }, { passive: true });
+        tile.addEventListener("pointerleave", () => tile.classList.remove("spot-active"));
+      });
+    }
+
+    // Expanding ripple follows the exact click point on social tiles.
+    if (!reduced) socialTiles.forEach(tile => {
+      tile.addEventListener("pointerdown", event => {
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        const rect = tile.getBoundingClientRect();
+        const ripple = document.createElement("span");
+        ripple.className = "social-ripple";
+        ripple.setAttribute("aria-hidden", "true");
+        ripple.style.left = (event.clientX - rect.left) + "px";
+        ripple.style.top = (event.clientY - rect.top) + "px";
+        tile.appendChild(ripple);
+        ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+      }, { passive: true });
+    });
 
     const menuToggle = document.getElementById("menu-toggle");
     const settingsPanel = document.getElementById("settings-panel");
