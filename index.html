@@ -235,6 +235,15 @@
       margin: 0 0 9px; color: var(--pink); font-size: .7rem;
       font-weight: 800; letter-spacing: .19em; text-transform: uppercase;
     }
+    .eyebrow.is-typing::after {
+      content: ""; display: inline-block; width: 2px; height: .85em;
+      margin-left: 5px; vertical-align: -.06em; border-radius: 2px;
+      background: var(--pink); box-shadow: 0 0 9px #f2b9dc80;
+      animation: blink .8s steps(1,end) infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .eyebrow.is-typing::after { animation: none; opacity: 1; }
+    }
     h1 {
       margin: 0; font: 700 clamp(2.5rem, 8vw, 4.35rem)/.98 "Space Grotesk", sans-serif;
       letter-spacing: -.075em; text-shadow: 0 8px 35px #f2b9dc13;
@@ -1298,6 +1307,32 @@
     const dateFormatter = new Intl.DateTimeFormat("th-TH", {
       weekday: "short", day: "numeric", month: "long", year: "numeric"
     });
+    let activeGreeting = "";
+    let greetingTypingTimer = null;
+    function typeGreeting(node, value) {
+      if (greetingTypingTimer !== null) window.clearTimeout(greetingTypingTimer);
+      node.classList.remove("is-typing");
+      if (reduced) {
+        node.textContent = value;
+        return;
+      }
+      node.textContent = "";
+      node.classList.add("is-typing");
+      let index = 0;
+      const typeNext = () => {
+        node.textContent = value.slice(0, index + 1);
+        index += 1;
+        if (index < value.length) {
+          greetingTypingTimer = window.setTimeout(typeNext, 72);
+        } else {
+          greetingTypingTimer = window.setTimeout(() => {
+            node.classList.remove("is-typing");
+            greetingTypingTimer = null;
+          }, 650);
+        }
+      };
+      typeNext();
+    }
     function updateLocalClock() {
       const now = new Date();
       timeNode.textContent = timeFormatter.format(now);
@@ -1308,11 +1343,9 @@
         : hour >= 17 && hour < 21 ? "Good evening"
         : "Good night";
       const eyebrow = document.querySelector(".eyebrow");
-      if (eyebrow && eyebrow.textContent !== greeting) {
-        eyebrow.textContent = greeting;
-        eyebrow.classList.remove("greeting-change");
-        void eyebrow.offsetWidth;
-        eyebrow.classList.add("greeting-change");
+      if (eyebrow && greeting !== activeGreeting) {
+        activeGreeting = greeting;
+        typeGreeting(eyebrow, greeting);
       }
     }
     updateLocalClock();
