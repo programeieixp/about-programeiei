@@ -250,6 +250,18 @@
     }
     md-filled-button.back:hover { transform: translateY(-3px); filter: brightness(1.06); box-shadow: 0 14px 34px #dba8df40; }
     md-filled-button.back:active { transform: scale(.985); }
+    .device-info {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      margin: 20px 0 18px; padding: 14px 15px;
+      border: 1px solid #ffffff16; border-radius: 18px;
+      background: linear-gradient(120deg,#ffffff08,#f2b9dc08);
+    }
+    .device-item { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .device-item md-icon { color: var(--pink); font-size: 20px; flex: 0 0 auto; }
+    .device-copy { display: grid; gap: 2px; min-width: 0; }
+    .device-label { color: #988aa2; font-size: .65rem; letter-spacing: .08em; text-transform: uppercase; }
+    .device-value { color: #f7f1fa; font-size: .78rem; font-weight: 700; overflow-wrap: anywhere; }
+    .site-version { grid-column: 1 / -1; display: flex; justify-content: flex-end; color: #988aa2; font-size: .66rem; letter-spacing: .06em; }
     .bottom-note {
       display: flex; justify-content: center; margin: 19px 0 0;
       color: #84778e; font-size: .72rem; letter-spacing: .06em;
@@ -321,6 +333,8 @@
       .handle { font-size: .86rem; }
       .intro { margin: 29px 0 32px; padding: 17px 18px; font-size: .94rem; }
       .links { grid-template-columns: 1fr; gap: 10px; }
+      .device-info { gap: 12px 8px; padding: 13px; }
+      .device-value { font-size: .73rem; }
       md-outlined-button.social-link { --md-outlined-button-container-height: 61px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -368,6 +382,17 @@
         <md-outlined-button class="social-link" href="https://hpdn.app/programxp" target="_blank" rel="noopener noreferrer"><md-icon slot="icon">public</md-icon>HPDN</md-outlined-button>
         <md-outlined-button class="social-link" href="https://easydonate.app/programeiei" target="_blank" rel="noopener noreferrer"><md-icon slot="icon">favorite</md-icon>EasyDonate</md-outlined-button>
       </nav>
+      <div class="device-info" aria-label="Detected device information">
+        <div class="device-item">
+          <md-icon id="device-icon">devices</md-icon>
+          <div class="device-copy"><span class="device-label">Device</span><span class="device-value" id="device-type">Detecting…</span></div>
+        </div>
+        <div class="device-item">
+          <md-icon id="platform-icon">computer</md-icon>
+          <div class="device-copy"><span class="device-label">Platform</span><span class="device-value" id="platform-name">Detecting…</span></div>
+        </div>
+        <div class="site-version">Website version · v1.0.0</div>
+      </div>
       <md-filled-button class="back" href="https://linktr.ee/ProgrameieiMc"><md-icon slot="icon">arrow_back</md-icon>Go back to Linktree</md-filled-button>
     </section>
     <div class="bottom-note">© <span id="year"></span> programeieimc</div>
@@ -405,6 +430,26 @@
       window.setTimeout(() => type(title, "About Me", 95, () => type(handle, "@programeieimc", 70)), 260);
     }
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    function detectDevice() {
+      const ua = navigator.userAgent || "";
+      const platform = navigator.userAgentData?.platform || navigator.platform || "";
+      const mobileHint = navigator.userAgentData?.mobile;
+      const isTablet = /iPad|Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua));
+      const isMobile = mobileHint ?? (/Android|iPhone|iPod|Mobile/i.test(ua));
+      const device = isTablet ? "Tablet" : isMobile ? "Mobile" : "Desktop";
+      let os = "Unknown platform";
+      if (/Android/i.test(ua) || /Android/i.test(platform)) os = "Android";
+      else if (/iPhone|iPad|iPod/i.test(ua) || /iPhone|iPad|iPod/i.test(platform)) os = "iOS";
+      else if (/Win/i.test(platform) || /Windows/i.test(ua)) os = "Windows";
+      else if (/Mac/i.test(platform) || /Mac OS/i.test(ua)) os = "macOS";
+      else if (/Linux/i.test(platform) || /Linux/i.test(ua)) os = "Linux";
+      document.getElementById("device-type").textContent = device;
+      document.getElementById("platform-name").textContent = os;
+      document.getElementById("device-icon").textContent = device === "Desktop" ? "desktop_windows" : device === "Tablet" ? "tablet" : "smartphone";
+      document.getElementById("platform-icon").textContent = os === "Linux" ? "terminal" : os === "Android" || os === "iOS" ? "smartphone" : os === "macOS" ? "laptop_mac" : "computer";
+    }
+    detectDevice();
 
     const button = document.getElementById("sakura-toggle");
     const layer = document.getElementById("sakura-layer");
