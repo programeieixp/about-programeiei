@@ -558,6 +558,109 @@
       #sakura-layer { display: none !important; }
       .typed::after { animation: none; }
     }
+  
+    /* v1.1.2 — refined surfaces, balanced tablet menu and fluid interactions */
+    :root { --ease: cubic-bezier(.22,1,.36,1); --pink:#f3c1e1; --lavender:#cbbcf7; }
+    .topbar {
+      border-color:#f5d9f022;
+      background:linear-gradient(115deg,#211a2be8,#171421e8 68%,#241b30e8);
+      box-shadow:0 14px 44px #05040a66,inset 0 1px #ffffff18;
+      transition:width .5s var(--ease),padding .4s var(--ease),border-color .4s,box-shadow .4s;
+    }
+    .card {
+      border-color:#f3c1e126;
+      background:radial-gradient(ellipse at 88% 3%,#d9a5d51c,transparent 36%),
+        radial-gradient(ellipse at 4% 100%,#8973cb12,transparent 34%),
+        linear-gradient(145deg,#241e31f7,#171521fa 72%);
+      box-shadow:0 30px 90px #05040a99,inset 0 1px #ffffff20,0 0 60px #d89bc414;
+      transition:transform .6s var(--ease),border-color .45s,box-shadow .6s var(--ease);
+    }
+    .card:hover { border-color:#f3c1e145; box-shadow:0 36px 100px #05040ab0,inset 0 1px #ffffff24,0 0 68px #d89bc41c; }
+    .intro {
+      border-color:#f2b9dc19;
+      background:linear-gradient(110deg,#ffffff09,#f2b9dc0c 58%,#cdbbf508);
+      box-shadow:inset 0 1px #ffffff0a;
+      transition:transform .45s var(--ease),border-color .35s,background .35s,box-shadow .45s var(--ease);
+    }
+    .settings-panel {
+      width:min(276px,calc(100vw - 28px)); padding:17px;
+      border-color:#f2b9dc30;
+      background:linear-gradient(145deg,#282033f7,#191622f8);
+      box-shadow:0 24px 65px #030208b8,inset 0 1px #ffffff16;
+      transform:translateY(-10px) scale(.975); transform-origin:top right;
+      transition:opacity .3s ease,transform .45s var(--ease),visibility .3s;
+    }
+    .setting-select { min-height:42px; transition:border-color .3s,background .3s,box-shadow .3s; }
+    .setting-select:focus-visible { border-color:#f2b9dc9c; box-shadow:0 0 0 3px #f2b9dc18; }
+    .menu-toggle {
+      border-color:#f2b9dc28; background:linear-gradient(145deg,#f2b9dc12,#ffffff06);
+      transition:transform .42s var(--ease),background .35s,box-shadow .35s;
+    }
+    .menu-toggle:hover { background:#f2b9dc1c; box-shadow:0 0 24px #f2b9dc20; }
+    md-outlined-button.social-link {
+      --md-outlined-button-container-height:64px;
+      border:1px solid #ffffff0a; background:linear-gradient(115deg,#ffffff08,#f2b9dc04);
+      box-shadow:inset 0 1px #ffffff0b;
+      transition:transform .4s var(--ease),background .35s,border-color .35s,box-shadow .4s var(--ease);
+    }
+    md-outlined-button.social-link:hover {
+      transform:translateY(-4px) scale(1.012);
+      background:linear-gradient(115deg,#f2b9dc15,#cdbbf50c);
+      border-color:#f2b9dc60;
+      box-shadow:0 14px 30px #08050d48,inset 0 1px #ffffff14,0 0 22px #f2b9dc10;
+    }
+    .device-info { border-color:#f2b9dc1c; background:linear-gradient(135deg,#ffffff0a,#f2b9dc0c 55%,#cdbbf50a); }
+    .device-item { transition:transform .36s var(--ease),border-color .3s,background .3s,box-shadow .36s var(--ease); }
+    .time-value { font-variant-numeric:tabular-nums; letter-spacing:.02em; }
+    .date-value { font-size:.76rem; line-height:1.35; }
+    .site-version { justify-self:end; }
+    @media (min-width:561px) and (max-width:899px) {
+      body { padding:96px 22px 36px; }
+      .topbar { width:min(calc(100% - 44px),760px); padding:7px 9px 7px 13px; }
+      .layout { width:min(100%,700px); }
+      .card { padding:40px clamp(30px,6vw,50px); border-radius:32px; }
+      .profile { grid-template-columns:104px minmax(0,1fr); gap:22px; }
+      .avatar-frame { width:104px; }
+      h1 { font-size:clamp(3rem,7vw,4rem); }
+      .intro { margin:31px 0 34px; padding:19px 22px; }
+      .links { gap:11px; }
+      md-outlined-button.social-link { --md-outlined-button-container-height:60px; }
+      .settings-panel {
+        top:76px; right:max(22px,calc((100vw - 760px)/2)); width:260px;
+        max-height:min(70vh,500px); overflow-y:auto; padding:15px; border-radius:19px;
+      }
+      .setting-label { margin:9px 0 6px; }
+      .setting-hint { margin:8px 0 10px; }
+      .menu-sakura { padding-top:9px; }
+      .device-info { gap:9px; padding:12px; }
+      .device-item { padding:9px 8px; }
+    }
+    @media (min-width:900px) {
+      body { padding:104px 30px 40px; }
+      .layout { width:min(100%,790px); }
+      .card { padding:52px 60px; border-radius:38px; }
+      .profile { grid-template-columns:124px minmax(0,1fr); gap:28px; }
+      .avatar-frame { width:124px; }
+      h1 { font-size:clamp(3.8rem,5.4vw,4.65rem); }
+      .intro { margin:37px 0 38px; }
+      .topbar { width:min(calc(100% - 60px),920px); }
+      .settings-panel { top:78px; right:max(30px,calc((100vw - 920px)/2)); width:272px; }
+      .links { gap:13px; }
+    }
+    @media (max-width:560px) {
+      .settings-panel { width:min(286px,calc(100vw - 24px)); max-height:calc(100dvh - 90px); overflow-y:auto; padding:15px; }
+      .menu-toggle { width:42px; height:42px; }
+    }
+    @media (hover:hover) and (pointer:fine) {
+      .intro:hover { transform:translateY(-2px); border-color:#f2b9dc30; box-shadow:0 12px 28px #08050d28; }
+      .device-item:hover { transform:translateY(-2px); border-color:#f2b9dc38; background:#f2b9dc0c; }
+      .menu-toggle:hover { transform:rotate(90deg) scale(1.04); }
+      .back:hover { transform:translateY(-3px) scale(1.006); }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .card,.topbar,.settings-panel,.intro,.device-item,md-outlined-button.social-link,.back,.menu-toggle { transition-duration:.01ms!important; }
+    }
+
   </style>
 </head>
 <body>
@@ -665,7 +768,16 @@
           <md-icon id="platform-icon">computer</md-icon>
           <div class="device-copy"><span class="device-label">Platform</span><span class="device-value" id="platform-name">Detecting…</span></div>
         </div>
-        <div class="site-version">Website version · v1.1.0</div>
+        
+        <div class="device-item">
+          <md-icon>schedule</md-icon>
+          <div class="device-copy"><span class="device-label">Local time</span><span class="device-value time-value" id="local-time">--:--:--</span></div>
+        </div>
+        <div class="device-item">
+          <md-icon>calendar_month</md-icon>
+          <div class="device-copy"><span class="device-label">Date</span><span class="device-value date-value" id="local-date">Loading…</span></div>
+        </div>
+        <div class="site-version">Website version · v1.1.2</div>
       </div>
       <md-filled-button class="back" href="https://linktr.ee/ProgrameieiMc"><md-icon slot="icon">arrow_back</md-icon>Go back to Linktree</md-filled-button>
     </section>
@@ -800,6 +912,23 @@
       document.getElementById("platform-icon").textContent = os === "Linux" ? "terminal" : os === "Android" || os === "iOS" ? "smartphone" : os === "macOS" ? "laptop_mac" : "computer";
     }
     detectDevice();
+
+    // Live clock and date use the visitor's own local timezone and Thai calendar format.
+    const timeNode = document.getElementById("local-time");
+    const dateNode = document.getElementById("local-date");
+    const timeFormatter = new Intl.DateTimeFormat("th-TH", {
+      hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+    });
+    const dateFormatter = new Intl.DateTimeFormat("th-TH", {
+      weekday: "short", day: "numeric", month: "long", year: "numeric"
+    });
+    function updateLocalClock() {
+      const now = new Date();
+      timeNode.textContent = timeFormatter.format(now);
+      dateNode.textContent = dateFormatter.format(now);
+    }
+    updateLocalClock();
+    window.setInterval(updateLocalClock, 1000);
 
     const button = document.getElementById("sakura-toggle");
     const sakuraLabel = document.getElementById("sakura-label");
