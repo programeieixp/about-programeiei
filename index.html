@@ -376,7 +376,7 @@
     }
 
     /* v1.2.0 — subtle card tilt + tactile link feedback */
-    @media (min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    @media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
       .card.tilt-active {
         transition: border-color .32s ease, box-shadow .32s ease, transform .18s ease-out;
         transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-2px);
@@ -536,7 +536,7 @@
         transition-timing-function: cubic-bezier(.2,.8,.2,1);
       }
     }
-    @media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+    @media (any-hover: hover) and (any-pointer: fine) {
       .card, .intro, .device-item, .site-version, .brand-mark,
       .menu-toggle, .avatar-frame, .settings-panel {
         transition-timing-function: cubic-bezier(.16,1,.3,1);
@@ -608,7 +608,7 @@
       md-outlined-button.social-link { --md-outlined-button-container-height: 61px; }
     }
     /* Extra-smooth desktop pointer interactions. */
-    @media (hover: hover) and (pointer: fine) {
+    @media (any-hover: hover) and (any-pointer: fine) {
       .menu-toggle, .brand, .brand-mark, .sakura-toggle,
       .setting-select, .back, md-outlined-button.social-link,
       .avatar-frame, .device-item, .site-version, .card {
@@ -942,7 +942,7 @@
       .device-info { gap: 8px; }
       .date-value { font-size: .68rem; }
     }
-    @media (hover: hover) and (pointer: fine) {
+    @media (any-hover: hover) and (any-pointer: fine) {
       .card:hover { border-color: #f4c5e34d; box-shadow: 0 38px 110px #05040ab5, inset 0 1px #ffffff24, 0 0 74px #d89bc41d; }
       .intro:hover { transform: translateY(-2px); border-color: #f2b9dc38; box-shadow: 0 14px 30px #08050d2e; }
       .device-item:hover { transform: translateY(-2px); border-color: #f2b9dc40; background: #f2b9dc0e; box-shadow: 0 8px 20px #08050d30; }
@@ -1091,7 +1091,7 @@
     .intro, .device-info, .device-item, .bottom-note { transition: border-color .4s, background .4s, box-shadow .4s, transform .5s cubic-bezier(.16,1,.3,1); }
     .intro:hover { border-color: #f2b9dc2d; background: linear-gradient(100deg,#ffffff0b,#f2b9dc0d); }
     .settings-panel :focus-visible { outline-color: #f2b9dc; }
-    @media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+    @media (any-hover: hover) and (any-pointer: fine) {
       body { cursor: default; }
       .settings-panel { width: 390px; padding: 25px; }
       .settings-panel.open { animation: menu-arrive .62s cubic-bezier(.16,1,.3,1) both; }
@@ -1149,7 +1149,7 @@
       content: " · tap to switch";
       color: #bba8c4; font-size: .66em; font-weight: 500;
     }
-    @media (hover: hover) and (pointer: fine) {
+    @media (any-hover: hover) and (any-pointer: fine) {
       #time-toggle:hover {
         transform: translateY(-3px); border-color: #f2b9dc55;
         background: #f2b9dc12; box-shadow: 0 9px 22px #08050d30, inset 0 1px #ffffff12;
@@ -1157,6 +1157,7 @@
     }
     @media (prefers-reduced-motion: reduce) { .scroll-progress { box-shadow: none; } }
 
+    /* v1.2.3 — support external mouse pointers on tablets */
     /* v1.2.2 — four lightweight interaction details */
     @keyframes avatar-aura {
       0%, 100% { box-shadow: 0 0 0 6px #f2b9dc0c, 0 14px 34px #08050d66, 0 0 18px #f2b9dc18; }
@@ -1310,7 +1311,7 @@
           <md-icon>calendar_month</md-icon>
           <div class="device-copy"><span class="device-label">Date</span><span class="device-value date-value" id="local-date">Loading…</span></div>
         </div>
-        <div class="site-version">Website version · v1.2.2</div>
+        <div class="site-version">Website version · v1.2.3</div>
       </div>
       <md-filled-button class="back" href="https://linktr.ee/ProgrameieiMc"><md-icon slot="icon">arrow_back</md-icon>Go back to Linktree</md-filled-button>
     </section>
@@ -1584,10 +1585,11 @@
 
     // Desktop card tilt follows the pointer with a small, frame-throttled angle.
     const profileCard = document.querySelector(".card");
-    const tiltPointer = window.matchMedia("(min-width: 900px) and (hover: hover) and (pointer: fine)");
+    const tiltPointer = window.matchMedia("(any-hover: hover) and (any-pointer: fine)");
     if (profileCard && tiltPointer.matches && !reduced) {
       let tiltFrame = 0, tiltX = 0, tiltY = 0;
       profileCard.addEventListener("pointermove", event => {
+        if (event.pointerType !== "mouse") return;
         const rect = profileCard.getBoundingClientRect();
         const px = (event.clientX - rect.left) / rect.width;
         const py = (event.clientY - rect.top) / rect.height;
@@ -1660,10 +1662,12 @@
 
     // Desktop-only cursor ambience: one lightweight animation frame at a time.
     const cursorGlow = document.getElementById("cursor-glow");
-    const desktopPointer = window.matchMedia("(min-width: 900px) and (hover: hover) and (pointer: fine)");
+    const desktopPointer = window.matchMedia("(any-hover: hover) and (any-pointer: fine)");
     if (cursorGlow && desktopPointer.matches && !reduced) {
       let glowFrame = 0, glowX = -600, glowY = -600;
       window.addEventListener("pointermove", event => {
+        // External Bluetooth/USB mice on tablets are exposed as mouse pointer events.
+        if (event.pointerType !== "mouse") return;
         glowX = event.clientX;
         glowY = event.clientY;
         if (!glowFrame) {
@@ -1700,7 +1704,7 @@
 
     // Soft pointer spotlight on each social tile (desktop pointer only).
     const socialTiles = document.querySelectorAll("md-outlined-button.social-link");
-    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !reduced) {
+    if (window.matchMedia("(any-hover: hover) and (any-pointer: fine)").matches && !reduced) {
       socialTiles.forEach(tile => {
         tile.addEventListener("pointermove", event => {
           const rect = tile.getBoundingClientRect();
