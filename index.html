@@ -566,40 +566,63 @@
   </main>
   <script>
     const loader = document.getElementById("loader");
+    const title = document.getElementById("typed-title");
+    const handle = document.getElementById("typed-handle");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let revealed = false;
+    let typingStarted = false;
+
+    function startTyping() {
+      if (typingStarted) return;
+      typingStarted = true;
+
+      if (reduced) {
+        title.textContent = "About Me";
+        handle.textContent = "@programeieimc";
+        title.classList.remove("typed");
+        handle.classList.remove("typed");
+        return;
+      }
+
+      const type = (node, value, delay, done) => {
+        let i = 0;
+        node.textContent = "";
+        node.classList.add("typed");
+
+        const tick = () => {
+          node.textContent = value.slice(0, i);
+          i += 1;
+          if (i <= value.length) {
+            window.setTimeout(tick, delay);
+          } else {
+            node.classList.remove("typed");
+            if (done) window.setTimeout(done, 220);
+          }
+        };
+        tick();
+      };
+
+      type(title, "About Me", 105, () => type(handle, "@programeieimc", 76));
+    }
+
     function reveal() {
       if (revealed) return;
       revealed = true;
       const welcome = document.getElementById("loader-welcome");
       welcome.classList.add("show");
+
       window.setTimeout(() => {
         document.body.classList.add("ready");
         loader.classList.add("out");
+
+        // Start the text animation only after the loader begins leaving the screen.
+        window.setTimeout(startTyping, 520);
         window.setTimeout(() => loader.remove(), 850);
       }, 680);
     }
+
     window.addEventListener("load", () => window.setTimeout(reveal, 420), { once: true });
     window.setTimeout(reveal, 4500);
-
-    const title = document.getElementById("typed-title");
-    const handle = document.getElementById("typed-handle");
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      title.textContent = "About Me";
-      handle.textContent = "@programeieimc";
-    } else {
-      const type = (node, value, delay, done) => {
-        let i = 0;
-        const tick = () => {
-          node.textContent = value.slice(0, i++);
-          if (i <= value.length) window.setTimeout(tick, delay);
-          else if (done) window.setTimeout(done, 180);
-          else node.classList.remove("typed");
-        };
-        tick();
-      };
-      window.setTimeout(() => type(title, "About Me", 95, () => type(handle, "@programeieimc", 70)), 260);
-    }
     document.getElementById("year").textContent = new Date().getFullYear();
 
     function detectDevice() {
