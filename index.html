@@ -290,6 +290,28 @@
       border-color: #f2b9dc70; box-shadow: 0 12px 28px #08050d40;
     }
     md-outlined-button.social-link:active { transform: scale(.975); }
+
+    /* v1.2.7 — six touch-first mobile effects */
+    @media (hover: none), (pointer: coarse) {
+      .topbar { transition: width .35s cubic-bezier(.16,1,.3,1), padding .35s ease, box-shadow .35s ease, background .35s ease; }
+      .topbar.mobile-compact { width: min(100% - 48px, 880px); padding-top: 5px; padding-bottom: 5px; box-shadow: 0 8px 28px #05040a70, inset 0 1px #ffffff12; background: #171421ed; }
+      .card.mobile-tap-glow { animation: mobile-card-glow .65s ease-out; }
+      @keyframes mobile-card-glow { 0%,100% { box-shadow: 0 28px 78px #05040a88, inset 0 1px #ffffff1c, 0 0 48px #d89bc410; } 38% { box-shadow: 0 28px 78px #05040a88, inset 0 1px #ffffff1c, 0 0 58px #f2b9dc55; } }
+      .avatar-frame.mobile-avatar-aura::after { content: \"\\\"; }
+      .avatar-frame.mobile-avatar-aura { animation: mobile-avatar-aura .72s cubic-bezier(.16,1,.3,1); }
+      @keyframes mobile-avatar-aura { 0%,100% { box-shadow: 0 0 0 7px #f2b9dc0c, 0 18px 42px #08050d70; } 45% { box-shadow: 0 0 0 12px #f2b9dc22, 0 0 34px #dca7e080, 0 18px 42px #08050d70; } }
+      md-outlined-button.social-link.mobile-icon-pop md-icon { animation: mobile-icon-pop .48s cubic-bezier(.16,1,.3,1); }
+      @keyframes mobile-icon-pop { 0%,100% { transform: scale(1) rotate(0); } 42% { transform: scale(1.22) rotate(-9deg); } 72% { transform: scale(.94) rotate(5deg); } }
+      .section-head.mobile-heading-pulse::after { animation: mobile-heading-pulse .55s ease-out; }
+      @keyframes mobile-heading-pulse { 0%,100% { opacity: 1; transform: scaleX(1); transform-origin: left; } 45% { opacity: .45; transform: scaleX(.35); } }
+      .device-item.mobile-tile-shine { animation: mobile-tile-shine .58s ease-out; }
+      @keyframes mobile-tile-shine { 0%,100% { background: #100e1838; border-color: #ffffff10; } 40% { background: linear-gradient(110deg,#f2b9dc20,#cdbbf51c,#100e1838); border-color: #f2b9dc65; } }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .topbar, .topbar.mobile-compact { transition: none !important; }
+      .card.mobile-tap-glow, .avatar-frame.mobile-avatar-aura, md-outlined-button.social-link.mobile-icon-pop md-icon, .section-head.mobile-heading-pulse::after, .device-item.mobile-tile-shine { animation: none !important; }
+    }
+
     /* v1.2.5 — four touch-first mobile interactions */
     .mobile-touch-ripple {
       position: absolute; z-index: 8; width: 18px; height: 18px; border-radius: 50%;
@@ -1408,7 +1430,7 @@
           <md-icon>calendar_month</md-icon>
           <div class="device-copy"><span class="device-label">Date</span><span class="device-value date-value" id="local-date">Loading…</span></div>
         </div>
-        <div class="site-version">Website version · v1.2.6</div>
+        <div class="site-version">Website version · v1.2.7</div>
       </div>
       <md-filled-button class="back" href="https://linktr.ee/ProgrameieiMc"><md-icon slot="icon">arrow_back</md-icon>Go back to Linktree</md-filled-button>
     </section>
@@ -1900,8 +1922,65 @@
 
 
     const avatarFrame = document.getElementById("avatar-frame");
-    // Touch-first enhancements: card glow, tactile ripples, tile pulse and avatar swipe.
+    // Touch-first enhancements: six new mobile-only details plus existing gestures.
     const touchMode = window.matchMedia("(hover: none), (pointer: coarse)");
+    if (touchMode.matches) {
+      const mobileTopbar = document.querySelector(".topbar");
+      let compactFrame = 0;
+      const updateCompactBar = () => {
+        mobileTopbar.classList.toggle("mobile-compact", window.scrollY > 70);
+        compactFrame = 0;
+      };
+      window.addEventListener("scroll", () => {
+        if (!compactFrame) compactFrame = window.requestAnimationFrame(updateCompactBar);
+      }, { passive: true });
+      updateCompactBar();
+
+      if (!reduced) {
+        const pulseOnce = (element, className) => {
+          element.classList.remove(className);
+          void element.offsetWidth;
+          element.classList.add(className);
+        };
+        const card = document.querySelector(".card");
+        card.addEventListener("pointerdown", event => {
+          if (event.pointerType === "touch" && event.target === card) pulseOnce(card, "mobile-tap-glow");
+        }, { passive: true });
+        card.addEventListener("animationend", event => {
+          if (event.animationName === "mobile-card-glow") card.classList.remove("mobile-tap-glow");
+        });
+        avatarFrame.addEventListener("pointerdown", event => {
+          if (event.pointerType === "touch") pulseOnce(avatarFrame, "mobile-avatar-aura");
+        }, { passive: true });
+        avatarFrame.addEventListener("animationend", event => {
+          if (event.animationName === "mobile-avatar-aura") avatarFrame.classList.remove("mobile-avatar-aura");
+        });
+        document.querySelectorAll("md-outlined-button.social-link").forEach(tile => {
+          tile.addEventListener("pointerdown", event => {
+            if (event.pointerType === "touch") pulseOnce(tile, "mobile-icon-pop");
+          }, { passive: true });
+          tile.addEventListener("animationend", event => {
+            if (event.animationName === "mobile-icon-pop") tile.classList.remove("mobile-icon-pop");
+          });
+        });
+        document.querySelectorAll(".section-head").forEach(heading => {
+          heading.addEventListener("pointerdown", event => {
+            if (event.pointerType === "touch") pulseOnce(heading, "mobile-heading-pulse");
+          }, { passive: true });
+          heading.addEventListener("animationend", event => {
+            if (event.animationName === "mobile-heading-pulse") heading.classList.remove("mobile-heading-pulse");
+          });
+        });
+        document.querySelectorAll(".device-item").forEach(tile => {
+          tile.addEventListener("pointerdown", event => {
+            if (event.pointerType === "touch") pulseOnce(tile, "mobile-tile-shine");
+          }, { passive: true });
+          tile.addEventListener("animationend", event => {
+            if (event.animationName === "mobile-tile-shine") tile.classList.remove("mobile-tile-shine");
+          });
+        });
+      }
+    }
     if (touchMode.matches && !reduced) {
       const touchTargets = document.querySelectorAll(".menu-toggle, .sakura-toggle, .handle-copy, .back-to-top, md-filled-button.back, md-outlined-button.social-link");
       touchTargets.forEach(target => {
