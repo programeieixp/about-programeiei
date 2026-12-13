@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#100e18">
+  <link rel="icon" type="image/png" href="profile.png">
+  <link rel="apple-touch-icon" href="profile.png">
   <meta name="description" content="About programeieimc. Social links and projects.">
   <meta property="og:title" content="programeieimc — About Me">
   <meta property="og:description" content="Social links and projects.">
@@ -80,11 +82,14 @@
       color: #eee4f1; font: 700 .9rem "Space Grotesk", sans-serif; letter-spacing: -.02em;
     }
     .brand-mark {
-      width: 34px; height: 34px; display: grid; place-items: center;
-      border: 1px solid #f2b9dc50; border-radius: 12px;
-      color: var(--pink); background: #f2b9dc12;
-      box-shadow: inset 0 1px #ffffff16, 0 5px 20px #08050d50;
+      width: 38px; height: 38px; flex: 0 0 auto; display: block;
+      padding: 2px; overflow: hidden; border: 1px solid #f2b9dc70;
+      border-radius: 13px; background: linear-gradient(145deg,#f2b9dc,#9b83cf);
+      box-shadow: inset 0 1px #ffffff20, 0 5px 20px #08050d50;
+      transition: transform .4s var(--ease), border-radius .4s var(--ease);
     }
+    .brand:hover .brand-mark { transform: rotate(-5deg) scale(1.06); border-radius: 16px; }
+    .brand-mark img { display:block; width:100%; height:100%; object-fit:cover; border-radius:10px; }
     .sakura-toggle {
       --md-filled-tonal-button-container-height: 44px;
       --md-filled-tonal-button-container-shape: 999px;
@@ -296,7 +301,7 @@
   </div>
   <header class="topbar">
     <a class="brand" href="https://linktr.ee/ProgrameieiMc" aria-label="programeieimc">
-      <span class="brand-mark"><md-icon>person</md-icon></span>
+      <span class="brand-mark"><img src="profile.png" alt=""></span>
       <span>programeieimc</span>
     </a>
     <md-filled-tonal-button class="sakura-toggle" id="sakura-toggle" aria-pressed="false" aria-label="Enable Sakura">
