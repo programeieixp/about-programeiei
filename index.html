@@ -22,10 +22,10 @@
     .topline{display:flex;justify-content:space-between;align-items:center;margin:0 4px 18px;color:var(--muted);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase}
     .status{display:inline-flex;align-items:center;gap:8px}
     .dot{width:7px;height:7px;border-radius:50%;background:#a6e6bd;box-shadow:0 0 12px #a6e6bd}
-    .card{position:relative;overflow:hidden;padding:clamp(28px,7vw,58px);border:1px solid var(--line);border-radius:30px;background:linear-gradient(145deg,#211a2beF,#171321f2 58%,#1c1728f2);box-shadow:0 30px 100px #0007,inset 0 1px #ffffff0c}
+    .card{position:relative;overflow:hidden;padding:clamp(28px,7vw,58px);border:1px solid #ffffff20;border-radius:32px;background:linear-gradient(145deg,#292133f5,#1b1725f5 62%,#211a2df5);box-shadow:0 24px 80px #0008,inset 0 1px #ffffff12;backdrop-filter:blur(22px);animation:card-in .75s cubic-bezier(.2,.8,.2,1) both}
     .card:before{content:"";position:absolute;width:300px;height:300px;right:-150px;top:-180px;border-radius:50%;border:1px solid #ff9bd22a;box-shadow:0 0 0 24px #ff9bd20a,0 0 0 52px #c6a5ff08}
     .identity{position:relative}
-    .avatar{width:76px;height:76px;display:grid;place-items:center;border-radius:24px;background:linear-gradient(140deg,#ffb4dc,#bd9aff 85%);color:#24172d;font-family:'Space Grotesk',sans-serif;font-size:1.65rem;font-weight:700;box-shadow:0 10px 35px #d58cce38;margin-bottom:27px}
+    .avatar{width:104px;height:104px;display:block;object-fit:cover;border-radius:30px;border:2px solid #ffc4e6;box-shadow:0 0 0 6px #ff9bd21a,0 12px 38px #d58cce35;margin-bottom:27px;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}.avatar:hover{transform:translateY(-4px) rotate(-2deg);box-shadow:0 0 0 8px #ff9bd225,0 18px 45px #d58cce45}
     .eyebrow{color:var(--pink);font-size:.72rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
     h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(3rem,10vw,5.4rem);line-height:.98;letter-spacing:-.075em;margin:12px 0 12px}
     .handle{margin:0;color:var(--muted);font-size:1rem}
@@ -36,18 +36,18 @@
     .section-head:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#ffffff24,transparent)}
     .links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
     a{color:inherit;text-decoration:none}
-    .link{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;border:1px solid #ffffff16;border-radius:17px;background:#ffffff06;transition:transform .2s ease,border-color .2s ease,background .2s ease}
-    .link:hover{transform:translateY(-3px);border-color:#ff9bd27a;background:linear-gradient(120deg,#ff9bd214,#c6a5ff12)}
+    .link{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;border:1px solid #ffffff18;border-radius:20px;background:linear-gradient(135deg,#ffffff0b,#ffffff04);transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s,background .28s,box-shadow .28s}
+    .link:hover{transform:translateY(-4px);border-color:#ff9bd28a;background:linear-gradient(120deg,#ff9bd21c,#c6a5ff18);box-shadow:0 12px 28px #0003}
     .link:focus-visible,.back:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
     .link-label{display:flex;align-items:center;gap:12px;font-weight:600}
     .link-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:11px;background:#ffffff0d;color:var(--pink);font-size:.9rem;font-weight:800}
     .arrow{color:#b8a8c8;font-size:1.1rem;transition:transform .2s}
     .link:hover .arrow{transform:translate(2px,-2px);color:var(--pink)}
-    .back{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:26px;padding:17px 20px;border-radius:16px;background:linear-gradient(100deg,#ffacd7,#c6a5ff);color:#25182e;font-weight:800;box-shadow:0 10px 30px #c58bd42b;transition:transform .2s,filter .2s}
-    .back:hover{transform:translateY(-2px);filter:brightness(1.07)}
+    .back{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:26px;padding:18px 22px;border-radius:999px;background:linear-gradient(105deg,#ffb7df,#d2b8ff);color:#281b32;font-weight:800;box-shadow:0 8px 26px #c58bd42b;transition:transform .28s cubic-bezier(.2,.8,.2,1),filter .28s,box-shadow .28s}
+    .back:hover{transform:translateY(-3px);filter:brightness(1.06);box-shadow:0 14px 32px #c58bd448}
     footer{display:flex;justify-content:space-between;gap:12px;margin:21px 5px 0;color:#80768d;font-size:.75rem}
     footer span:last-child{letter-spacing:.08em}
-    @media(max-width:520px){body{padding:25px 14px}.topline{font-size:.65rem}.card{border-radius:24px}.links{grid-template-columns:1fr}.link{min-height:64px}.avatar{width:68px;height:68px;border-radius:21px}footer{font-size:.68rem}}
+    @keyframes card-in{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}\n    .identity,.intro,.section-head,.links,.back{animation:card-in .7s both}.intro{animation-delay:.08s}.section-head{animation-delay:.13s}.links{animation-delay:.18s}.back{animation-delay:.23s}\n    @media(max-width:520px){body{padding:25px 14px}.topline{font-size:.65rem}.card{border-radius:24px}.links{grid-template-columns:1fr}.link{min-height:64px}.avatar{width:92px;height:92px;border-radius:27px}footer{font-size:.68rem}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
@@ -57,7 +57,7 @@
     <div class="topline"><span>Personal website</span><span class="status"><i class="dot"></i> Around the internet</span></div>
     <section class="card" aria-labelledby="title">
       <header class="identity">
-        <div class="avatar" aria-hidden="true">P.</div>
+        <img class="avatar" src="profile.jpg" alt="Programeiei Minecraft profile picture">
         <div class="eyebrow">A little corner of the internet</div>
         <h1 id="title">About Me<span style="color:var(--pink)">.</span></h1>
         <p class="handle">@Programeiei</p>
