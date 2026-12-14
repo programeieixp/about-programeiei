@@ -1,20 +1,25 @@
 /* ==========================================================================
-   Loading screen
-   Visible from first paint. Fades in after 180ms so very fast loads never flash.
-   Only transform and opacity are animated (GPU-friendly); no filters, no layout.
+   Expressive loading screen — layered flower, orbital motion and soft light.
+   Continuous animation is limited to transform and opacity for mobile smoothness.
    ========================================================================== */
 
 .loader {
-  position: fixed; inset: 0; z-index: 90;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
   overflow: hidden;
+  isolation: isolate;
   background: var(--md-sys-color-background);
   touch-action: none;
-  animation: loader-in 320ms var(--ease-standard) 180ms backwards;
+  animation: loader-in 420ms var(--ease-standard) 80ms both;
   transition: opacity 420ms var(--ease-standard), visibility 0s linear 420ms;
 }
 
-/* Finished: cancel the pending fade-in so a fast load never shows the overlay */
 .loader.is-done {
   animation: none;
   opacity: 0;
@@ -22,83 +27,189 @@
   pointer-events: none;
 }
 
-/* Soft drifting gradient in the current accent color */
 .loader-backdrop {
-  position: absolute; inset: -12%;
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
   background:
-    radial-gradient(circle at 35% 40%, color-mix(in srgb, var(--md-sys-color-primary) 26%, transparent), transparent 46%),
-    radial-gradient(circle at 68% 66%, color-mix(in srgb, var(--md-sys-color-tertiary) 18%, transparent), transparent 42%);
-  animation: loader-drift 9s ease-in-out infinite alternate;
+    radial-gradient(ellipse at 22% 30%, color-mix(in srgb, var(--md-sys-color-primary) 34%, transparent), transparent 43%),
+    radial-gradient(ellipse at 78% 70%, color-mix(in srgb, var(--md-sys-color-tertiary) 28%, transparent), transparent 42%),
+    radial-gradient(ellipse at 52% 52%, color-mix(in srgb, var(--md-sys-color-secondary) 16%, transparent), transparent 58%);
+  animation: loader-drift 8s ease-in-out infinite alternate;
   will-change: transform;
 }
 
 .loader-stage {
-  position: relative; width: 132px; height: 132px;
-  display: grid; place-items: center;
+  position: relative;
+  width: 164px;
+  height: 164px;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  animation: loader-stage-in 760ms cubic-bezier(.2,.8,.2,1) both;
 }
 
-/* Pulsing glow behind the avatar */
 .loader-glow {
-  position: absolute; width: 200px; height: 200px; border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--md-sys-color-primary) 42%, transparent), transparent 70%);
-  animation: loader-pulse 2.6s ease-in-out infinite;
+  position: absolute;
+  z-index: -1;
+  width: 224px;
+  height: 224px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--md-sys-color-primary) 48%, transparent), transparent 69%);
+  animation: loader-pulse 2.2s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
-/* Flower petal ring: same shape as the avatar frame */
+/* Three independently moving orbital paths create visible depth. */
+.loader-orbit {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+.loader-orbit--outer {
+  inset: -19px;
+  border: 1px dashed color-mix(in srgb, var(--md-sys-color-primary) 42%, transparent);
+  --orbit-start: -24deg;
+  --orbit-squash: .76;
+  transform: rotate(var(--orbit-start)) scaleY(var(--orbit-squash));
+  animation: loader-orbit-spin 10s linear infinite;
+}
+.loader-orbit--middle {
+  inset: -5px;
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-tertiary) 34%, transparent);
+  --orbit-start: 42deg;
+  --orbit-squash: .84;
+  transform: rotate(var(--orbit-start)) scaleY(var(--orbit-squash));
+  animation: loader-orbit-spin 7s linear infinite reverse;
+}
+.loader-orbit--inner {
+  inset: 13px;
+  border: 1px dotted color-mix(in srgb, var(--md-sys-color-primary) 38%, transparent);
+  --orbit-start: 12deg;
+  --orbit-squash: .9;
+  transform: rotate(var(--orbit-start)) scaleY(var(--orbit-squash));
+  animation: loader-orbit-spin 14s linear infinite;
+}
+
+/* Small accent particles travel on separate orbital paths. */
+.loader-particle {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: var(--md-sys-color-tertiary);
+  box-shadow: 0 0 13px color-mix(in srgb, var(--md-sys-color-tertiary) 76%, transparent);
+  transform-origin: center;
+  animation: loader-particle-orbit 3.8s linear infinite;
+}
+.loader-particle--one { --orbit-radius: 92px; }
+.loader-particle--two { --orbit-radius: 83px; animation-delay: -1.2s; animation-duration: 4.6s; }
+.loader-particle--three { --orbit-radius: 88px; animation-delay: -2.4s; animation-duration: 5.2s; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; }
+.loader-particle--four { --orbit-radius: 76px; animation-delay: -2s; animation-duration: 4.2s; width: 4px; height: 4px; margin: -2px 0 0 -2px; }
+.loader-particle--five { --orbit-radius: 96px; animation-delay: -3.1s; animation-duration: 5.6s; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; }
+.loader-particle--six { --orbit-radius: 70px; animation-delay: -1.7s; animation-duration: 3.4s; width: 4px; height: 4px; margin: -2px 0 0 -2px; }
+
 .loader-flower {
-  position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
-  animation: loader-spin 3.2s linear infinite;
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: loader-flower-spin 5.2s linear infinite;
   will-change: transform;
 }
 .loader-flower path {
-  fill: none; stroke: url(#loader-gradient); stroke-width: 3;
-  stroke-linejoin: round; stroke-linecap: round;
+  fill: color-mix(in srgb, var(--md-sys-color-primary) 5%, transparent);
+  stroke: url(#loader-gradient);
+  stroke-width: 3.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
   vector-effect: non-scaling-stroke;
 }
 
 .loader-avatar {
-  position: relative; width: 84px; height: 84px; object-fit: cover;
+  position: relative;
+  z-index: 3;
+  width: 84px;
+  height: 84px;
+  object-fit: cover;
   border-radius: 69%;
   background: var(--md-sys-color-surface-container-high);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-sys-color-primary) 30%, transparent);
-  animation: loader-breathe 2.6s ease-in-out infinite;
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--md-sys-color-primary) 36%, transparent),
+    0 0 28px color-mix(in srgb, var(--md-sys-color-primary) 30%, transparent),
+    0 10px 34px color-mix(in srgb, var(--md-sys-color-shadow, #000) 22%, transparent);
+  animation: loader-breathe 2.4s ease-in-out infinite;
   will-change: transform;
 }
 
 .loader-label {
+  position: relative;
   margin: 0;
   color: var(--md-sys-color-on-surface-variant);
-  font-size: 0.78rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase;
-  animation: loader-text 2.6s ease-in-out infinite;
+  font-size: .78rem;
+  font-weight: 650;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  animation: loader-text 1.8s ease-in-out infinite;
+}
+.loader-ellipsis {
+  display: inline-block;
+  letter-spacing: .12em;
+  animation: loader-dots 900ms ease-in-out infinite;
 }
 
 @keyframes loader-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes loader-stage-in {
+  from { opacity: 0; transform: translateY(16px) scale(.82); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
 @keyframes loader-drift {
-  from { transform: translate3d(-2%, 1%, 0); }
-  to   { transform: translate3d(2%, -1%, 0); }
+  from { transform: translate3d(-2.5%, 1.5%, 0) scale(1); }
+  to { transform: translate3d(2.5%, -1.5%, 0) scale(1.07); }
 }
 @keyframes loader-pulse {
-  0%, 100% { transform: scale(0.86); opacity: 0.55; }
-  50%      { transform: scale(1.08); opacity: 1; }
+  0%, 100% { transform: scale(.78); opacity: .42; }
+  50% { transform: scale(1.12); opacity: .96; }
 }
-@keyframes loader-spin { to { transform: rotate(360deg); } }
+@keyframes loader-flower-spin { to { transform: rotate(360deg); } }
+@keyframes loader-orbit-spin {
+  to { transform: rotate(calc(var(--orbit-start) + 360deg)) scaleY(var(--orbit-squash)); }
+}
+@keyframes loader-particle-orbit {
+  from { transform: rotate(0deg) translateX(var(--orbit-radius)) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(var(--orbit-radius)) rotate(-360deg); }
+}
 @keyframes loader-breathe {
-  0%, 100% { transform: scale(1); }
-  50%      { transform: scale(1.04); }
+  0%, 100% { transform: scale(.965); }
+  50% { transform: scale(1.055); }
 }
 @keyframes loader-text {
-  0%, 100% { opacity: 0.55; }
-  50%      { opacity: 1; }
+  0%, 100% { opacity: .58; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-2px); }
+}
+@keyframes loader-dots {
+  0%, 100% { opacity: .35; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-2px); }
 }
 
-/* Scroll lock while loading (removed on finish or failsafe) */
 html.is-loading, html.is-loading body { overflow: hidden; }
 
-/* Reduced motion (OS setting or in-app switch): keep the fade, drop the movement */
+@media (max-width: 420px) {
+  .loader-stage { transform: scale(.9); }
+  .loader { gap: 20px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .loader, .loader * { animation: none !important; }
-  .loader { transition-duration: 0.01ms; }
+  .loader { transition-duration: .01ms; }
 }
 body.reduce-motion .loader, body.reduce-motion .loader * { animation: none !important; }
-body.reduce-motion .loader { transition-duration: 0.01ms; }
+body.reduce-motion .loader { transition-duration: .01ms; }
