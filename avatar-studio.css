@@ -2,7 +2,7 @@
 .avatar-ornament{position:absolute;inset:-8%;width:116%;height:116%;overflow:visible;pointer-events:none;transform-origin:50% 50%;will-change:transform;animation:avatar-orbit var(--avatar-speed,36s) linear infinite}
 .avatar-frame-path{fill:none;stroke:url(#avatar-gradient);stroke-width:var(--avatar-border,3);stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .avatar-glow-path{fill:none;stroke:url(#avatar-gradient);stroke-width:8;opacity:var(--avatar-glow,.45);filter:drop-shadow(0 0 5px currentColor)}
-.avatar-wrap.is-spinning .avatar-ornament{animation:avatar-tap-spin 1.25s cubic-bezier(.18,.9,.24,1.18) both}
+.avatar-wrap.is-spinning .avatar-ornament{animation-name:avatar-orbit,avatar-bloom,avatar-tap-spin;animation-duration:var(--avatar-speed,36s),5.8s,1.25s;animation-timing-function:linear,ease-in-out,cubic-bezier(.18,.9,.24,1.18);animation-iteration-count:infinite,infinite,1;animation-composition:replace,add,add}
 @keyframes avatar-orbit{to{transform:rotate(360deg)}}
 @keyframes avatar-tap-spin{0%{transform:rotate(0) scale(1)}65%{transform:rotate(430deg) scale(1.055)}100%{transform:rotate(360deg) scale(1)}}
 .avatar-wrap.is-animating .avatar-ornament{animation-name:avatar-orbit,avatar-bloom;animation-duration:var(--avatar-speed,36s),5.8s;animation-timing-function:linear,ease-in-out;animation-iteration-count:infinite}
