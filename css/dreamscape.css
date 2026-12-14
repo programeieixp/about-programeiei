@@ -72,7 +72,7 @@ main{width:min(1160px,calc(100% - 40px));padding:46px 0 112px}
 @keyframes hero-halo{to{rotate:360deg}}
 .hero-copy{position:relative;z-index:2;flex:1;max-width:560px}
 .hero-copy .eyebrow{font:600 .68rem "DM Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:#8fe6df}
-.hero-copy h1{font-size:clamp(3.5rem,7vw,6.3rem);font-weight:800;line-height:.94;letter-spacing:-.085em;margin:18px 0 20px;color:#f5f3ff}
+.hero-copy h1{font-family:Manrope,var(--font);font-size:clamp(3.5rem,7vw,6.3rem);font-weight:800;line-height:.94;letter-spacing:-.085em;margin:18px 0 20px;color:#f5f3ff}
 .hero-copy h1 .dot{color:#91e6dc;text-shadow:0 0 30px rgba(124,229,220,.4)}
 .hero-copy .handle{display:flex;align-items:center;gap:12px;color:#d6d4fa;font:500 .82rem "DM Mono",monospace}
 .copy-button{border:1px solid rgba(185,169,255,.22);border-radius:99px;background:rgba(185,169,255,.10);color:#c9bcff;padding:7px 12px;transition:transform .3s var(--ease-spring),background .25s}
@@ -87,7 +87,7 @@ main{width:min(1160px,calc(100% - 40px));padding:46px 0 112px}
 .avatar{box-shadow:0 14px 46px rgba(0,0,0,.35),0 0 48px rgba(166,145,255,.18);border:1px solid rgba(255,255,255,.28)}
 .intro{margin:22px 4px 34px;color:#aab1cc;font-size:.93rem;line-height:1.8}
 .intro strong{color:#f2efff}
-.section-heading{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-size:1.15rem;font-weight:750;letter-spacing:-.035em;color:#f0efff}
+.section-heading{font-family:Manrope,var(--font);display:flex;align-items:center;gap:12px;margin:0 0 16px;font-size:1.15rem;font-weight:750;letter-spacing:-.035em;color:#f0efff}
 .section-heading .material-symbols-rounded{font-size:21px;color:#9be6df}
 .social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .social-card{min-height:92px;padding:17px 18px;gap:14px;border:1px solid rgba(190,199,255,.13);border-radius:22px;
