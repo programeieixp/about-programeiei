@@ -222,7 +222,7 @@ body.ambient-off:after,body.ambient-off .hero:before{display:none!important}
 body.grid-off:before{display:none!important}
 body.glass-off .appbar,body.glass-off .bottom-nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--md-sys-color-surface)!important}
 body.glass-off .settings-sheet{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-body{font-size:calc(16px * var(--custom-scale,1))}
+html{font-size:calc(16px * var(--custom-scale,1))}
 main{width:min(var(--custom-page-width,1160px),calc(100% - 40px))}
 .surface,.side-card,.social-card,.info-item{border-radius:var(--custom-radius,24px)}
 body:after{opacity:var(--custom-glow,.55)}
