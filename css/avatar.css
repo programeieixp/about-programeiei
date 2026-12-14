@@ -1,0 +1,126 @@
+/* ==========================================================================
+   Avatar and Avatar Shape Studio
+   The photo keeps its normal rounded shape; the SVG frame does the bloom.
+   Animations use only transform / rotate / scale (compositor friendly).
+   ========================================================================== */
+
+.avatar-wrap {
+  --avatar-size: 116px;
+  --avatar-speed: 36s;
+  --avatar-direction: normal;
+  --avatar-inner: 0.78;
+  --avatar-glow: 0.45;
+  --avatar-border: 3px;
+  --avatar-radius: 38%;
+  --avatar-morph: 1.012;
+  --avatar-bloom: 5.8s;
+
+  position: relative; isolation: isolate;
+  display: grid; place-items: center;
+  width: var(--avatar-size); height: var(--avatar-size);
+  flex: 0 0 auto;
+}
+
+/* Decorative orbiting frame */
+.avatar-ornament {
+  position: absolute; inset: -8%; width: 116%; height: 116%;
+  overflow: visible; pointer-events: none;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+.avatar-frame-path {
+  fill: none; stroke: url(#avatar-gradient);
+  stroke-width: var(--avatar-border);
+  stroke-linejoin: round; stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.avatar-glow-path {
+  fill: none; stroke: url(#avatar-gradient);
+  stroke-width: 8; stroke-linejoin: round;
+  opacity: var(--avatar-glow);
+}
+.studio-frame, .studio-glow { stroke: url(#studio-gradient); }
+
+.avatar-wrap.is-animating .avatar-ornament {
+  animation:
+    avatar-orbit var(--avatar-speed) linear infinite var(--avatar-direction),
+    avatar-bloom var(--avatar-bloom) ease-in-out infinite normal;
+}
+/* Tap spin adds a `rotate` overshoot on top of the orbit, then settles */
+.avatar-wrap.is-animating.is-tapping .avatar-ornament {
+  animation:
+    avatar-orbit var(--avatar-speed) linear infinite var(--avatar-direction),
+    avatar-bloom var(--avatar-bloom) ease-in-out infinite normal,
+    avatar-tap 1.25s cubic-bezier(0.18, 0.9, 0.24, 1.18) 1 normal;
+}
+
+@keyframes avatar-orbit { to { transform: rotate(360deg); } }
+@keyframes avatar-bloom {
+  0%, 100% { scale: 1; }
+  50% { scale: var(--avatar-morph); }
+}
+@keyframes avatar-tap {
+  0%   { rotate: 0deg; }
+  65%  { rotate: 430deg; }
+  100% { rotate: 360deg; }
+}
+
+/* The profile photo */
+.avatar {
+  position: relative; z-index: 1; overflow: hidden;
+  width: calc(var(--avatar-size) * var(--avatar-inner));
+  height: calc(var(--avatar-size) * var(--avatar-inner));
+  padding: 0; border: 0; cursor: pointer;
+  border-radius: var(--avatar-radius);
+  background: var(--md-sys-color-surface-container-high);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--md-sys-color-outline) 20%, transparent), 0 8px 22px rgba(0, 0, 0, 0.2);
+  transition: width 420ms var(--ease-standard), height 420ms var(--ease-standard), border-radius 520ms var(--ease-standard), transform 420ms var(--ease-spring);
+}
+.avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.avatar-wrap[data-preset="circle"] .avatar { border-radius: 50%; }
+.avatar-wrap[data-preset="rounded"] .avatar { border-radius: 24%; }
+.avatar-wrap[data-preset="squircle"] .avatar { border-radius: 34%; }
+.avatar:active { transform: scale(0.97); }
+
+@media (hover: hover) and (pointer: fine) {
+  .avatar:hover { transform: scale(1.03); }
+}
+
+/* Studio preview */
+.studio-preview-card {
+  display: flex; align-items: center; justify-content: center; gap: 18px;
+  min-height: 158px; margin: 12px 0 18px; padding: 18px;
+  border-radius: 22px; background: var(--md-sys-color-surface-container);
+}
+.studio-preview-wrap { --avatar-size: 124px; width: 124px; height: 124px; }
+.studio-avatar { cursor: default; }
+.studio-avatar:active, .studio-avatar:hover { transform: none; }
+.studio-preview-caption { display: grid; gap: 5px; }
+.studio-preview-caption strong { font-size: 0.95rem; }
+.studio-preview-caption small { color: var(--md-sys-color-on-surface-variant); font-size: 0.75rem; }
+
+.studio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+.studio-control { min-width: 0; margin: 10px 0; }
+.studio-control label {
+  display: flex; justify-content: space-between; gap: 8px;
+  margin-bottom: 8px; font-size: 0.82rem; font-weight: 550;
+}
+.studio-control output { color: var(--md-sys-color-primary); font-variant-numeric: tabular-nums; }
+.studio-control input[type="range"] { width: 100%; accent-color: var(--md-sys-color-primary); touch-action: pan-y; }
+.studio-color { height: 42px; padding: 4px; }
+
+.custom-path-control textarea {
+  padding: 12px; resize: vertical;
+  font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.custom-path-control small { display: block; margin-top: 6px; color: var(--md-sys-color-on-surface-variant); font-size: 0.75rem; line-height: 1.5; }
+
+.studio-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+.studio-actions button { min-height: 42px; }
+
+@media (max-width: 520px) {
+  .studio-grid { grid-template-columns: 1fr; }
+  .studio-preview-card { min-height: 140px; }
+  /* Keep the hero avatar comfortably within small screens */
+  .avatar-wrap:not(.studio-preview-wrap) { width: min(var(--avatar-size), 30vw); height: min(var(--avatar-size), 30vw); }
+}
