@@ -30,7 +30,7 @@ function path(){
 }
 function renderPath(){const d=path();[frame,glow,previewPath,previewGlow,clip].forEach(el=>el.setAttribute("d",d))}
 function update(){
- const p=s.preset;wrap.dataset.preset=p;wrap.style.setProperty("--avatar-size",s.size+"px");wrap.style.setProperty("--avatar-speed",s.speed+"s");wrap.style.setProperty("--avatar-inner",s.inner/100);wrap.style.setProperty("--avatar-glow",s.glow/100);wrap.style.setProperty("--avatar-border",s.border+"px");wrap.style.setProperty("--avatar-image-radius",(100-s.roundness*.62)+"%");
+ const p=s.preset;wrap.dataset.preset=p;wrap.style.setProperty("--avatar-size",s.size+"px");wrap.style.setProperty("--avatar-speed",s.speed+"s");wrap.style.setProperty("--avatar-inner",s.inner/100);wrap.style.setProperty("--avatar-glow",s.glow/100);wrap.style.setProperty("--avatar-border",s.border+"px");wrap.style.setProperty("--avatar-image-radius",(100-s.roundness*.62)+"%");wrap.style.setProperty("--avatar-morph-scale",1+s.morph/1000);$("studio-preview-wrap").style.setProperty("--avatar-morph-scale",1+s.morph/1000);
  const dir=s.direction==="reverse"?"reverse":"normal";ornament.style.animationDirection=dir;previewOrnament.style.animationDirection=dir;
  const bloom=Math.max(3,9-s.morph/7);ornament.style.animationDuration=s.speed+"s, "+bloom+"s";previewOrnament.style.animationDuration=s.speed+"s, "+bloom+"s";
  wrap.classList.toggle("is-animating",s.animate&&s.morph>0);$("studio-preview-wrap").classList.toggle("is-animating",s.animate&&s.morph>0);
