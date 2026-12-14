@@ -370,12 +370,6 @@ main { width: min(100% - 40px, 1000px); margin: 0 auto; padding: 36px 0 104px; }
 }
 
 /* Reduced motion: honour the OS setting and the in-app switch */
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-  .js-reveal .reveal:not(.is-visible) { opacity: 1; translate: none; }
-  .ripple { display: none; }
-}
 body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after {
   animation: none !important; transition: none !important; scroll-behavior: auto !important;
 }
