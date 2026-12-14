@@ -3,7 +3,7 @@
 import { $ } from "./ui.js";
 
 const MAX_WAIT_MS = 4500;
-const MIN_DISPLAY_MS = 1500;
+const MIN_DISPLAY_MS = 2200;
 const FONT_WAIT_MS = 2500;
 const loader = $("loader");
 const startedAt = performance.now();
