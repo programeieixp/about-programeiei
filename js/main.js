@@ -8,6 +8,7 @@ import { initEffects } from "./effects.js";
 import { initAvatarStudio } from "./avatar-studio.js";
 import { $, toast } from "./ui.js";
 import { motionOn } from "./motion.js";
+import { initCustomization } from "./customization.js";
 
 function init() {
   initLoader();
@@ -16,6 +17,7 @@ function init() {
   initDevice();
   initClock();
   initAvatarStudio();
+  initCustomization();
   initEffects();
 
   $("brand-home").addEventListener("click", (e) => {
