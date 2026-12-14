@@ -102,7 +102,7 @@ body.greeting-hidden #greeting{display:none}body.banner-hidden .season-banner{di
 body.gradient-soft:before{background:radial-gradient(ellipse at 10% 10%,var(--glow),transparent 52%),linear-gradient(145deg,#080910,#101321 58%,#0a0b13)}
 body.gradient-vivid:before{background:radial-gradient(ellipse at 10% 10%,var(--accent),transparent 38%),radial-gradient(ellipse at 90% 80%,var(--accent2),transparent 42%),linear-gradient(145deg,#080910,#101321 58%,#0a0b13)}
 body.ambient-glow-off #cursor-glow{display:none!important}body.ambient-glow-off:before{background:linear-gradient(145deg,#080910,#101321 58%,#0a0b13)!important}
-/* v5.3.2: optional playground effects */
+/* v5.3.3: optional playground effects */
 body.fx-glass .social,body.fx-glass .detail{backdrop-filter:blur(16px);background:#ffffff0d}
 body.fx-round .social,body.fx-round .detail,body.fx-round .linktree{border-radius:28px}
 body.fx-mono{filter:grayscale(.88)}
@@ -117,7 +117,7 @@ body.fx-ripple .social,body.fx-ripple .tool-button{position:relative;overflow:hi
 body.fx-snow #particles:after{content:"❄   ·    ❄      ·  ❄";position:absolute;inset:-20px 0 0;color:#fff9;white-space:pre-wrap;word-spacing:3rem;font-size:20px;line-height:5rem;animation:fx-fall 12s linear infinite}
 body.fx-stars #particles:before{content:"✦     ·      ✧        ·      ✦";position:absolute;inset:0;color:var(--accent);white-space:pre-wrap;word-spacing:4rem;line-height:4rem;animation:fx-twinkle 2s ease-in-out infinite alternate}
 @keyframes fx-fall{to{transform:translateY(100vh)}}@keyframes fx-twinkle{to{opacity:.18;transform:translateY(-8px)}}
-/* v5.3.2 readability fix: keep important copy crisp and immediately visible */
+/* v5.3.3 readability fix: keep important copy crisp and immediately visible */
 .intro,.intro.reveal,.linktree,.linktree.reveal{
  opacity:1!important;visibility:visible!important;filter:none!important;
  transform:none!important;transition:background .3s,border-color .3s,box-shadow .3s!important;
@@ -126,6 +126,31 @@ body.fx-stars #particles:before{content:"✦     ·      ✧        ·      ✦"
 }
 .intro strong{filter:none!important;opacity:1!important}
 .linktree{will-change:background,border-color!important}
+
+/* v5.3.3 playground II */
+body.fx2-petals #particles:after{content:"✿   ·   ❀      ✧   ❀";position:absolute;inset:-20px 0 0;color:var(--accent);font-size:24px;line-height:6rem;word-spacing:2.5rem;white-space:pre-wrap;animation:fx2-drift 16s linear infinite}
+body.fx2-bokeh:before{background-image:radial-gradient(circle at 18% 24%,#fff2 0 3px,transparent 22px),radial-gradient(circle at 82% 35%,var(--glow) 0 5px,transparent 35px),radial-gradient(circle at 55% 82%,#fff2 0 4px,transparent 28px),linear-gradient(145deg,#080910,#101321 58%,#0a0b13)}
+body.fx2-spotlight #cursor-glow{opacity:.8!important;filter:blur(8px)}
+body.fx2-lift .social{transition:transform .28s ease,box-shadow .28s ease}
+body.fx2-lift .social:hover{transform:translateY(-6px);box-shadow:0 14px 35px #0005}
+body.fx2-shine .social{position:relative;overflow:hidden}
+body.fx2-shine .social:after{content:"";position:absolute;inset:-120% auto -120% -45%;width:35%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,#fff3,transparent);transition:left .7s}
+body.fx2-shine .social:hover:after{left:130%}
+body.fx2-ring .avatar-wrap{filter:drop-shadow(0 0 13px var(--accent))}
+body.fx2-ring .avatar{outline:2px solid var(--accent);outline-offset:6px}
+body.fx2-text .hero h1,body.fx2-text .intro strong{text-shadow:0 0 18px var(--glow)}
+body.fx2-warm:before{filter:sepia(.18) saturate(1.08)}
+body.fx2-quiet #particles,body.fx2-quiet .season-banner{opacity:.12}
+body.fx2-softcards .social,body.fx2-softcards .detail{border-color:#ffffff12;background:#ffffff08;box-shadow:0 8px 26px #0002}
+body.fx2-linkpulse .social{animation:fx2-pulse 3.8s ease-in-out infinite}
+body.fx2-underline .section-head:after{content:"";display:block;width:64px;height:2px;margin:10px auto 0;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+body.fx2-heroglass .hero{backdrop-filter:blur(18px);background:#ffffff08;border:1px solid #ffffff12;border-radius:26px;padding:22px}
+body.fx2-grain:after{content:"";position:fixed;inset:0;z-index:24;pointer-events:none;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+body.fx2-scrollglow #scroll-line{box-shadow:0 0 12px var(--accent),0 0 24px var(--accent2)}
+@keyframes fx2-drift{to{transform:translate3d(18px,100vh,0) rotate(180deg)}}
+@keyframes fx2-pulse{50%{box-shadow:0 0 18px var(--glow)}}
+@media(prefers-reduced-motion:reduce){body.fx2-petals #particles:after,body.fx2-linkpulse .social{animation:none!important}body.fx2-lift .social:hover{transform:none}}
+
 </style>
 </head>
 <body>
@@ -174,7 +199,24 @@ body.fx-stars #particles:before{content:"✦     ·      ✧        ·      ✦"
 <button class="tool-button" id="fx-outline" type="button" aria-pressed="false"><span>▣</span><b>Neon outline</b><small>Off</small></button>
 <button class="tool-button" id="fx-dim" type="button" aria-pressed="false"><span>☾</span><b>Dim ambience</b><small>Off</small></button>
 <button class="tool-button" id="fx-confetti" type="button"><span>🎉</span><b>Confetti burst</b><small>Celebrate</small></button>
-</div></section><div class="drawer-foot"><span>PERSONAL PREFERENCES</span><span>V5.3.2</span></div></aside>
+</div></section><section class="setting-section"><h3 class="setting-title">✧ PLAYGROUND II · 15 FRESH EFFECTS</h3><div class="quick-tools">
+<button class="tool-button" id="fx2-petals" type="button" aria-pressed="false"><span>❀</span><b>Petal drift</b><small>Off</small></button>
+<button class="tool-button" id="fx2-bokeh" type="button" aria-pressed="false"><span>◌</span><b>Bokeh lights</b><small>Off</small></button>
+<button class="tool-button" id="fx2-spotlight" type="button" aria-pressed="false"><span>◉</span><b>Soft spotlight</b><small>Off</small></button>
+<button class="tool-button" id="fx2-lift" type="button" aria-pressed="false"><span>↗</span><b>Link lift</b><small>Off</small></button>
+<button class="tool-button" id="fx2-shine" type="button" aria-pressed="false"><span>✧</span><b>Card shine</b><small>Off</small></button>
+<button class="tool-button" id="fx2-ring" type="button" aria-pressed="false"><span>◎</span><b>Avatar halo</b><small>Off</small></button>
+<button class="tool-button" id="fx2-textglow" type="button" aria-pressed="false"><span>A</span><b>Text glow</b><small>Off</small></button>
+<button class="tool-button" id="fx2-warm" type="button" aria-pressed="false"><span>☀</span><b>Warm ambience</b><small>Off</small></button>
+<button class="tool-button" id="fx2-quiet" type="button" aria-pressed="false"><span>☾</span><b>Quiet background</b><small>Off</small></button>
+<button class="tool-button" id="fx2-softcards" type="button" aria-pressed="false"><span>▱</span><b>Soft cards</b><small>Off</small></button>
+<button class="tool-button" id="fx2-linkpulse" type="button" aria-pressed="false"><span>♥</span><b>Link pulse</b><small>Off</small></button>
+<button class="tool-button" id="fx2-underline" type="button" aria-pressed="false"><span>〰</span><b>Heading underline</b><small>Off</small></button>
+<button class="tool-button" id="fx2-heroglass" type="button" aria-pressed="false"><span>▧</span><b>Hero glass</b><small>Off</small></button>
+<button class="tool-button" id="fx2-grain" type="button" aria-pressed="false"><span>▦</span><b>Film grain</b><small>Off</small></button>
+<button class="tool-button" id="fx2-scrollglow" type="button" aria-pressed="false"><span>⇵</span><b>Scroll glow</b><small>Off</small></button>
+</div></section>
+<div class="drawer-foot"><span>PERSONAL PREFERENCES</span><span>V5.3.3</span></div></aside>
 <main>
 <div class="season-banner" id="season-banner"><span id="season-banner-icon">✧</span><span id="season-banner-text">SEASONAL THEME</span></div>
 <section class="hero" id="hero"><div class="avatar-wrap"><button class="avatar" id="avatar" data-shape="rounded" type="button" aria-label="Change profile shape"><img src="profile.png" alt="Profile picture" width="150" height="150"></button></div><div class="hero-copy"><p class="eyebrow welcome-line"><span id="welcome-type"></span><i class="typing-caret"></i></p><h1><span id="about-type">About Me.</span></h1><p class="handle"><button class="copy-handle" id="copy-handle" type="button"><span id="name-type">@programeieimc</span> <small>▢ COPY</small></button></p><p class="time-greeting" id="greeting" aria-live="polite"></p></div></section>
@@ -187,7 +229,7 @@ body.fx-stars #particles:before{content:"✦     ·      ✧        ·      ✦"
 <a class="social" href="https://hpdn.app/programxp" target="_blank" rel="noopener noreferrer"><span class="social-icon">◎</span>HPDN</a>
 <a class="social" href="https://easydonate.app/programeiei" target="_blank" rel="noopener noreferrer"><span class="social-icon">♡</span>EasyDonate</a></nav>
 <section class="details reveal" aria-label="Live information"><div class="detail"><span class="detail-icon">▣</span><span class="detail-label">Device</span><span class="detail-value" id="device">Detecting…</span></div><div class="detail"><span class="detail-icon">⌘</span><span class="detail-label">Platform</span><span class="detail-value" id="platform">Detecting…</span></div><div class="detail clock-card" id="clock-toggle" role="button" tabindex="0" aria-label="Switch clock format"><span class="detail-icon">◷</span><span class="detail-label">Local time</span><span class="detail-value" id="clock">--:--:--</span></div><div class="detail"><span class="detail-icon">▦</span><span class="detail-label">Date</span><span class="detail-value" id="date">Loading…</span></div></section>
-<div class="version">WEBSITE VERSION · v5.3.2</div><a class="linktree" href="https://linktr.ee/ProgrameieiMc">← &nbsp; Go back to Linktree</a>
+<div class="version">WEBSITE VERSION · v5.3.3</div><a class="linktree" href="https://linktr.ee/ProgrameieiMc">← &nbsp; Go back to Linktree</a>
 </main>
 <nav class="quick-dock" aria-label="Quick navigation"><button type="button" data-jump="hero">⌂<small>Home</small></button><button type="button" data-jump="social-grid">✧<small>Links</small></button><button type="button" data-jump="details">◷<small>Info</small></button></nav><footer>© <span id="year"></span> programeieimc</footer><button class="back-top" id="back-top" type="button" aria-label="Back to top">↑</button><div class="toast" id="toast" role="status">Username copied!</div>
 <script>
@@ -284,7 +326,7 @@ let compactLinks=false;$("layout-toggle").addEventListener("click",()=>{compactL
 $("sparkle-button").addEventListener("click",()=>{const r=$("sparkle-button").getBoundingClientRect();for(let i=0;i<16;i++){const p=document.createElement("i");p.className="sparkle-burst";p.textContent=["✦","✧","·","✿"][i%4];p.style.setProperty("--sx",r.left+r.width/2+"px");p.style.setProperty("--sy",r.top+r.height/2+"px");p.style.setProperty("--dx",(Math.random()*160-80)+"px");document.body.append(p);p.addEventListener("animationend",()=>p.remove(),{once:true})}showHint("A little sparkle for your day ✨")});
 let ambientTimer=null;const oldAmbientClick=$("ambient-toggle");oldAmbientClick.addEventListener("click",()=>{clearInterval(ambientTimer);if(oldAmbientClick.getAttribute("aria-pressed")==="true"){makeParticle("spark");ambientTimer=setInterval(()=>makeParticle("spark"),900)}});
 
-/* v5.3.2 playground: fifteen independent, reversible effects */
+/* v5.3.3 playground: fifteen independent, reversible effects */
 const fxToggles=[["fx-glass","fx-glass"],["fx-round","fx-round"],["fx-mono","fx-mono"],["fx-scan","fx-scan"],["fx-vignette","fx-vignette"],["fx-tilt","fx-tilt"],["fx-ripple","fx-ripple"],["fx-avatar","fx-avatar"],["fx-outline","fx-outline"],["fx-dim","fx-dim"]];
 for(const [id,cls] of fxToggles){const el=$(id);el.addEventListener("click",()=>{const on=el.getAttribute("aria-pressed")!=="true";el.setAttribute("aria-pressed",String(on));document.body.classList.toggle(cls,on);el.querySelector("small").textContent=on?"On":"Off";setSelected(el,on)})}
 let fxSnow=false,fxStars=false,fxTrail=false,fxHue=0;
@@ -298,6 +340,11 @@ document.querySelectorAll(".toggle").forEach(el=>{const sync=()=>setSelected(el,
 document.querySelectorAll(".quick-dock button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".quick-dock button").forEach(x=>setSelected(x,false));setSelected(b,true)}));
 sakura.addEventListener("click",()=>setTimeout(()=>setSelected(sakura,sakura.getAttribute("aria-pressed")==="true"),0));
 menuButton.addEventListener("click",()=>setTimeout(()=>setSelected(menuButton,menuButton.getAttribute("aria-expanded")==="true"),0));
+
+
+/* v5.3.3: fifteen additional reversible effects */
+const fx2Items=["petals","bokeh","spotlight","lift","shine","ring","textglow","warm","quiet","softcards","linkpulse","underline","heroglass","grain","scrollglow"];
+for(const name of fx2Items){const el=$("fx2-"+name);if(!el)continue;el.addEventListener("click",()=>{const on=el.getAttribute("aria-pressed")!=="true";el.setAttribute("aria-pressed",String(on));document.body.classList.toggle("fx2-"+name,on);el.querySelector("small").textContent=on?"On":"Off";setSelected(el,on)})}
 
 })();
 </script>
