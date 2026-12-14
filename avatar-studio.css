@@ -22,3 +22,4 @@
 @media(max-width:520px){.studio-grid{grid-template-columns:1fr}.studio-preview-card{min-height:140px}.avatar-wrap{width:min(var(--avatar-size,116px),30vw);height:min(var(--avatar-size,116px),30vw)}}
 @media(prefers-reduced-motion:reduce){.avatar-ornament,.studio-preview-ornament{animation:none!important;transform:none!important}.avatar-wrap.is-spinning .avatar-ornament{animation:none!important}}
 body.reduce-motion .avatar-ornament,body.reduce-motion .studio-preview-ornament{animation:none!important;transform:none!important}
+.avatar-wrap:not(.is-animating):not(.is-spinning) .avatar-ornament,.studio-preview-wrap:not(.is-animating) .studio-preview-ornament{animation:none}
