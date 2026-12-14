@@ -198,6 +198,7 @@ if("IntersectionObserver"in window&&!reduced){const io=new IntersectionObserver(
 if(!reduced&&matchMedia("(pointer:coarse)").matches){document.querySelectorAll(".social,.detail,.menu-button").forEach(el=>el.addEventListener("touchstart",()=>el.animate([{filter:"brightness(1)"},{filter:"brightness(1.32)"},{filter:"brightness(1)"}],{duration:460,easing:"ease-out"}),{passive:true}))}
 
 /* v5.3 unified controls */
+function showHint(message){$("toast").textContent=message;$("toast").classList.add("show");clearTimeout(showHint.timer);showHint.timer=setTimeout(()=>$("toast").classList.remove("show"),1900)}
 function setSelected(el,on){if(!el)return;el.classList.toggle("ui-selected",!!on);el.classList.toggle("is-selected",!!on);if(el.hasAttribute("aria-pressed"))el.setAttribute("aria-pressed",String(!!on))}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;b.classList.add("ui-pressed");clearTimeout(b._feedbackTimer);b._feedbackTimer=setTimeout(()=>b.classList.remove("ui-pressed"),650)});
 function pref(k,d){try{return localStorage.getItem("about-v53-"+k)??d}catch(e){return d}}function save(k,v){try{localStorage.setItem("about-v53-"+k,String(v))}catch(e){}}
