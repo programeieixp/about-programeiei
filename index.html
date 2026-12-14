@@ -33,7 +33,7 @@
   if(["violet","rose","mint","blue","peach"].includes(accent))body.dataset.accent=accent;
   const mode=get("mode")||"system";
   if(mode==="light"||(mode==="system"&&matchMedia("(prefers-color-scheme: light)").matches))body.classList.add("light");
-  if(get("motion")==="true"||matchMedia("(prefers-reduced-motion: reduce)").matches)body.classList.add("reduce-motion");
+  if(get("motion")==="true")body.classList.add("reduce-motion");
   root.classList.add("is-loading");
   setTimeout(()=>{root.classList.remove("is-loading");document.getElementById("loader")?.classList.add("is-done")},6000);
 })();
@@ -62,7 +62,7 @@
     </svg>
     <img class="loader-avatar" src="profile.png" alt="" width="84" height="84">
   </div>
-  <p class="loader-label">Welcome!!</p>
+  <p class="loader-label" id="loader-label">Loading...</p>
 </div>
 
 <a class="skip-link" href="#main">Skip to content</a>
