@@ -6,7 +6,7 @@
 @keyframes avatar-orbit{to{transform:rotate(360deg)}}
 @keyframes avatar-tap-spin{0%{transform:rotate(0) scale(1)}65%{transform:rotate(430deg) scale(1.055)}100%{transform:rotate(360deg) scale(1)}}
 .avatar-wrap.is-animating .avatar-ornament{animation-name:avatar-orbit,avatar-bloom;animation-duration:var(--avatar-speed,36s),5.8s;animation-timing-function:linear,ease-in-out;animation-iteration-count:infinite}
-@keyframes avatar-bloom{0%,100%{scale:1}50%{scale:1.025}}
+@keyframes avatar-bloom{0%,100%{scale:1}50%{scale:var(--avatar-morph-scale,1.012)}}
 .avatar{position:relative;z-index:1;width:calc(var(--avatar-size,116px)*var(--avatar-inner,.78));height:calc(var(--avatar-size,116px)*var(--avatar-inner,.78));border-radius:var(--avatar-image-radius,38%);overflow:hidden;background:var(--md-sys-color-surface-container-high);clip-path:var(--avatar-clip,none);transition:width 420ms cubic-bezier(.2,0,0,1),height 420ms cubic-bezier(.2,0,0,1),border-radius 520ms cubic-bezier(.2,0,0,1)}
 .avatar img{width:100%;height:100%;object-fit:cover;display:block;transform:none!important}
 .avatar-wrap[data-preset=circle] .avatar{border-radius:50%}.avatar-wrap[data-preset=rounded] .avatar{border-radius:24%}.avatar-wrap[data-preset=squircle] .avatar{border-radius:34%}
@@ -23,3 +23,5 @@
 @media(prefers-reduced-motion:reduce){.avatar-ornament,.studio-preview-ornament{animation:none!important;transform:none!important}.avatar-wrap.is-spinning .avatar-ornament{animation:none!important}}
 body.reduce-motion .avatar-ornament,body.reduce-motion .studio-preview-ornament{animation:none!important;transform:none!important}
 .avatar-wrap:not(.is-animating):not(.is-spinning) .avatar-ornament,.studio-preview-wrap:not(.is-animating) .studio-preview-ornament{animation:none}
+
+.avatar-wrap.is-spinning.is-animating .avatar-ornament{animation-name:avatar-orbit,avatar-bloom,avatar-tap-spin!important;animation-duration:var(--avatar-speed,36s),5.8s,1.25s!important;animation-timing-function:linear,ease-in-out,cubic-bezier(.18,.9,.24,1.18)!important;animation-iteration-count:infinite,infinite,1!important;animation-composition:replace,add,add}
