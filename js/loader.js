@@ -3,11 +3,19 @@
 import { $ } from "./ui.js";
 
 const MAX_WAIT_MS = 4500;
-const MIN_DISPLAY_MS = 2200;
+const MIN_DISPLAY_MS = 3600;
 const FONT_WAIT_MS = 2500;
 const loader = $("loader");
 const startedAt = performance.now();
 let finished = false;
+const label = $("loader-label");
+
+// Show a clear two-step intro: loading first, then the welcome message.
+setTimeout(() => {
+  if (!label || finished) return;
+  label.textContent = "Welcome!!";
+  label.classList.add("is-welcome");
+}, 1250);
 
 function finish() {
   if (finished || !loader) return;
