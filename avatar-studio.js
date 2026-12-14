@@ -33,8 +33,7 @@ function update(){
  const p=s.preset;wrap.dataset.preset=p;wrap.style.setProperty("--avatar-size",s.size+"px");wrap.style.setProperty("--avatar-speed",s.speed+"s");wrap.style.setProperty("--avatar-inner",s.inner/100);wrap.style.setProperty("--avatar-glow",s.glow/100);wrap.style.setProperty("--avatar-border",s.border+"px");wrap.style.setProperty("--avatar-image-radius",(100-s.roundness*.62)+"%");
  const dir=s.direction==="reverse"?"reverse":"normal";ornament.style.animationDirection=dir;previewOrnament.style.animationDirection=dir;
  const bloom=Math.max(3,9-s.morph/7);ornament.style.animationDuration=s.speed+"s, "+bloom+"s";previewOrnament.style.animationDuration=s.speed+"s, "+bloom+"s";
- wrap.classList.toggle("is-animating",s.animate&&s.morph>0);
- ornament.style.animationName=s.animate?"avatar-orbit,avatar-bloom":"none";previewOrnament.style.animationName=s.animate?"avatar-orbit,avatar-bloom":"none";
+ wrap.classList.toggle("is-animating",s.animate&&s.morph>0);$("studio-preview-wrap").classList.toggle("is-animating",s.animate&&s.morph>0);
  $("avatar-stop-a").setAttribute("stop-color",s.colorA);$("avatar-stop-b").setAttribute("stop-color",s.colorB);
  [frame,previewPath].forEach(el=>{el.setAttribute("stroke","url(#avatar-gradient)");el.setAttribute("stroke-width",s.border)});
  [glow,previewGlow].forEach(el=>{el.setAttribute("stroke","url(#avatar-gradient)");el.setAttribute("opacity",s.glow/100)});
