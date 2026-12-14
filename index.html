@@ -83,6 +83,7 @@ body.reduce-motion,body.reduce-motion *{scroll-behavior:auto!important;animation
 body.reduce-motion .ripple{display:none!important}
 
 </style>
+<link rel="stylesheet" href="avatar-studio.css">
 </head>
 <body data-accent="violet">
 <header class="appbar">
@@ -94,7 +95,7 @@ body.reduce-motion .ripple{display:none!important}
 <div class="layout">
 <div class="main-column">
 <section class="hero surface" id="home">
-<div class="avatar-wrap"><button class="avatar" id="avatar" type="button" aria-label="Change profile picture"><img id="profile-image" src="profile.png" alt="Profile picture" width="150" height="150"></button></div>
+<div class="avatar-wrap" id="avatar-wrap"><svg class="avatar-ornament" id="avatar-ornament" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="avatar-gradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop id="avatar-stop-a" offset="0%" stop-color="#bca7f5"/><stop id="avatar-stop-b" offset="100%" stop-color="#e9a9c4"/></linearGradient><clipPath id="avatar-image-clip"><path id="avatar-image-clip-path" d=""/></clipPath></defs><path id="avatar-glow-path" class="avatar-glow-path" d=""/><path id="avatar-frame-path" class="avatar-frame-path" d=""/></svg><button class="avatar" id="avatar" type="button" aria-label="Avatar preview. Tap to add a little spin"><img id="profile-image" src="profile.png" alt="Profile picture" width="150" height="150"></button></div>
 <div class="hero-copy"><p class="eyebrow" id="welcome">A LITTLE SPACE OF MINE</p><h1>About Me<span style="color:var(--md-sys-color-primary)">.</span></h1><p class="handle"><span>@programeieimc</span><button class="copy-button" id="copy-handle" type="button"><span class="material-symbols-rounded">content_copy</span>Copy</button></p><p class="greeting" id="greeting">Welcome to my little corner.</p></div>
 </section>
 <p class="intro">Hi! I'm <strong>programeieimc</strong>. Welcome to my little corner of the internet.</p>
@@ -130,7 +131,19 @@ body.reduce-motion .ripple{display:none!important}
 <section class="setting-group"><h3>Personalization</h3><div class="setting-row"><div><label for="font-select">Typography</label><small>Change the website typeface</small></div></div><select class="setting-select" id="font-select"><option value="Roboto Flex">Roboto Flex</option><option value="Roboto">Roboto</option></select>
 <div class="setting-row"><div><label for="motion-switch">Reduce motion</label><small>Keep transitions subtle</small></div><button class="switch" id="motion-switch" type="button" role="switch" aria-checked="false" aria-label="Reduce motion"></button></div>
 <div class="setting-row"><div><label for="season-switch">Seasonal theme</label><small>Allow seasonal colors and avatar changes</small></div><button class="switch" id="season-switch" type="button" role="switch" aria-checked="true" aria-label="Seasonal theme"></button></div></section>
-<div class="sheet-actions"><button class="text-button" id="reset-settings" type="button">Reset</button><button class="filled-button" id="settings-done" type="button">Done</button></div>
+<section class="setting-group avatar-studio" id="avatar-studio"><h3>Avatar Shape Studio</h3><p class="studio-description">Make your profile frame bloom. Your photo stays upright while its frame moves.</p>
+<div class="studio-preview-card"><div class="studio-preview-wrap" id="studio-preview-wrap"><svg class="studio-preview-ornament" id="studio-preview-ornament" viewBox="0 0 120 120" aria-hidden="true"><path id="studio-preview-glow" class="avatar-glow-path" d=""/><path id="studio-preview-path" class="avatar-frame-path" d=""/></svg><div class="studio-preview-avatar" id="studio-preview-avatar"><img id="studio-preview-image" src="profile.png" alt="Live avatar preview"></div></div><div class="studio-preview-caption"><strong id="studio-shape-name">Flower</strong><small>Live preview</small></div></div>
+<div class="studio-control"><label for="avatar-preset">Shape preset</label><select class="setting-select" id="avatar-preset"><option value="circle">Circle</option><option value="rounded">Rounded Square</option><option value="squircle">Squircle</option><option value="flower" selected>Flower</option><option value="multi-flower">Multi-petal Flower</option><option value="rosette">Rosette</option><option value="scallop">Scallop</option><option value="blob">Blob</option><option value="organic">Organic Blob</option><option value="starburst">Starburst</option><option value="soft-star">Soft Star</option><option value="diamond">Diamond</option><option value="hexagon">Hexagon</option><option value="octagon">Octagon</option><option value="custom">Custom SVG shape</option></select></div>
+<div class="studio-grid">
+<div class="studio-control"><label for="avatar-petals">Petal count <output id="avatar-petals-value">8</output></label><input id="avatar-petals" type="range" min="4" max="16" value="8"></div><div class="studio-control"><label for="avatar-speed">Rotation speed <output id="avatar-speed-value">36s</output></label><input id="avatar-speed" type="range" min="12" max="120" value="36"></div>
+<div class="studio-control"><label for="avatar-size">Shape size <output id="avatar-size-value">116px</output></label><input id="avatar-size" type="range" min="100" max="148" value="116"></div><div class="studio-control"><label for="avatar-depth">Petal depth <output id="avatar-depth-value">18%</output></label><input id="avatar-depth" type="range" min="4" max="38" value="18"></div>
+<div class="studio-control"><label for="avatar-roundness">Corner roundness <output id="avatar-roundness-value">50%</output></label><input id="avatar-roundness" type="range" min="0" max="100" value="50"></div><div class="studio-control"><label for="avatar-morph">Morph intensity <output id="avatar-morph-value">12%</output></label><input id="avatar-morph" type="range" min="0" max="35" value="12"></div>
+<div class="studio-control"><label for="avatar-glow">Glow intensity <output id="avatar-glow-value">45%</output></label><input id="avatar-glow" type="range" min="0" max="100" value="45"></div><div class="studio-control"><label for="avatar-border">Border thickness <output id="avatar-border-value">3px</output></label><input id="avatar-border" type="range" min="0" max="10" value="3"></div>
+<div class="studio-control"><label for="avatar-inner">Avatar inner size <output id="avatar-inner-value">78%</output></label><input id="avatar-inner" type="range" min="58" max="92" value="78"></div><div class="studio-control"><label for="avatar-direction">Rotation direction</label><select class="setting-select" id="avatar-direction"><option value="normal">Clockwise</option><option value="reverse">Counter-clockwise</option></select></div>
+<div class="studio-control"><label for="avatar-color-a">Gradient start</label><input class="studio-color" id="avatar-color-a" type="color" value="#bca7f5"></div><div class="studio-control"><label for="avatar-color-b">Gradient end</label><input class="studio-color" id="avatar-color-b" type="color" value="#e9a9c4"></div></div>
+<div class="studio-control custom-path-control" id="custom-path-control"><label for="avatar-custom-path">Custom SVG path (viewBox 0 0 120 120)</label><textarea id="avatar-custom-path" rows="3" spellcheck="false" placeholder="M 60 8 C ... Z"></textarea><small>Path data only; scripts and external SVG content are not accepted.</small></div>
+<div class="setting-row"><div><label for="avatar-animation">Animate frame</label><small>Rotate and gently morph the decorative frame</small></div><button class="switch" id="avatar-animation" type="button" role="switch" aria-checked="true" aria-label="Animate avatar frame"></button></div>
+<div class="studio-actions"><button class="text-button" id="avatar-reset" type="button">Reset to default</button><button class="tonal-button" id="avatar-spin" type="button"><span class="material-symbols-rounded">refresh</span> Preview spin</button></div></section><div class="sheet-actions"><button class="text-button" id="reset-settings" type="button">Reset</button><button class="filled-button" id="settings-done" type="button">Done</button></div>
 </aside>
 <div class="snackbar" id="snackbar" role="status" aria-live="polite"></div>
 <script>
@@ -191,7 +204,7 @@ let os="Unknown";if(/Android/i.test(ua+plat))os="Android";else if(/iPhone|iPad/i
 function updateClock(){const d=new Date();$("clock").textContent=new Intl.DateTimeFormat("th-TH",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:!h24}).format(d);$("date").textContent=new Intl.DateTimeFormat("th-TH",{weekday:"short",day:"numeric",month:"short",year:"numeric"}).format(d);const h=d.getHours();$("greeting").textContent=h>=5&&h<12?"Good morning":h>=12&&h<17?"Good afternoon":h>=17&&h<21?"Good evening":"Good night"}
 function toggleClock(){h24=!h24;updateClock()}$("clock-toggle").addEventListener("click",toggleClock);$("clock-toggle").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleClock()}});updateClock();setInterval(updateClock,1000);
 $("copy-handle").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("@programeieimc");toast("Username copied")}catch(e){toast("Copy is unavailable in this browser")}});
-$("avatar").addEventListener("click",()=>{const img=$("profile-image");img.style.opacity=".35";setTimeout(()=>{img.style.opacity="1";toast("That's me!")},180)});
+
 document.querySelectorAll(".bottom-nav a").forEach(a=>a.addEventListener("click",()=>{document.querySelectorAll(".bottom-nav a").forEach(x=>x.classList.remove("active"));a.classList.add("active")}));
 })();
 </script>
@@ -253,13 +266,7 @@ if("IntersectionObserver"in window&&motionOn()){
  }),{threshold:.08,rootMargin:"0px 0px -24px 0px"});
  revealTargets.forEach(el=>reveal.observe(el));
 }else revealTargets.forEach(el=>el.classList.add("motion-in"));
-const avatar=$("avatar");let avatarShape=0;const shapes=["rounded","squircle","circle"];
-avatar.dataset.shape=shapes[avatarShape];
-avatar.addEventListener("click",()=>{
- if(!motionOn())return;
- avatarShape=(avatarShape+1)%shapes.length;avatar.dataset.shape=shapes[avatarShape];
- $("avatar").setAttribute("aria-label","Profile picture shape: "+shapes[avatarShape]+". Tap to change shape");
-});
+
 const navLinks=[...document.querySelectorAll('.bottom-nav a[href^="#"]')];
 if("IntersectionObserver"in window){
  const navObserver=new IntersectionObserver(entries=>{
@@ -278,5 +285,6 @@ window.addEventListener("pageshow",()=>{sheet.inert=!sheet.classList.contains("o
 })();
 
 </script>
+<script src="avatar-studio.js" defer></script>
 </body>
 </html>
