@@ -71,40 +71,46 @@
 .loader-orbit--outer {
   inset: -19px;
   border: 1px dashed color-mix(in srgb, var(--md-sys-color-primary) 42%, transparent);
-  transform: rotate(-24deg) scaleY(.76);
-  animation: loader-orbit-a 10s linear infinite;
+  --orbit-squash: .76;
+  transform: rotate(-24deg) scaleY(var(--orbit-squash));
+  animation: loader-orbit-spin 10s linear infinite;
 }
 .loader-orbit--middle {
   inset: -5px;
   border: 1px solid color-mix(in srgb, var(--md-sys-color-tertiary) 34%, transparent);
-  transform: rotate(42deg) scaleY(.84);
-  animation: loader-orbit-b 7s linear infinite;
+  --orbit-squash: .84;
+  transform: rotate(42deg) scaleY(var(--orbit-squash));
+  animation: loader-orbit-spin 7s linear infinite reverse;
 }
 .loader-orbit--inner {
   inset: 13px;
   border: 1px dotted color-mix(in srgb, var(--md-sys-color-primary) 38%, transparent);
-  transform: rotate(12deg) scaleY(.9);
-  animation: loader-orbit-a 14s linear infinite reverse;
+  --orbit-squash: .9;
+  transform: rotate(12deg) scaleY(var(--orbit-squash));
+  animation: loader-orbit-spin 14s linear infinite;
 }
 
 /* Small accent particles travel on separate orbital paths. */
 .loader-particle {
   position: absolute;
   z-index: 4;
+  top: 50%;
+  left: 50%;
   width: 7px;
   height: 7px;
+  margin: -3.5px 0 0 -3.5px;
   border-radius: 50%;
   background: var(--md-sys-color-tertiary);
   box-shadow: 0 0 13px color-mix(in srgb, var(--md-sys-color-tertiary) 76%, transparent);
-  transform-origin: 50% 50%;
+  transform-origin: center;
   animation: loader-particle-orbit 3.8s linear infinite;
 }
-.loader-particle--one { top: -17px; left: calc(50% - 3px); --orbit-radius: 92px; }
-.loader-particle--two { right: -12px; top: 27%; --orbit-radius: 83px; animation-delay: -1.2s; animation-duration: 4.6s; }
-.loader-particle--three { bottom: -9px; left: 24%; --orbit-radius: 88px; animation-delay: -2.4s; animation-duration: 5.2s; width: 5px; height: 5px; }
-.loader-particle--four { top: 18%; left: -10px; --orbit-radius: 76px; animation-delay: -2s; animation-duration: 4.2s; width: 4px; height: 4px; }
-.loader-particle--five { bottom: 15%; right: 1px; --orbit-radius: 96px; animation-delay: -3.1s; animation-duration: 5.6s; width: 5px; height: 5px; }
-.loader-particle--six { top: 5%; right: 16%; --orbit-radius: 70px; animation-delay: -1.7s; animation-duration: 3.4s; width: 4px; height: 4px; }
+.loader-particle--one { --orbit-radius: 92px; }
+.loader-particle--two { --orbit-radius: 83px; animation-delay: -1.2s; animation-duration: 4.6s; }
+.loader-particle--three { --orbit-radius: 88px; animation-delay: -2.4s; animation-duration: 5.2s; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; }
+.loader-particle--four { --orbit-radius: 76px; animation-delay: -2s; animation-duration: 4.2s; width: 4px; height: 4px; margin: -2px 0 0 -2px; }
+.loader-particle--five { --orbit-radius: 96px; animation-delay: -3.1s; animation-duration: 5.6s; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; }
+.loader-particle--six { --orbit-radius: 70px; animation-delay: -1.7s; animation-duration: 3.4s; width: 4px; height: 4px; margin: -2px 0 0 -2px; }
 
 .loader-flower {
   position: absolute;
@@ -171,8 +177,9 @@
   50% { transform: scale(1.12); opacity: .96; }
 }
 @keyframes loader-flower-spin { to { transform: rotate(360deg); } }
-@keyframes loader-orbit-a { to { rotate: 360deg; } }
-@keyframes loader-orbit-b { to { rotate: -360deg; } }
+@keyframes loader-orbit-spin {
+  to { transform: rotate(336deg) scaleY(var(--orbit-squash)); }
+}
 @keyframes loader-particle-orbit {
   from { transform: rotate(0deg) translateX(var(--orbit-radius)) rotate(0deg); }
   to { transform: rotate(360deg) translateX(var(--orbit-radius)) rotate(-360deg); }
