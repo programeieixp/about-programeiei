@@ -6,9 +6,9 @@ import { motionOn } from "./motion.js";
 
 const STORAGE_KEY = "avatar-studio";
 const DEFAULTS = {
-  preset: "flower", petals: 8, speed: 36, direction: "normal", size: 116, depth: 18,
-  roundness: 50, morph: 12, glow: 45, border: 3, inner: 78,
-  colorA: "#bca7f5", colorB: "#e9a9c4", animate: true, customPath: "",
+  preset: "organic", petals: 7, speed: 58, direction: "normal", size: 148, depth: 18,
+  roundness: 42, morph: 8, glow: 36, border: 2, inner: 80,
+  colorA: "#b9a9ff", colorB: "#7ce5df", animate: true, customPath: "",
 };
 const LIMITS = {
   petals: [4, 16], speed: [12, 120], size: [100, 148], depth: [4, 38], roundness: [0, 100],
