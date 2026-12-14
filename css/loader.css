@@ -71,22 +71,25 @@
 .loader-orbit--outer {
   inset: -19px;
   border: 1px dashed color-mix(in srgb, var(--md-sys-color-primary) 42%, transparent);
+  --orbit-start: -24deg;
   --orbit-squash: .76;
-  transform: rotate(-24deg) scaleY(var(--orbit-squash));
+  transform: rotate(var(--orbit-start)) scaleY(var(--orbit-squash));
   animation: loader-orbit-spin 10s linear infinite;
 }
 .loader-orbit--middle {
   inset: -5px;
   border: 1px solid color-mix(in srgb, var(--md-sys-color-tertiary) 34%, transparent);
+  --orbit-start: 42deg;
   --orbit-squash: .84;
-  transform: rotate(42deg) scaleY(var(--orbit-squash));
+  transform: rotate(var(--orbit-start)) scaleY(var(--orbit-squash));
   animation: loader-orbit-spin 7s linear infinite reverse;
 }
 .loader-orbit--inner {
   inset: 13px;
   border: 1px dotted color-mix(in srgb, var(--md-sys-color-primary) 38%, transparent);
+  --orbit-start: 12deg;
   --orbit-squash: .9;
-  transform: rotate(12deg) scaleY(var(--orbit-squash));
+  transform: rotate(var(--orbit-start)) scaleY(var(--orbit-squash));
   animation: loader-orbit-spin 14s linear infinite;
 }
 
@@ -178,7 +181,7 @@
 }
 @keyframes loader-flower-spin { to { transform: rotate(360deg); } }
 @keyframes loader-orbit-spin {
-  to { transform: rotate(336deg) scaleY(var(--orbit-squash)); }
+  to { transform: rotate(calc(var(--orbit-start) + 360deg)) scaleY(var(--orbit-squash)); }
 }
 @keyframes loader-particle-orbit {
   from { transform: rotate(0deg) translateX(var(--orbit-radius)) rotate(0deg); }
