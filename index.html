@@ -44,7 +44,46 @@ body.light[data-accent=peach]{--md-sys-color-primary:#8b4d2e;--md-sys-color-on-p
 @media(max-width:760px){main{width:min(100% - 28px,600px);padding:22px 0 105px}.layout{grid-template-columns:1fr}.side-column{position:static;grid-template-columns:1fr 1fr}.hero{min-height:210px;padding:23px;gap:20px}.avatar-wrap{width:94px;height:94px;border-radius:29px}.avatar{border-radius:25px}.avatar img{border-radius:23px}.hero h1{font-size:clamp(2rem,9vw,3.2rem)}.bottom-nav{position:fixed;z-index:25;bottom:0;left:0;right:0;display:flex;justify-content:space-around;align-items:center;padding:9px 12px max(9px,env(safe-area-inset-bottom));background:color-mix(in srgb,var(--md-sys-color-surface-container) 94%,transparent);backdrop-filter:blur(20px);border-top:1px solid var(--md-sys-color-outline-variant)}.bottom-nav a,.bottom-nav button{min-width:64px;min-height:52px;padding:5px 12px;border:0;border-radius:var(--shape-full);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:transparent;color:var(--md-sys-color-on-surface-variant);font-size:.68rem;cursor:pointer}.bottom-nav .active{background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container)}.bottom-nav .material-symbols-rounded{font-size:21px}.settings-sheet{top:auto;left:0;right:0;bottom:0;width:100%;max-height:88dvh;border-left:0;border-top:1px solid var(--md-sys-color-outline-variant);border-radius:28px 28px 0 0;transform:translateY(105%)}.settings-sheet.open{transform:translateY(0)}.sheet-head:before{content:"";position:absolute;top:10px;left:calc(50% - 16px);width:32px;height:4px;border-radius:5px;background:var(--md-sys-color-outline)}.sheet-head{padding-top:12px}.side-column{padding-bottom:8px}}
 @media(max-width:460px){.appbar{height:64px;padding:0 14px}.app-title small{display:none}main{padding-top:16px}.hero{gap:16px;padding:20px 16px;min-height:190px}.avatar-wrap{width:78px;height:78px;padding:3px;border-radius:24px}.avatar,.avatar img{border-radius:21px}.hero h1{font-size:2rem}.eyebrow{font-size:.67rem}.handle{font-size:.78rem;flex-wrap:wrap}.greeting{font-size:.72rem}.social-grid{grid-template-columns:1fr;gap:9px}.social-card{min-height:68px}.side-column{grid-template-columns:1fr}.info-panel{padding:16px}.info-grid{gap:8px}.info-item{padding:11px}.intro{margin:14px 0 24px;padding:15px 16px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* v6.1.0 — Material motion system */
+:root{--motion-standard:cubic-bezier(.2,0,0,1);--motion-emphasized:cubic-bezier(.2,0,0,1);--motion-spring:cubic-bezier(.22,1.35,.42,1);--motion-fast:cubic-bezier(.2,0,0,1)}
+html{scroll-behavior:smooth}
+body, .surface,.social-card,.side-card,.info-item,.appbar,.bottom-nav,.settings-sheet,.intro,.social-icon,.brand,.swatch,.setting-select{transition-property:background-color,color,border-color,box-shadow;transition-duration:360ms;transition-timing-function:var(--motion-standard)}
+body.motion-theme-changing *,body.motion-theme-changing *:before,body.motion-theme-changing *:after{transition-duration:420ms!important}
+.settings-sheet{will-change:transform;overscroll-behavior:contain;transition:transform 480ms var(--motion-spring),background-color 360ms var(--motion-standard);backface-visibility:hidden}
+.settings-sheet.open{transform:translateX(0);animation:sheet-spring-in 520ms var(--motion-spring) both}
+@keyframes sheet-spring-in{0%{transform:translateX(102%)}78%{transform:translateX(-1.6%)}100%{transform:translateX(0)}}
+.scrim{transition:opacity 360ms var(--motion-standard),visibility 360ms}
+.sheet-head{position:relative}
+.social-card,.filled-button,.tonal-button,.text-button,.icon-button,.copy-button,.bottom-nav a,.bottom-nav button,.switch,.avatar{touch-action:manipulation}
+.social-card,.filled-button,.tonal-button,.text-button,.icon-button,.copy-button,.bottom-nav a,.bottom-nav button{transition:transform 420ms var(--motion-spring),background-color 260ms var(--motion-standard),color 260ms var(--motion-standard),border-color 260ms var(--motion-standard),box-shadow 260ms var(--motion-standard)}
+.social-card:active,.filled-button:active,.tonal-button:active,.text-button:active,.icon-button:active,.copy-button:active,.bottom-nav a:active,.bottom-nav button:active{transform:scale(.965)}
+.social-card{isolation:isolate}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;transform:scale(0);background:currentColor;opacity:.18;animation:ripple-expand 620ms var(--motion-standard) forwards;z-index:0}
+@keyframes ripple-expand{to{transform:scale(1);opacity:0}}
+.social-card>*:not(.ripple){position:relative;z-index:1}
+.avatar-wrap{transition:border-radius 560ms var(--motion-spring),transform 560ms var(--motion-spring)}
+.avatar,.avatar img{transition:border-radius 560ms var(--motion-spring),transform 560ms var(--motion-spring),opacity 220ms}
+.avatar[data-shape=circle]{border-radius:50%}
+.avatar[data-shape=squircle]{border-radius:32%}
+.avatar[data-shape=squircle] img{border-radius:32%}
+.avatar[data-shape=rounded]{border-radius:var(--shape-xl)}
+.avatar[data-shape=rounded] img{border-radius:var(--shape-lg)}
+.social-card.motion-in,.info-panel.motion-in,.side-card.motion-in,.hero.motion-in,.intro.motion-in{animation:content-enter 650ms var(--motion-spring) both}
+@keyframes content-enter{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.social-card.motion-in:nth-child(2){animation-delay:55ms}.social-card.motion-in:nth-child(3){animation-delay:100ms}.social-card.motion-in:nth-child(4){animation-delay:145ms}.social-card.motion-in:nth-child(5){animation-delay:190ms}
+.bottom-nav a{position:relative;isolation:isolate;transition:color 260ms,transform 420ms var(--motion-spring)}
+.bottom-nav a:before{content:"";position:absolute;inset:3px 4px;border-radius:var(--shape-full);background:var(--md-sys-color-secondary-container);z-index:-1;opacity:0;transform:scaleX(.65);transition:opacity 300ms,transform 460ms var(--motion-spring)}
+.bottom-nav a.active:before{opacity:1;transform:scaleX(1)}
+@media(hover:hover) and (pointer:fine){.social-card:hover{transform:translateY(-3px) scale(1.008);box-shadow:0 8px 24px #0002}.filled-button:hover,.tonal-button:hover{transform:translateY(-2px)}.icon-button:hover{transform:scale(1.06)}.avatar:hover{transform:scale(1.035)}}
+@media(max-width:760px){.settings-sheet{transition:transform 500ms var(--motion-spring),background-color 360ms var(--motion-standard)}.settings-sheet.open{animation:sheet-spring-up 540ms var(--motion-spring) both}}
+@keyframes sheet-spring-up{0%{transform:translateY(105%)}78%{transform:translateY(-1.4%)}100%{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important;scroll-snap-type:none!important}.settings-sheet,.scrim{transition:none!important}.ripple{display:none!important}}
+body.reduce-motion,body.reduce-motion *{scroll-behavior:auto!important;animation:none!important;transition:none!important;scroll-snap-type:none!important}
+body.reduce-motion .ripple{display:none!important}
+
 </style>
+<link rel="stylesheet" href="avatar-studio.css">
 </head>
 <body data-accent="violet">
 <header class="appbar">
@@ -56,7 +95,7 @@ body.light[data-accent=peach]{--md-sys-color-primary:#8b4d2e;--md-sys-color-on-p
 <div class="layout">
 <div class="main-column">
 <section class="hero surface" id="home">
-<div class="avatar-wrap"><button class="avatar" id="avatar" type="button" aria-label="Change profile picture"><img id="profile-image" src="profile.png" alt="Profile picture" width="150" height="150"></button></div>
+<div class="avatar-wrap" id="avatar-wrap"><svg class="avatar-ornament" id="avatar-ornament" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="avatar-gradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop id="avatar-stop-a" offset="0%" stop-color="#bca7f5"/><stop id="avatar-stop-b" offset="100%" stop-color="#e9a9c4"/></linearGradient><clipPath id="avatar-image-clip"><path id="avatar-image-clip-path" d=""/></clipPath></defs><path id="avatar-glow-path" class="avatar-glow-path" d=""/><path id="avatar-frame-path" class="avatar-frame-path" d=""/></svg><button class="avatar" id="avatar" type="button" aria-label="Avatar preview. Tap to add a little spin"><img id="profile-image" src="profile.png" alt="Profile picture" width="150" height="150"></button></div>
 <div class="hero-copy"><p class="eyebrow" id="welcome">A LITTLE SPACE OF MINE</p><h1>About Me<span style="color:var(--md-sys-color-primary)">.</span></h1><p class="handle"><span>@programeieimc</span><button class="copy-button" id="copy-handle" type="button"><span class="material-symbols-rounded">content_copy</span>Copy</button></p><p class="greeting" id="greeting">Welcome to my little corner.</p></div>
 </section>
 <p class="intro">Hi! I'm <strong>programeieimc</strong>. Welcome to my little corner of the internet.</p>
@@ -80,7 +119,7 @@ body.light[data-accent=peach]{--md-sys-color-primary:#8b4d2e;--md-sys-color-on-p
 <section class="side-card surface"><h2>Make it yours</h2><p>Choose a color palette, switch between light and dark, or let your device decide.</p><button class="filled-button" id="customize-button" type="button" style="margin-top:16px;width:100%"><span class="material-symbols-rounded">palette</span>Customize</button><a class="tonal-button linktree" href="https://linktr.ee/ProgrameieiMc"><span class="material-symbols-rounded">arrow_back</span>Go back to Linktree</a></section>
 </aside>
 </div>
-<footer class="footer">Made with care · programeieimc<div class="version">WEBSITE VERSION · v6.0.1</div></footer>
+<footer class="footer">Made with care · programeieimc<div class="version">WEBSITE VERSION · v6.1.0</div></footer>
 </main>
 <nav class="bottom-nav" aria-label="Quick navigation"><a class="active" href="#home"><span class="material-symbols-rounded">home</span>Home</a><a href="#links"><span class="material-symbols-rounded">public</span>Links</a><a href="#about-info"><span class="material-symbols-rounded">info</span>Info</a><button id="mobile-settings" type="button"><span class="material-symbols-rounded">tune</span>Settings</button></nav>
 <div class="scrim" id="scrim"></div>
@@ -92,7 +131,19 @@ body.light[data-accent=peach]{--md-sys-color-primary:#8b4d2e;--md-sys-color-on-p
 <section class="setting-group"><h3>Personalization</h3><div class="setting-row"><div><label for="font-select">Typography</label><small>Change the website typeface</small></div></div><select class="setting-select" id="font-select"><option value="Roboto Flex">Roboto Flex</option><option value="Roboto">Roboto</option></select>
 <div class="setting-row"><div><label for="motion-switch">Reduce motion</label><small>Keep transitions subtle</small></div><button class="switch" id="motion-switch" type="button" role="switch" aria-checked="false" aria-label="Reduce motion"></button></div>
 <div class="setting-row"><div><label for="season-switch">Seasonal theme</label><small>Allow seasonal colors and avatar changes</small></div><button class="switch" id="season-switch" type="button" role="switch" aria-checked="true" aria-label="Seasonal theme"></button></div></section>
-<div class="sheet-actions"><button class="text-button" id="reset-settings" type="button">Reset</button><button class="filled-button" id="settings-done" type="button">Done</button></div>
+<section class="setting-group avatar-studio" id="avatar-studio"><h3>Avatar Shape Studio</h3><p class="studio-description">Make your profile frame bloom. Your photo stays upright while its frame moves.</p>
+<div class="studio-preview-card"><div class="studio-preview-wrap" id="studio-preview-wrap"><svg class="studio-preview-ornament" id="studio-preview-ornament" viewBox="0 0 120 120" aria-hidden="true"><path id="studio-preview-glow" class="avatar-glow-path" d=""/><path id="studio-preview-path" class="avatar-frame-path" d=""/></svg><div class="studio-preview-avatar" id="studio-preview-avatar"><img id="studio-preview-image" src="profile.png" alt="Live avatar preview"></div></div><div class="studio-preview-caption"><strong id="studio-shape-name">Flower</strong><small>Live preview</small></div></div>
+<div class="studio-control"><label for="avatar-preset">Shape preset</label><select class="setting-select" id="avatar-preset"><option value="circle">Circle</option><option value="rounded">Rounded Square</option><option value="squircle">Squircle</option><option value="flower" selected>Flower</option><option value="multi-flower">Multi-petal Flower</option><option value="rosette">Rosette</option><option value="scallop">Scallop</option><option value="blob">Blob</option><option value="organic">Organic Blob</option><option value="starburst">Starburst</option><option value="soft-star">Soft Star</option><option value="diamond">Diamond</option><option value="hexagon">Hexagon</option><option value="octagon">Octagon</option><option value="custom">Custom SVG shape</option></select></div>
+<div class="studio-grid">
+<div class="studio-control"><label for="avatar-petals">Petal count <output id="avatar-petals-value">8</output></label><input id="avatar-petals" type="range" min="4" max="16" value="8"></div><div class="studio-control"><label for="avatar-speed">Rotation speed <output id="avatar-speed-value">36s</output></label><input id="avatar-speed" type="range" min="12" max="120" value="36"></div>
+<div class="studio-control"><label for="avatar-size">Shape size <output id="avatar-size-value">116px</output></label><input id="avatar-size" type="range" min="100" max="148" value="116"></div><div class="studio-control"><label for="avatar-depth">Petal depth <output id="avatar-depth-value">18%</output></label><input id="avatar-depth" type="range" min="4" max="38" value="18"></div>
+<div class="studio-control"><label for="avatar-roundness">Corner roundness <output id="avatar-roundness-value">50%</output></label><input id="avatar-roundness" type="range" min="0" max="100" value="50"></div><div class="studio-control"><label for="avatar-morph">Morph intensity <output id="avatar-morph-value">12%</output></label><input id="avatar-morph" type="range" min="0" max="35" value="12"></div>
+<div class="studio-control"><label for="avatar-glow">Glow intensity <output id="avatar-glow-value">45%</output></label><input id="avatar-glow" type="range" min="0" max="100" value="45"></div><div class="studio-control"><label for="avatar-border">Border thickness <output id="avatar-border-value">3px</output></label><input id="avatar-border" type="range" min="0" max="10" value="3"></div>
+<div class="studio-control"><label for="avatar-inner">Avatar inner size <output id="avatar-inner-value">78%</output></label><input id="avatar-inner" type="range" min="58" max="92" value="78"></div><div class="studio-control"><label for="avatar-direction">Rotation direction</label><select class="setting-select" id="avatar-direction"><option value="normal">Clockwise</option><option value="reverse">Counter-clockwise</option></select></div>
+<div class="studio-control"><label for="avatar-color-a">Gradient start</label><input class="studio-color" id="avatar-color-a" type="color" value="#bca7f5"></div><div class="studio-control"><label for="avatar-color-b">Gradient end</label><input class="studio-color" id="avatar-color-b" type="color" value="#e9a9c4"></div></div>
+<div class="studio-control custom-path-control" id="custom-path-control"><label for="avatar-custom-path">Custom SVG path (viewBox 0 0 120 120)</label><textarea id="avatar-custom-path" rows="3" spellcheck="false" placeholder="M 60 8 C ... Z"></textarea><small>Path data only; scripts and external SVG content are not accepted.</small></div>
+<div class="setting-row"><div><label for="avatar-animation">Animate frame</label><small>Rotate and gently morph the decorative frame</small></div><button class="switch" id="avatar-animation" type="button" role="switch" aria-checked="true" aria-label="Animate avatar frame"></button></div>
+<div class="studio-actions"><button class="text-button" id="avatar-reset" type="button">Reset to default</button><button class="tonal-button" id="avatar-spin" type="button"><span class="material-symbols-rounded">refresh</span> Preview spin</button></div></section><div class="sheet-actions"><button class="text-button" id="reset-settings" type="button">Reset</button><button class="filled-button" id="settings-done" type="button">Done</button></div>
 </aside>
 <div class="snackbar" id="snackbar" role="status" aria-live="polite"></div>
 <script>
@@ -103,15 +154,30 @@ const sheet=$("settings-sheet"),scrim=$("scrim"),snack=$("snackbar"),root=docume
 const reducedQuery=window.matchMedia("(prefers-reduced-motion: reduce)");
 let reduceMotion=reducedQuery.matches,seasonEnabled=true,h24=true,snackTimer;
 function toast(message){snack.textContent=message;snack.classList.add("show");clearTimeout(snackTimer);snackTimer=setTimeout(()=>snack.classList.remove("show"),2200)}
-function openSettings(){sheet.classList.add("open");scrim.classList.add("open");sheet.setAttribute("aria-hidden","false");$("settings-open").setAttribute("aria-expanded","true")}
-function closeSettings(){sheet.classList.remove("open");scrim.classList.remove("open");sheet.setAttribute("aria-hidden","true");$("settings-open").setAttribute("aria-expanded","false")}
+let settingsReturnFocus=null,settingsCloseTimer=null;
+sheet.setAttribute("role","dialog");sheet.setAttribute("aria-modal","true");sheet.setAttribute("aria-hidden","true");sheet.inert=true;
+function openSettings(){
+ clearTimeout(settingsCloseTimer);settingsReturnFocus=document.activeElement;
+ sheet.inert=false;sheet.setAttribute("aria-hidden","false");
+ sheet.classList.add("open");scrim.classList.add("open");
+ $("settings-open").setAttribute("aria-expanded","true");
+ requestAnimationFrame(()=>$("settings-close").focus());
+}
+function closeSettings(){
+ if(!sheet.classList.contains("open"))return;
+ sheet.classList.remove("open");scrim.classList.remove("open");
+ sheet.setAttribute("aria-hidden","true");$("settings-open").setAttribute("aria-expanded","false");
+ const finish=()=>{if(!sheet.classList.contains("open"))sheet.inert=true};
+ if(reduceMotion)finish();else{clearTimeout(settingsCloseTimer);settingsCloseTimer=setTimeout(finish,560)}
+ if(settingsReturnFocus?.isConnected)settingsReturnFocus.focus();
+ }
 $("settings-open").addEventListener("click",openSettings);$("customize-button").addEventListener("click",openSettings);$("mobile-settings").addEventListener("click",openSettings);$("settings-close").addEventListener("click",closeSettings);$("settings-done").addEventListener("click",closeSettings);scrim.addEventListener("click",closeSettings);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSettings()});
 $("brand-home").addEventListener("click",e=>{e.preventDefault();location.reload()});
 function save(key,value){try{localStorage.setItem("material-you-v6-"+key,value)}catch(e){}}
 function load(key,fallback){try{return localStorage.getItem("material-you-v6-"+key)||fallback}catch(e){return fallback}}
 const palettes=["violet","rose","mint","blue","peach"];
-function setPalette(name){if(!palettes.includes(name))name="violet";root.dataset.accent=name;document.querySelectorAll(".swatch").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.color===name)));save("accent",name)}
+function setPalette(name,persist=true){if(!palettes.includes(name))name="violet";root.dataset.accent=name;document.querySelectorAll(".swatch").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.color===name)));if(persist)save("accent",name)}
 document.querySelectorAll(".swatch").forEach(b=>b.addEventListener("click",()=>setPalette(b.dataset.color)));
 function setMode(mode){const dark=mode==="dark"||(mode==="system"&&(!window.matchMedia||window.matchMedia("(prefers-color-scheme: light)").matches===false));root.classList.toggle("light",!dark);$("mode-select").value=mode;save("mode",mode);const meta=document.querySelector('meta[name="theme-color"]');meta.content=dark?"#111318":"#faf8ff"}
 $("mode-select").addEventListener("change",()=>setMode($("mode-select").value));
@@ -119,10 +185,10 @@ if(window.matchMedia){const mq=window.matchMedia("(prefers-color-scheme: light)"
 function setFont(font){root.style.setProperty("--font",font==="Roboto"?"Roboto,Arial,sans-serif":'"Roboto Flex",Roboto,Arial,sans-serif');$("font-select").value=font;save("font",font)}
 $("font-select").addEventListener("change",()=>setFont($("font-select").value));
 function setSwitch(id,on){$(id).setAttribute("aria-checked",String(on))}
-$("motion-switch").addEventListener("click",()=>{reduceMotion=$("motion-switch").getAttribute("aria-checked")!=="true";setSwitch("motion-switch",reduceMotion);root.classList.toggle("reduce-motion",reduceMotion);save("motion",String(reduceMotion))});
+$("motion-switch").addEventListener("click",()=>{const requested=$("motion-switch").getAttribute("aria-checked")!=="true";save("motion",String(requested));reduceMotion=requested||reducedQuery.matches;setSwitch("motion-switch",reduceMotion);root.classList.toggle("reduce-motion",reduceMotion)});
 $("season-switch").addEventListener("click",()=>{seasonEnabled=$("season-switch").getAttribute("aria-checked")!=="true";setSwitch("season-switch",seasonEnabled);save("season",String(seasonEnabled));applySeason()});
 $("reset-settings").addEventListener("click",()=>{["accent","mode","font","motion","season"].forEach(k=>{try{localStorage.removeItem("material-you-v6-"+k)}catch(e){}});setPalette("violet");setMode("system");setFont("Roboto Flex");reduceMotion=reducedQuery.matches;seasonEnabled=true;setSwitch("motion-switch",reduceMotion);setSwitch("season-switch",true);root.classList.toggle("reduce-motion",reduceMotion);applySeason();toast("Appearance reset")});
-setPalette(load("accent","violet"));setMode(load("mode","system"));setFont(load("font","Roboto Flex"));reduceMotion=load("motion",String(reducedQuery.matches))==="true";seasonEnabled=load("season","true")==="true";setSwitch("motion-switch",reduceMotion);setSwitch("season-switch",seasonEnabled);root.classList.toggle("reduce-motion",reduceMotion);
+setPalette(load("accent","violet"));setMode(load("mode","system"));setFont(load("font","Roboto Flex"));reduceMotion=load("motion","false")==="true"||reducedQuery.matches;seasonEnabled=load("season","true")==="true";setSwitch("motion-switch",reduceMotion);setSwitch("season-switch",seasonEnabled);root.classList.toggle("reduce-motion",reduceMotion);
 function applySeason(){const d=new Date(),m=d.getMonth(),day=d.getDate();let season="Everyday palette",avatar="profile.png",accent=null;
 if(m===11&&day>=18&&day<=28){season="Christmas atmosphere";avatar="profile-cm.png";accent="mint"}
 else if(m===0&&day<=2){season="New Year";accent="blue"}
@@ -130,7 +196,7 @@ else if(m===9&&day>=20||m===10&&day<=2){season="Halloween";accent="peach"}
 else if(m===3&&day>=10&&day<=16){season="Songkran";accent="blue"}
 else if(m===1&&day>=10&&day<=15){season="Valentine";accent="rose"}
 $("season-label").textContent=season;
-if(seasonEnabled){if(accent&&load("accent","violet")==="violet")setPalette(accent);$("profile-image").src=avatar}else $("profile-image").src="profile.png"}
+if(seasonEnabled){if(accent&&load("accent","violet")==="violet")setPalette(accent,false);else if(!accent)setPalette(load("accent","violet"),false);$("profile-image").src=avatar}else{setPalette(load("accent","violet"),false);$("profile-image").src="profile.png"}}
 applySeason();
 const ua=navigator.userAgent||"",plat=navigator.userAgentData?.platform||navigator.platform||"",tablet=/iPad|Tablet/i.test(ua)||(/Android/i.test(ua)&&!/Mobile/i.test(ua)),mobile=navigator.userAgentData?.mobile??/Android|iPhone|iPod|Mobile/i.test(ua);
 $("device").textContent=tablet?"Tablet":mobile?"Mobile":"Desktop";
@@ -138,9 +204,87 @@ let os="Unknown";if(/Android/i.test(ua+plat))os="Android";else if(/iPhone|iPad/i
 function updateClock(){const d=new Date();$("clock").textContent=new Intl.DateTimeFormat("th-TH",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:!h24}).format(d);$("date").textContent=new Intl.DateTimeFormat("th-TH",{weekday:"short",day:"numeric",month:"short",year:"numeric"}).format(d);const h=d.getHours();$("greeting").textContent=h>=5&&h<12?"Good morning":h>=12&&h<17?"Good afternoon":h>=17&&h<21?"Good evening":"Good night"}
 function toggleClock(){h24=!h24;updateClock()}$("clock-toggle").addEventListener("click",toggleClock);$("clock-toggle").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleClock()}});updateClock();setInterval(updateClock,1000);
 $("copy-handle").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("@programeieimc");toast("Username copied")}catch(e){toast("Copy is unavailable in this browser")}});
-$("avatar").addEventListener("click",()=>{const img=$("profile-image");img.style.opacity=".35";setTimeout(()=>{img.style.opacity="1";toast("That's me!")},180)});
+
 document.querySelectorAll(".bottom-nav a").forEach(a=>a.addEventListener("click",()=>{document.querySelectorAll(".bottom-nav a").forEach(x=>x.classList.remove("active"));a.classList.add("active")}));
 })();
 </script>
+<script>
+
+/* v6.1.0 interaction, accessibility and motion enhancements */
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id),body=document.body,sheet=$("settings-sheet");
+const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+const motionOn=()=>!body.classList.contains("reduce-motion")&&!reduced.matches;
+const focusable='a[href],button:not([disabled]),select:not([disabled]),input:not([disabled]),[tabindex]:not([tabindex="-1"])';
+let lastFocus=null;
+const openButton=$("settings-open");
+function syncReducedMotion(){
+ const enabled=localStorage.getItem("material-you-v6-motion")==="true"||reduced.matches;
+ body.classList.toggle("reduce-motion",enabled);
+ $("motion-switch").setAttribute("aria-checked",String(enabled));
+}
+reduced.addEventListener?.("change",syncReducedMotion);
+syncReducedMotion();
+const observer=new MutationObserver(()=>{
+ const opened=sheet.classList.contains("open");
+ if(opened){sheet.inert=false;sheet.setAttribute("aria-hidden","false")}
+ else if(sheet.getAttribute("aria-hidden")==="true"){sheet.inert=true}
+});
+observer.observe(sheet,{attributes:true,attributeFilter:["class","aria-hidden"]});
+document.addEventListener("keydown",e=>{
+ if(!sheet.classList.contains("open"))return;
+ if(e.key==="Escape"){e.preventDefault();$("settings-close").click();return}
+ if(e.key==="Tab"){
+  const items=[...sheet.querySelectorAll(focusable)].filter(el=>!el.closest("[inert]")&&el.getClientRects().length);
+  if(!items.length){e.preventDefault();return}
+  const first=items[0],last=items[items.length-1];
+  if(e.shiftKey&&(document.activeElement===first||!sheet.contains(document.activeElement))){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+ }
+},true);
+const themeObserver=new MutationObserver(()=>{
+ if(!motionOn())return;
+ body.classList.add("motion-theme-changing");
+ requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>body.classList.remove("motion-theme-changing"),460)));
+});
+themeObserver.observe(body,{attributes:true,attributeFilter:["class","data-accent"]});
+document.addEventListener("pointerdown",e=>{
+ if(!motionOn()||e.pointerType==="mouse"&&window.matchMedia("(hover:hover)").matches&&e.target.closest(".social-card")===null)return;
+ const target=e.target.closest("a.social-card,button.filled-button,button.tonal-button,button.icon-button,button.copy-button,button.text-button,button.swatch,.bottom-nav button,.bottom-nav a");
+ if(!target||target.disabled)return;
+ const rect=target.getBoundingClientRect(),size=Math.max(rect.width,rect.height)*2;
+ const ripple=document.createElement("span");ripple.className="ripple";ripple.style.width=ripple.style.height=size+"px";
+ ripple.style.left=((e.clientX||rect.left+rect.width/2)-rect.left-size/2)+"px";
+ ripple.style.top=((e.clientY||rect.top+rect.height/2)-rect.top-size/2)+"px";
+ target.appendChild(ripple);ripple.addEventListener("animationend",()=>ripple.remove(),{once:true});
+},{passive:true});
+const revealTargets=[...document.querySelectorAll(".hero,.intro,.social-card,.info-panel,.side-card")];
+if("IntersectionObserver"in window&&motionOn()){
+ const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add("motion-in");reveal.unobserve(entry.target)}
+ }),{threshold:.08,rootMargin:"0px 0px -24px 0px"});
+ revealTargets.forEach(el=>reveal.observe(el));
+}else revealTargets.forEach(el=>el.classList.add("motion-in"));
+
+const navLinks=[...document.querySelectorAll('.bottom-nav a[href^="#"]')];
+if("IntersectionObserver"in window){
+ const navObserver=new IntersectionObserver(entries=>{
+  const visible=entries.filter(x=>x.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+  if(!visible)return;
+  navLinks.forEach(a=>{const active=a.getAttribute("href")==="#"+visible.target.id;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")});
+ },{rootMargin:"-25% 0px -60% 0px",threshold:[0,.15,.4]});
+ ["home","links","about-info"].forEach(id=>{const el=$(id);if(el)navObserver.observe(el)});
+}
+navLinks.forEach(a=>a.addEventListener("click",e=>{
+ const target=$(a.hash.slice(1));if(!target)return;e.preventDefault();
+ const go=()=>{history.replaceState(null,"",a.hash);target.scrollIntoView({behavior:motionOn()?"smooth":"auto",block:"start"})};
+ if(motionOn()&&document.startViewTransition){document.startViewTransition(go)}else go();
+}));
+window.addEventListener("pageshow",()=>{sheet.inert=!sheet.classList.contains("open")});
+})();
+
+</script>
+<script src="avatar-studio.js" defer></script>
 </body>
 </html>
