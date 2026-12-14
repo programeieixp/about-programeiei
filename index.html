@@ -187,6 +187,44 @@
     <div class="setting-row"><div><span class="row-label" id="season-label-switch">Seasonal theme</span><small>Allow seasonal colors and avatar changes</small></div><button class="switch" id="season-switch" type="button" role="switch" aria-checked="true" aria-labelledby="season-label-switch"></button></div>
   </section>
 
+  <section class="setting-group customizer-group" id="advanced-customization">
+    <h3>Advanced customization</h3>
+    <p class="studio-description">Fine-tune the whole website. Your choices are saved on this device.</p>
+    <div class="customizer-control">
+      <label for="custom-accent">Your own accent color</label>
+      <div class="custom-color-row"><input id="custom-accent" type="color" value="#b9a9ff"><button class="text-button" id="custom-accent-reset" type="button">Use palette color</button></div>
+    </div>
+    <div class="customizer-control">
+      <label for="custom-width">Page width <output id="custom-width-value">1160px</output></label>
+      <input id="custom-width" type="range" min="900" max="1440" step="10" value="1160">
+    </div>
+    <div class="customizer-control">
+      <label for="custom-radius">Card roundness <output id="custom-radius-value">24px</output></label>
+      <input id="custom-radius" type="range" min="10" max="40" value="24">
+    </div>
+    <div class="customizer-control">
+      <label for="custom-glow">Ambient glow <output id="custom-glow-value">55%</output></label>
+      <input id="custom-glow" type="range" min="0" max="100" value="55">
+    </div>
+    <div class="customizer-control">
+      <label for="custom-blur">Glass blur <output id="custom-blur-value">20px</output></label>
+      <input id="custom-blur" type="range" min="0" max="32" value="20">
+    </div>
+    <div class="customizer-control">
+      <label for="custom-scale">Interface size</label>
+      <select class="setting-select" id="custom-scale">
+        <option value="0.9">Compact</option>
+        <option value="1" selected>Default</option>
+        <option value="1.08">Large</option>
+        <option value="1.15">Extra large</option>
+      </select>
+    </div>
+    <div class="setting-row"><div><span class="row-label" id="grid-label">Background grid</span><small>Show the subtle editorial grid</small></div><button class="switch" id="grid-switch" type="button" role="switch" aria-checked="true" aria-labelledby="grid-label"></button></div>
+    <div class="setting-row"><div><span class="row-label" id="glow-label">Ambient lighting</span><small>Show the moving aurora glow</small></div><button class="switch" id="glow-switch" type="button" role="switch" aria-checked="true" aria-labelledby="glow-label"></button></div>
+    <div class="setting-row"><div><span class="row-label" id="glass-label">Glass surfaces</span><small>Use translucent blurred panels</small></div><button class="switch" id="glass-switch" type="button" role="switch" aria-checked="true" aria-labelledby="glass-label"></button></div>
+    <div class="studio-actions"><button class="text-button" id="customizer-reset" type="button">Reset customizations</button></div>
+  </section>
+
   <section class="setting-group avatar-studio" id="avatar-studio">
     <h3>Avatar Shape Studio</h3>
     <p class="studio-description">Make your profile frame bloom. Your photo stays upright while its frame moves.</p>
