@@ -154,11 +154,12 @@
   position: relative;
   margin: 0;
   color: var(--md-sys-color-on-surface-variant);
-  font-size: .78rem;
-  font-weight: 650;
-  letter-spacing: .25em;
-  text-transform: uppercase;
-  font-size: clamp(1.15rem, 4vw, 1.45rem);\n  font-weight: 750;\n  letter-spacing: .08em;\n  text-transform: none;\n  text-shadow: 0 4px 24px color-mix(in srgb, var(--md-sys-color-primary) 30%, transparent);\n  animation: welcome-arrive 1100ms cubic-bezier(.2,.8,.2,1) 220ms both;
+  font-size: clamp(1.15rem, 4vw, 1.45rem);
+  font-weight: 750;
+  letter-spacing: .08em;
+  text-transform: none;
+  text-shadow: 0 4px 24px color-mix(in srgb, var(--md-sys-color-primary) 30%, transparent);
+  animation: loader-label-in 700ms cubic-bezier(.2,.8,.2,1) both;
 }
 .loader-ellipsis {
   display: inline-block;
@@ -191,6 +192,9 @@
   0%, 100% { transform: scale(.965); }
   50% { transform: scale(1.055); }
 }
+@keyframes loader-label-in { from { opacity: 0; filter: blur(10px); transform: translateY(10px) scale(.96); } to { opacity: 1; filter: blur(0); transform: translateY(0) scale(1); } }
+@keyframes welcome-arrive { from { opacity: 0; filter: blur(12px); transform: translateY(12px) scale(.94); } to { opacity: 1; filter: blur(0); transform: translateY(0) scale(1); } }
+.loader-label.is-welcome { animation: welcome-arrive 900ms cubic-bezier(.2,.8,.2,1) both; }
 @keyframes loader-text {
   0%, 100% { opacity: .58; transform: translateY(0); }
   50% { opacity: 1; transform: translateY(-2px); }
@@ -207,9 +211,5 @@ html.is-loading, html.is-loading body { overflow: hidden; }
   .loader { gap: 20px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .loader, .loader * { animation: none !important; }
-  .loader { transition-duration: .01ms; }
-}
 body.reduce-motion .loader, body.reduce-motion .loader * { animation: none !important; }
 body.reduce-motion .loader { transition-duration: .01ms; }
