@@ -37,8 +37,9 @@ function update(){
  $("avatar-stop-a").setAttribute("stop-color",s.colorA);$("avatar-stop-b").setAttribute("stop-color",s.colorB);
  [frame,previewPath].forEach(el=>{el.setAttribute("stroke","url(#avatar-gradient)");el.setAttribute("stroke-width",s.border)});
  [glow,previewGlow].forEach(el=>{el.setAttribute("stroke","url(#avatar-gradient)");el.setAttribute("opacity",s.glow/100)});
- const clipMode=["circle","rounded","squircle"].includes(p)?"none":"url(#avatar-image-clip)";
- wrap.style.setProperty("--avatar-clip",clipMode);$("studio-preview-avatar").style.setProperty("--avatar-clip",clipMode);
+ // Keep the actual profile photo in its normal rounded shape. The selected preset
+ // belongs to the decorative SVG frame only; never clip the user photo into a flower.
+ wrap.style.setProperty("--avatar-clip","none");$("studio-preview-avatar").style.setProperty("--avatar-clip","none");
  $("studio-preview-wrap").style.setProperty("--avatar-inner",s.inner/100);$("studio-preview-wrap").style.setProperty("--avatar-image-radius",(100-s.roundness*.62)+"%");
  const opt=$("avatar-preset").querySelector('option[value="'+p+'"]');$("studio-shape-name").textContent=opt?opt.textContent:p;
  $("custom-path-control").style.display=p==="custom"?"block":"none";
