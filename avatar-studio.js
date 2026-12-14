@@ -15,7 +15,7 @@ function path(){
  const pts=[],steps=Math.max(64,(n||8)*12),depth=s.depth/100;
  for(let i=0;i<steps;i++){
   const a=-Math.PI/2+i*Math.PI*2/steps;let wave=n?Math.cos(a*n):0;
-  if(s.preset==="rosette")wave=Math.cos(a*n*2);
+  if(s.preset==="rosette")wave=Math.cos(a*n*2);if(s.preset==="multi-flower")wave=.72*Math.cos(a*n)+.28*Math.cos(a*n*2);if(s.preset==="scallop")wave=Math.cos(a*n*1.5);
   if(s.preset==="blob"||s.preset==="organic")wave=.58*Math.sin(a*3+1)+.32*Math.cos(a*5-.4)+.1*Math.sin(a*2);
   if(s.preset==="squircle")wave=Math.cos(a*4)*.06;
   if(s.preset==="rounded"||s.preset==="circle")wave=0;
@@ -33,7 +33,7 @@ function update(){
  const p=s.preset;wrap.dataset.preset=p;wrap.style.setProperty("--avatar-size",s.size+"px");wrap.style.setProperty("--avatar-speed",s.speed+"s");wrap.style.setProperty("--avatar-inner",s.inner/100);wrap.style.setProperty("--avatar-glow",s.glow/100);wrap.style.setProperty("--avatar-border",s.border+"px");wrap.style.setProperty("--avatar-image-radius",(100-s.roundness*.62)+"%");wrap.style.setProperty("--avatar-morph-scale",1+s.morph/1000);$("studio-preview-wrap").style.setProperty("--avatar-morph-scale",1+s.morph/1000);
  const dir=s.direction==="reverse"?"reverse":"normal";ornament.style.animationDirection=dir;previewOrnament.style.animationDirection=dir;
  const bloom=Math.max(3,9-s.morph/7);ornament.style.animationDuration=s.speed+"s, "+bloom+"s";previewOrnament.style.animationDuration=s.speed+"s, "+bloom+"s";
- wrap.classList.toggle("is-animating",s.animate&&s.morph>0);$("studio-preview-wrap").classList.toggle("is-animating",s.animate&&s.morph>0);
+ wrap.classList.toggle("is-animating",s.animate);$("studio-preview-wrap").classList.toggle("is-animating",s.animate);
  $("avatar-stop-a").setAttribute("stop-color",s.colorA);$("avatar-stop-b").setAttribute("stop-color",s.colorB);
  [frame,previewPath].forEach(el=>{el.setAttribute("stroke","url(#avatar-gradient)");el.setAttribute("stroke-width",s.border)});
  [glow,previewGlow].forEach(el=>{el.setAttribute("stroke","url(#avatar-gradient)");el.setAttribute("opacity",s.glow/100)});
