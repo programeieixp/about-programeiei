@@ -1,4 +1,5 @@
 // Entry point. Each module owns one concern and registers its listeners exactly once.
+import { initLoader } from "./loader.js";
 import { initTheme } from "./theme.js";
 import { initSettings } from "./settings.js";
 import { initClock } from "./clock.js";
@@ -9,6 +10,7 @@ import { $, toast } from "./ui.js";
 import { motionOn } from "./motion.js";
 
 function init() {
+  initLoader();
   initTheme();
   initSettings();
   initDevice();
