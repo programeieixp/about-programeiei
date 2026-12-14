@@ -11,13 +11,13 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 28px;
+  gap: 24px;
   overflow: hidden;
   isolation: isolate;
   background: var(--md-sys-color-background);
   touch-action: none;
   animation: loader-in 420ms var(--ease-standard) 80ms both;
-  transition: opacity 420ms var(--ease-standard), visibility 0s linear 420ms;
+  transition: opacity 900ms cubic-bezier(.22,1,.36,1), visibility 0s linear 900ms;
 }
 
 .loader.is-done {
@@ -158,7 +158,7 @@
   font-weight: 650;
   letter-spacing: .25em;
   text-transform: uppercase;
-  animation: loader-text 1.8s ease-in-out infinite;
+  font-size: clamp(1.15rem, 4vw, 1.45rem);\n  font-weight: 750;\n  letter-spacing: .08em;\n  text-transform: none;\n  text-shadow: 0 4px 24px color-mix(in srgb, var(--md-sys-color-primary) 30%, transparent);\n  animation: welcome-arrive 1100ms cubic-bezier(.2,.8,.2,1) 220ms both;
 }
 .loader-ellipsis {
   display: inline-block;
