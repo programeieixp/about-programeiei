@@ -9,11 +9,11 @@
 <link rel="icon" type="image/png" href="profile.png">
 <link rel="apple-touch-icon" href="profile.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="programeieimc — Digital Dreamscape">
+<meta property="og:title" content="programeieimc — Independent Digital Space">
 <meta property="og:description" content="A little corner of the internet by programeieimc.">
 <meta property="og:image" content="https://programeieixp.github.io/about-programeiei/profile.png">
 <meta name="twitter:card" content="summary_large_image">
-<title>programeieimc — Digital Dreamscape</title>
+<title>programeieimc — Independent Digital Space</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,600;8..144,700;8..144,800&display=swap" rel="stylesheet">
@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="css/avatar.css">
 <link rel="stylesheet" href="css/loader.css">
 <link rel="stylesheet" href="css/dreamscape.css">
+<link rel="stylesheet" href="css/atelier.css">
 </head>
 <body data-accent="violet">
 <script>
@@ -69,88 +70,72 @@
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="appbar">
-  <a class="brand" href="#" id="brand-home" aria-label="Back to top"><span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span></a>
-  <div class="app-title"><strong>programeieimc</strong><small>Personal space · About me</small></div>
-  <button class="icon-button" id="settings-open" type="button" aria-label="Open settings" aria-expanded="false" aria-controls="settings-sheet"><span class="material-symbols-rounded" aria-hidden="true">tune</span></button>
+
+<header class="topbar" id="top">
+  <a class="wordmark" href="#home" id="brand-home" aria-label="Back to top"><span class="wordmark-mark">p.</span><span>PROGRAMEI<span class="wordmark-dot">/</span></span></a>
+  <nav class="desktop-nav" aria-label="Main navigation">
+    <a href="#home" class="nav-current">Overview</a><a href="#links">Find me</a><a href="#about-info">Details</a>
+  </nav>
+  <div class="topbar-actions"><span class="availability"><i></i> ONLINE SPACE</span><button class="icon-button" id="settings-open" type="button" aria-label="Open settings" aria-expanded="false" aria-controls="settings-sheet"><span class="material-symbols-rounded" aria-hidden="true">tune</span></button></div>
 </header>
 
-<main id="main">
-  <div class="layout">
-    <div class="main-column">
-
-      <section class="hero surface reveal" id="home" data-pause-offscreen>
+<main id="main" class="atelier-main">
+  <section class="intro-hero" id="home">
+    <div class="hero-kicker reveal"><span class="kicker-line"></span> PERSONAL WEBSITE <span class="kicker-year">EST. 2026</span></div>
+    <div class="hero-grid">
+      <div class="hero-text">
+        <p class="hero-pretitle reveal">A DIGITAL SPACE BY</p>
+        <h1 class="hero-title reveal"><span>Hey, I'm</span><em>Program<span class="hero-period">.</span></em></h1>
+        <p class="hero-description reveal">A curious mind exploring games, technology, creative projects and everything in between.</p>
+        <div class="hero-actions reveal"><a class="primary-link" href="#links"><span>Explore my world</span><span class="material-symbols-rounded">arrow_outward</span></a><button class="text-copy" id="copy-handle" type="button"><span class="material-symbols-rounded">content_copy</span> @programeieimc</button></div>
+        <div class="hero-index reveal"><span>01 — INTRODUCTION</span><span>SCROLL TO DISCOVER <span class="material-symbols-rounded">south</span></span></div>
+      </div>
+      <div class="hero-visual reveal" data-pause-offscreen>
+        <div class="visual-orbit orbit-a"></div><div class="visual-orbit orbit-b"></div>
+        <div class="visual-cross cross-one"></div><div class="visual-cross cross-two"></div>
+        <div class="visual-sticker sticker-top">CREATIVE<br>ENERGY <span>✳</span></div>
         <div class="avatar-wrap" id="avatar-wrap" data-preset="organic" data-pause-offscreen>
-          <svg class="avatar-ornament" id="avatar-ornament" viewBox="0 0 120 120" aria-hidden="true">
-            <defs>
-              <linearGradient id="avatar-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop id="avatar-stop-a" offset="0%" stop-color="#bca7f5"/>
-                <stop id="avatar-stop-b" offset="100%" stop-color="#e9a9c4"/>
-              </linearGradient>
-            </defs>
-            <path id="avatar-glow-path" class="avatar-glow-path" d=""/>
-            <path id="avatar-frame-path" class="avatar-frame-path" d=""/>
-          </svg>
-          <button class="avatar" id="avatar" type="button" aria-label="Avatar preview. Tap to add a little spin">
-            <img id="profile-image" src="profile.png" alt="Profile picture" width="150" height="150">
-          </button>
+          <svg class="avatar-ornament" id="avatar-ornament" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="avatar-gradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop id="avatar-stop-a" offset="0%" stop-color="#bca7f5"/><stop id="avatar-stop-b" offset="100%" stop-color="#e9a9c4"/></linearGradient></defs><path id="avatar-glow-path" class="avatar-glow-path" d=""/><path id="avatar-frame-path" class="avatar-frame-path" d=""/></svg>
+          <button class="avatar" id="avatar" type="button" aria-label="Avatar preview. Tap to add a little spin"><img id="profile-image" src="profile.png" alt="Profile picture" width="320" height="320"></button>
         </div>
-        <div class="hero-copy">
-          <p class="eyebrow">A little space of mine</p>
-          <h1>About Me<span class="dot">.</span></h1>
-          <p class="handle">
-            <span>@programeieimc</span>
-            <button class="copy-button" id="copy-handle" type="button"><span class="material-symbols-rounded" aria-hidden="true">content_copy</span>Copy</button>
-          </p>
-          <p class="greeting" id="greeting">Welcome to my little corner.</p>
-        </div>
-      </section>
-
-      <p class="intro reveal">Hi! I'm <strong>programeieimc</strong>. Welcome to my little corner of the internet.</p>
-
-      <h2 class="section-heading" id="links"><span class="material-symbols-rounded" aria-hidden="true">public</span>Find me around the internet</h2>
-      <nav class="social-grid" aria-label="Social links">
-        <a class="social-card reveal" href="https://discord.com/oauth2/authorize?client_id=1580147955304898728&amp;scope=applications.commands%20bot&amp;permissions=8" target="_blank" rel="noopener noreferrer"><span class="social-icon"><span class="material-symbols-rounded" aria-hidden="true">smart_toy</span></span><span class="social-copy"><strong>Yume</strong><small>Discord app</small></span><span class="material-symbols-rounded external" aria-hidden="true">open_in_new</span></a>
-        <a class="social-card reveal" href="https://www.tiktok.com/@programeieimc" target="_blank" rel="noopener noreferrer"><span class="social-icon"><span class="material-symbols-rounded" aria-hidden="true">music_note</span></span><span class="social-copy"><strong>TikTok</strong><small>Short videos</small></span><span class="material-symbols-rounded external" aria-hidden="true">open_in_new</span></a>
-        <a class="social-card reveal" href="https://m.youtube.com/channel/UC6HnwdLbbO0nq5Hthsd0y-Q" target="_blank" rel="noopener noreferrer"><span class="social-icon"><span class="material-symbols-rounded" aria-hidden="true">play_arrow</span></span><span class="social-copy"><strong>YouTube</strong><small>Videos &amp; more</small></span><span class="material-symbols-rounded external" aria-hidden="true">open_in_new</span></a>
-        <a class="social-card reveal" href="https://hpdn.app/programxp" target="_blank" rel="noopener noreferrer"><span class="social-icon"><span class="material-symbols-rounded" aria-hidden="true">link</span></span><span class="social-copy"><strong>HPDN</strong><small>My profile</small></span><span class="material-symbols-rounded external" aria-hidden="true">open_in_new</span></a>
-        <a class="social-card reveal" href="https://easydonate.app/programeiei" target="_blank" rel="noopener noreferrer"><span class="social-icon"><span class="material-symbols-rounded" aria-hidden="true">favorite</span></span><span class="social-copy"><strong>EasyDonate</strong><small>Support page</small></span><span class="material-symbols-rounded external" aria-hidden="true">open_in_new</span></a>
-      </nav>
-
-      <section class="info-panel surface reveal" id="about-info">
-        <h2>At a glance</h2>
-        <div class="info-grid">
-          <div class="info-item"><span class="material-symbols-rounded" aria-hidden="true">devices</span><span class="label">Device</span><strong id="device">Detecting…</strong></div>
-          <div class="info-item"><span class="material-symbols-rounded" aria-hidden="true">terminal</span><span class="label">Platform</span><strong id="platform">Detecting…</strong></div>
-          <div class="info-item clock-item" id="clock-toggle" role="button" tabindex="0" aria-label="Switch clock format"><span class="material-symbols-rounded" aria-hidden="true">schedule</span><span class="label">Local time · tap to switch</span><strong id="clock">--:--</strong></div>
-          <div class="info-item"><span class="material-symbols-rounded" aria-hidden="true">calendar_month</span><span class="label">Date</span><strong id="date">Loading…</strong></div>
-        </div>
-      </section>
+        <div class="visual-caption"><span>FIG. 01</span><span>THE HUMAN BEHIND THE SCREEN</span></div>
+        <div class="visual-sticker sticker-bottom">STAY<br>CURIOUS <span>↗</span></div>
+      </div>
     </div>
+    <div class="hero-bottomline"><span>INDEPENDENTLY BUILT · ALWAYS EVOLVING</span><span class="scroll-cue"><i></i><i></i><i></i></span><span>CHIANG RAI / THAILAND</span></div>
+  </section>
 
-    <aside class="side-column">
-      <section class="side-card surface reveal">
-        <h2>Seasonal atmosphere</h2>
-        <p>The colors and little details can change with the season. You can also choose your own look in settings.</p>
-        <div class="season-chip"><span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span><span id="season-label">Everyday palette</span></div>
-      </section>
-      <section class="side-card surface reveal">
-        <h2>Make it yours</h2>
-        <p>Choose a color palette, switch between light and dark, or let your device decide.</p>
-        <button class="filled-button btn-block" id="customize-button" type="button"><span class="material-symbols-rounded" aria-hidden="true">palette</span>Customize</button>
-        <a class="tonal-button btn-block" href="https://linktr.ee/ProgrameieiMc"><span class="material-symbols-rounded" aria-hidden="true">arrow_back</span>Go back to Linktree</a>
-      </section>
-    </aside>
-  </div>
+  <section class="section-block social-section" aria-labelledby="links">
+    <div class="section-heading-row reveal"><div><p class="section-eyebrow">02 / THE NETWORK</p><h2 id="links">Find me<span class="heading-asterisk"> elsewhere.</span></h2></div><p class="section-aside">A few places where I post, build<br>and spend time on the internet.</p></div>
+    <nav class="social-grid atelier-social" aria-label="Social links">
+      <a class="social-card reveal" href="https://discord.com/oauth2/authorize?client_id=1580147955304898728&amp;scope=applications.commands%20bot&amp;permissions=8" target="_blank" rel="noopener noreferrer"><span class="social-number">01</span><span class="social-icon"><span class="material-symbols-rounded">smart_toy</span></span><span class="social-copy"><strong>Yume</strong><small>Discord application</small></span><span class="social-arrow material-symbols-rounded">north_east</span></a>
+      <a class="social-card reveal" href="https://www.tiktok.com/@programeieimc" target="_blank" rel="noopener noreferrer"><span class="social-number">02</span><span class="social-icon"><span class="material-symbols-rounded">music_note</span></span><span class="social-copy"><strong>TikTok</strong><small>Short-form videos</small></span><span class="social-arrow material-symbols-rounded">north_east</span></a>
+      <a class="social-card reveal" href="https://m.youtube.com/channel/UC6HnwdLbbO0nq5Hthsd0y-Q" target="_blank" rel="noopener noreferrer"><span class="social-number">03</span><span class="social-icon"><span class="material-symbols-rounded">play_arrow</span></span><span class="social-copy"><strong>YouTube</strong><small>Videos &amp; experiments</small></span><span class="social-arrow material-symbols-rounded">north_east</span></a>
+      <a class="social-card reveal" href="https://hpdn.app/programxp" target="_blank" rel="noopener noreferrer"><span class="social-number">04</span><span class="social-icon"><span class="material-symbols-rounded">link</span></span><span class="social-copy"><strong>HPDN</strong><small>My profile</small></span><span class="social-arrow material-symbols-rounded">north_east</span></a>
+      <a class="social-card reveal" href="https://easydonate.app/programeiei" target="_blank" rel="noopener noreferrer"><span class="social-number">05</span><span class="social-icon"><span class="material-symbols-rounded">favorite</span></span><span class="social-copy"><strong>EasyDonate</strong><small>Support page</small></span><span class="social-arrow material-symbols-rounded">north_east</span></a>
+    </nav>
+  </section>
 
-  <footer class="footer">Made with care · programeieimc<div class="version">WEBSITE VERSION · v8.0.0</div></footer>
+  <section class="section-block about-section" id="about-info">
+    <div class="about-heading reveal"><p class="section-eyebrow">03 / THE LITTLE DETAILS</p><h2>A little bit<br>about this <em>space.</em></h2></div>
+    <div class="about-content">
+      <div class="about-note reveal"><span class="note-mark">“</span><p>This corner of the internet is where my interests meet my experiments. A personal home for the things I enjoy making and discovering.</p><span class="note-signature">— PROGRAM</span></div>
+      <div class="detail-board reveal">
+        <div class="detail-cell"><span class="detail-label"><span class="material-symbols-rounded">devices</span> DEVICE</span><strong id="device">Detecting…</strong></div>
+        <div class="detail-cell"><span class="detail-label"><span class="material-symbols-rounded">terminal</span> PLATFORM</span><strong id="platform">Detecting…</strong></div>
+        <div class="detail-cell"><span class="detail-label"><span class="material-symbols-rounded">schedule</span> LOCAL TIME · TAP TO SWITCH</span><strong id="clock" class="clock-value">--:--</strong><span id="clock-toggle" class="clock-hitarea" role="button" tabindex="0" aria-label="Switch clock format"></span></div>
+        <div class="detail-cell"><span class="detail-label"><span class="material-symbols-rounded">calendar_month</span> TODAY</span><strong id="date">Loading…</strong></div>
+      </div>
+      <div class="season-note reveal"><span class="season-symbol">✳</span><div><strong id="season-label">Everyday palette</strong><p>A small seasonal touch. The atmosphere shifts with the time of year.</p></div><button class="season-customize" id="customize-button" type="button">MAKE IT YOURS <span class="material-symbols-rounded">arrow_outward</span></button></div>
+    </div>
+  </section>
+
+  <section class="closing-card reveal"><div class="closing-orb"></div><p class="section-eyebrow">THANKS FOR STOPPING BY</p><h2>Stay a little.<br><em>Explore a lot.</em></h2><a href="https://linktr.ee/ProgrameieiMc" target="_blank" rel="noopener noreferrer" class="closing-link">More of my links <span class="material-symbols-rounded">north_east</span></a><span class="closing-stamp">P. / 2026</span></section>
+  <footer class="atelier-footer"><a href="#top" class="footer-mark">p.</a><span>MADE WITH CURIOSITY · PROGRAMEI</span><span class="version">V10.0.0 / ATELIER</span></footer>
 </main>
 
 <nav class="bottom-nav" aria-label="Quick navigation">
-  <a class="active" href="#home"><span class="material-symbols-rounded" aria-hidden="true">home</span>Home</a>
-  <a href="#links"><span class="material-symbols-rounded" aria-hidden="true">public</span>Links</a>
-  <a href="#about-info"><span class="material-symbols-rounded" aria-hidden="true">info</span>Info</a>
-  <button id="mobile-settings" type="button"><span class="material-symbols-rounded" aria-hidden="true">tune</span>Settings</button>
+  <a class="active" href="#home"><span class="material-symbols-rounded">home</span>Home</a><a href="#links"><span class="material-symbols-rounded">public</span>Links</a><a href="#about-info"><span class="material-symbols-rounded">info</span>Info</a><button id="mobile-settings" type="button"><span class="material-symbols-rounded">tune</span>Settings</button>
 </nav>
 
 <div class="scrim" id="scrim"></div>
@@ -305,5 +290,6 @@
 <div class="snackbar" id="snackbar" role="status" aria-live="polite"></div>
 
 <script type="module" src="js/main.js"></script>
+<script type="module" src="js/atelier.js"></script>
 </body>
 </html>
