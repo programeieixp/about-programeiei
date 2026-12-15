@@ -1,104 +1,179 @@
 /* ==========================================================================
-   Loading screen
-   Visible from first paint. Fades in after 180ms so very fast loads never flash.
-   Only transform and opacity are animated (GPU-friendly); no filters, no layout.
+   Loading screen: layered, expressive motion.
+   Continuous motion is transform/opacity only (compositor friendly). Colors come
+   from theme tokens, so the saved accent and light/dark mode apply automatically.
    ========================================================================== */
 
 .loader {
   position: fixed; inset: 0; z-index: 90;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
-  overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px;
+  overflow: hidden; isolation: isolate;
   background: var(--md-sys-color-background);
   touch-action: none;
-  animation: loader-in 320ms var(--ease-standard) 180ms backwards;
-  transition: opacity 420ms var(--ease-standard), visibility 0s linear 420ms;
+  animation: loader-in 380ms var(--ease-standard) both;
+  transition: opacity 520ms var(--ease-standard), visibility 0s linear 520ms;
 }
 
-/* Finished: cancel the pending fade-in so a fast load never shows the overlay */
-.loader.is-done {
-  animation: none;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
+/* Finished: fade out, the stage eases outward, then the overlay leaves the layout */
+.loader.is-done { animation: none; opacity: 0; visibility: hidden; pointer-events: none; }
+.loader.is-done .loader-stage { transform: scale(1.08); opacity: 0; transition: transform 520ms var(--ease-standard), opacity 420ms var(--ease-standard); }
 
-/* Soft drifting gradient in the current accent color */
-.loader-backdrop {
-  position: absolute; inset: -12%;
+/* Background: drifting aurora in the accent colors */
+.loader-aurora {
+  position: absolute; inset: -25%; pointer-events: none;
   background:
-    radial-gradient(circle at 35% 40%, color-mix(in srgb, var(--md-sys-color-primary) 26%, transparent), transparent 46%),
-    radial-gradient(circle at 68% 66%, color-mix(in srgb, var(--md-sys-color-tertiary) 18%, transparent), transparent 42%);
-  animation: loader-drift 9s ease-in-out infinite alternate;
+    radial-gradient(ellipse 36% 30% at 30% 36%, color-mix(in srgb, var(--md-sys-color-primary) 30%, transparent), transparent 70%),
+    radial-gradient(ellipse 34% 30% at 70% 66%, color-mix(in srgb, var(--md-sys-color-tertiary) 24%, transparent), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 50% 92%, color-mix(in srgb, var(--md-sys-color-secondary) 14%, transparent), transparent 70%);
+  animation: aurora-drift 12s ease-in-out infinite alternate;
   will-change: transform;
 }
 
+/* A soft band of light that sweeps across, then rests before repeating */
+.loader-sweep {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 55%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent) 50%, transparent);
+  animation: loader-sweep 4.2s linear infinite;
+  will-change: transform;
+}
+
+/* Central stage: everything orbits or glows around the avatar */
 .loader-stage {
-  position: relative; width: 132px; height: 132px;
-  display: grid; place-items: center;
+  position: relative; width: 176px; height: 176px; flex: 0 0 auto;
+  animation: stage-in 1100ms var(--ease-spring) 80ms both;
 }
 
-/* Pulsing glow behind the avatar */
-.loader-glow {
-  position: absolute; width: 200px; height: 200px; border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--md-sys-color-primary) 42%, transparent), transparent 70%);
-  animation: loader-pulse 2.6s ease-in-out infinite;
-  will-change: transform, opacity;
+.loader-glow { position: absolute; left: 50%; top: 50%; border-radius: 50%; pointer-events: none; }
+.loader-glow--outer {
+  width: 250px; height: 250px; margin: -125px 0 0 -125px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--md-sys-color-primary) 34%, transparent) 0%, transparent 68%);
+  animation: glow-pulse 3.2s ease-in-out infinite;
+}
+.loader-glow--inner {
+  width: 150px; height: 150px; margin: -75px 0 0 -75px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--md-sys-color-tertiary) 38%, transparent) 0%, transparent 70%);
+  animation: glow-pulse 3.2s ease-in-out -1.6s infinite;
 }
 
-/* Flower petal ring: same shape as the avatar frame */
+/* Orbit rings */
+.loader-ring { position: absolute; inset: -14px; border-radius: 50%; pointer-events: none; }
+.loader-ring--a {
+  border: 1px dashed color-mix(in srgb, var(--md-sys-color-primary) 46%, transparent);
+  animation: loader-spin 18s linear infinite;
+}
+.loader-ring--b {
+  inset: -4px;
+  border: 1.5px solid color-mix(in srgb, var(--md-sys-color-tertiary) 22%, transparent);
+  border-top-color: var(--md-sys-color-tertiary);
+  animation: loader-spin-rev 7s linear infinite;
+}
+
+/* Flower petals: a larger, faint back layer counter-rotates behind the main flower */
 .loader-flower {
-  position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
-  animation: loader-spin 3.2s linear infinite;
+  position: absolute; left: 50%; top: 50%; width: 150px; height: 150px; margin: -75px 0 0 -75px;
+  overflow: visible; pointer-events: none;
+  animation: loader-spin 14s linear infinite;
   will-change: transform;
+}
+.loader-flower--back {
+  width: 172px; height: 172px; margin: -86px 0 0 -86px; opacity: 0.4;
+  animation: loader-spin-rev 22s linear infinite;
 }
 .loader-flower path {
-  fill: none; stroke: url(#loader-gradient); stroke-width: 3;
+  fill: none; stroke: url(#loader-gradient); stroke-width: 2.6;
   stroke-linejoin: round; stroke-linecap: round;
   vector-effect: non-scaling-stroke;
 }
+.loader-flower--back path { stroke-width: 1.4; }
 
+/* Particles: each orbit wrapper rotates; the spark rides its rim */
+.loader-orbit { position: absolute; inset: -14px; pointer-events: none; animation: loader-spin var(--d, 9s) linear infinite; animation-delay: var(--delay, 0s); }
+.loader-orbit--b { inset: -4px; }
+.loader-orbit--rev { animation-name: loader-spin-rev; }
+.loader-spark {
+  position: absolute; top: -3px; left: 50%;
+  width: var(--s, 6px); height: var(--s, 6px); margin-left: calc(var(--s, 6px) / -2);
+  border-radius: 50%;
+  background: var(--c, var(--md-sys-color-primary));
+  box-shadow: 0 0 10px 2px var(--c, var(--md-sys-color-primary));
+}
+
+/* Avatar: springs in, then breathes */
+.loader-core {
+  position: absolute; left: 50%; top: 50%; width: 96px; height: 96px; margin: -48px 0 0 -48px;
+  animation: avatar-in 1000ms var(--ease-spring) 180ms both;
+}
 .loader-avatar {
-  position: relative; width: 84px; height: 84px; object-fit: cover;
+  display: block; width: 96px; height: 96px; object-fit: cover;
   border-radius: 69%;
   background: var(--md-sys-color-surface-container-high);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-sys-color-primary) 30%, transparent);
-  animation: loader-breathe 2.6s ease-in-out infinite;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-sys-color-primary) 34%, transparent), 0 10px 34px color-mix(in srgb, var(--md-sys-color-primary) 28%, transparent);
+  animation: avatar-breathe 3.6s ease-in-out 1.2s infinite;
   will-change: transform;
 }
 
+/* Label with three bouncing dots */
 .loader-label {
-  margin: 0;
+  margin: 0; display: flex; align-items: center;
   color: var(--md-sys-color-on-surface-variant);
-  font-size: 0.78rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase;
-  animation: loader-text 2.6s ease-in-out infinite;
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase;
+  animation: label-in 700ms var(--ease-standard) 350ms both;
 }
+.loader-dots { display: inline-flex; gap: 4px; margin-left: 8px; }
+.loader-dots i {
+  display: block; width: 4px; height: 4px; border-radius: 50%; background: currentColor;
+  animation: dot-bounce 1.2s ease-in-out infinite;
+}
+.loader-dots i:nth-child(2) { animation-delay: 0.16s; }
+.loader-dots i:nth-child(3) { animation-delay: 0.32s; }
 
 @keyframes loader-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes loader-drift {
-  from { transform: translate3d(-2%, 1%, 0); }
-  to   { transform: translate3d(2%, -1%, 0); }
+@keyframes stage-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.72); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
-@keyframes loader-pulse {
-  0%, 100% { transform: scale(0.86); opacity: 0.55; }
+@keyframes avatar-in {
+  from { opacity: 0; transform: scale(0.55); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes avatar-breathe {
+  0%, 100% { transform: scale(0.96); }
+  50%      { transform: scale(1.05); }
+}
+@keyframes aurora-drift {
+  from { transform: translate3d(-4%, 2%, 0) rotate(-6deg) scale(1); }
+  to   { transform: translate3d(4%, -3%, 0) rotate(8deg) scale(1.12); }
+}
+@keyframes loader-sweep {
+  0%   { transform: translate3d(-120%, 0, 0); }
+  65%  { transform: translate3d(260%, 0, 0); }
+  100% { transform: translate3d(260%, 0, 0); }
+}
+@keyframes glow-pulse {
+  0%, 100% { transform: scale(0.84); opacity: 0.5; }
   50%      { transform: scale(1.08); opacity: 1; }
 }
 @keyframes loader-spin { to { transform: rotate(360deg); } }
-@keyframes loader-breathe {
-  0%, 100% { transform: scale(1); }
-  50%      { transform: scale(1.04); }
+@keyframes loader-spin-rev { to { transform: rotate(-360deg); } }
+@keyframes label-in {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to   { opacity: 0.9; transform: translate3d(0, 0, 0); }
 }
-@keyframes loader-text {
-  0%, 100% { opacity: 0.55; }
-  50%      { opacity: 1; }
+@keyframes dot-bounce {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.3; }
+  40%      { transform: translate3d(0, -5px, 0); opacity: 1; }
 }
 
 /* Scroll lock while loading (removed on finish or failsafe) */
 html.is-loading, html.is-loading body { overflow: hidden; }
 
-/* Reduced motion (OS setting or in-app switch): keep the fade, drop the movement */
+/* Reduced motion (OS setting or in-app switch): keep the fade and the static layout,
+   remove all movement, including particles. */
 @media (prefers-reduced-motion: reduce) {
   .loader, .loader * { animation: none !important; }
+  .loader-orbit { display: none; }
   .loader { transition-duration: 0.01ms; }
 }
 body.reduce-motion .loader, body.reduce-motion .loader * { animation: none !important; }
+body.reduce-motion .loader-orbit { display: none; }
 body.reduce-motion .loader { transition-duration: 0.01ms; }

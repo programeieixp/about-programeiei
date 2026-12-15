@@ -39,9 +39,16 @@
 })();
 </script>
 <div class="loader" id="loader" role="status" aria-label="Loading">
-  <div class="loader-backdrop" aria-hidden="true"></div>
+  <div class="loader-aurora" aria-hidden="true"></div>
+  <div class="loader-sweep" aria-hidden="true"></div>
   <div class="loader-stage" aria-hidden="true">
-    <div class="loader-glow"></div>
+    <div class="loader-glow loader-glow--outer"></div>
+    <div class="loader-glow loader-glow--inner"></div>
+    <div class="loader-ring loader-ring--a"></div>
+    <div class="loader-ring loader-ring--b"></div>
+    <svg class="loader-flower loader-flower--back" viewBox="0 0 120 120" focusable="false">
+      <path d="M 60.00 6.64 L 63.44 7.47 L 66.61 9.76 L 69.36 12.92 L 71.73 16.22 L 73.94 18.94 L 76.32 20.60 L 79.18 21.11 L 82.66 20.75 L 86.67 20.09 L 90.85 19.79 L 94.71 20.42 L 97.73 22.27 L 99.58 25.29 L 100.21 29.15 L 99.91 33.33 L 99.25 37.34 L 98.89 40.82 L 99.40 43.68 L 101.06 46.06 L 103.78 48.27 L 107.08 50.64 L 110.24 53.39 L 112.53 56.56 L 113.36 60.00 L 112.53 63.44 L 110.24 66.61 L 107.08 69.36 L 103.78 71.73 L 101.06 73.94 L 99.40 76.32 L 98.89 79.18 L 99.25 82.66 L 99.91 86.67 L 100.21 90.85 L 99.58 94.71 L 97.73 97.73 L 94.71 99.58 L 90.85 100.21 L 86.67 99.91 L 82.66 99.25 L 79.18 98.89 L 76.32 99.40 L 73.94 101.06 L 71.73 103.78 L 69.36 107.08 L 66.61 110.24 L 63.44 112.53 L 60.00 113.36 L 56.56 112.53 L 53.39 110.24 L 50.64 107.08 L 48.27 103.78 L 46.06 101.06 L 43.68 99.40 L 40.82 98.89 L 37.34 99.25 L 33.33 99.91 L 29.15 100.21 L 25.29 99.58 L 22.27 97.73 L 20.42 94.71 L 19.79 90.85 L 20.09 86.67 L 20.75 82.66 L 21.11 79.18 L 20.60 76.32 L 18.94 73.94 L 16.22 71.73 L 12.92 69.36 L 9.76 66.61 L 7.47 63.44 L 6.64 60.00 L 7.47 56.56 L 9.76 53.39 L 12.92 50.64 L 16.22 48.27 L 18.94 46.06 L 20.60 43.68 L 21.11 40.82 L 20.75 37.34 L 20.09 33.33 L 19.79 29.15 L 20.42 25.29 L 22.27 22.27 L 25.29 20.42 L 29.15 19.79 L 33.33 20.09 L 37.34 20.75 L 40.82 21.11 L 43.68 20.60 L 46.06 18.94 L 48.27 16.22 L 50.64 12.92 L 53.39 9.76 L 56.56 7.47 Z"/>
+    </svg>
     <svg class="loader-flower" viewBox="0 0 120 120" focusable="false">
       <defs>
         <linearGradient id="loader-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -51,9 +58,16 @@
       </defs>
       <path d="M 60.00 6.64 L 63.44 7.47 L 66.61 9.76 L 69.36 12.92 L 71.73 16.22 L 73.94 18.94 L 76.32 20.60 L 79.18 21.11 L 82.66 20.75 L 86.67 20.09 L 90.85 19.79 L 94.71 20.42 L 97.73 22.27 L 99.58 25.29 L 100.21 29.15 L 99.91 33.33 L 99.25 37.34 L 98.89 40.82 L 99.40 43.68 L 101.06 46.06 L 103.78 48.27 L 107.08 50.64 L 110.24 53.39 L 112.53 56.56 L 113.36 60.00 L 112.53 63.44 L 110.24 66.61 L 107.08 69.36 L 103.78 71.73 L 101.06 73.94 L 99.40 76.32 L 98.89 79.18 L 99.25 82.66 L 99.91 86.67 L 100.21 90.85 L 99.58 94.71 L 97.73 97.73 L 94.71 99.58 L 90.85 100.21 L 86.67 99.91 L 82.66 99.25 L 79.18 98.89 L 76.32 99.40 L 73.94 101.06 L 71.73 103.78 L 69.36 107.08 L 66.61 110.24 L 63.44 112.53 L 60.00 113.36 L 56.56 112.53 L 53.39 110.24 L 50.64 107.08 L 48.27 103.78 L 46.06 101.06 L 43.68 99.40 L 40.82 98.89 L 37.34 99.25 L 33.33 99.91 L 29.15 100.21 L 25.29 99.58 L 22.27 97.73 L 20.42 94.71 L 19.79 90.85 L 20.09 86.67 L 20.75 82.66 L 21.11 79.18 L 20.60 76.32 L 18.94 73.94 L 16.22 71.73 L 12.92 69.36 L 9.76 66.61 L 7.47 63.44 L 6.64 60.00 L 7.47 56.56 L 9.76 53.39 L 12.92 50.64 L 16.22 48.27 L 18.94 46.06 L 20.60 43.68 L 21.11 40.82 L 20.75 37.34 L 20.09 33.33 L 19.79 29.15 L 20.42 25.29 L 22.27 22.27 L 25.29 20.42 L 29.15 19.79 L 33.33 20.09 L 37.34 20.75 L 40.82 21.11 L 43.68 20.60 L 46.06 18.94 L 48.27 16.22 L 50.64 12.92 L 53.39 9.76 L 56.56 7.47 Z"/>
     </svg>
-    <img class="loader-avatar" src="profile.png" alt="" width="84" height="84">
+    <div class="loader-orbit loader-orbit--a"><span class="loader-spark" style="--c:var(--md-sys-color-primary);--s:6px;--d:9s"></span></div>
+    <div class="loader-orbit loader-orbit--a loader-orbit--rev" style="--delay:-5s"><span class="loader-spark" style="--c:var(--md-sys-color-tertiary);--s:5px;--d:13s"></span></div>
+    <div class="loader-orbit loader-orbit--b" style="--delay:-2s"><span class="loader-spark" style="--c:var(--md-sys-color-primary);--s:4px;--d:7s"></span></div>
+    <div class="loader-orbit loader-orbit--b loader-orbit--rev" style="--delay:-4s"><span class="loader-spark" style="--c:var(--md-sys-color-tertiary);--s:4px;--d:11s"></span></div>
+    <div class="loader-orbit loader-orbit--a" style="--delay:-8s"><span class="loader-spark" style="--c:var(--md-sys-color-secondary);--s:3px;--d:16s"></span></div>
+    <div class="loader-core">
+      <img class="loader-avatar" src="profile.png" alt="" width="96" height="96">
+    </div>
   </div>
-  <p class="loader-label">Loading<span class="loader-ellipsis" aria-hidden="true">…</span></p>
+  <p class="loader-label">Loading<span class="loader-dots" aria-hidden="true"><i></i><i></i><i></i></span></p>
 </div>
 
 <a class="skip-link" href="#main">Skip to content</a>

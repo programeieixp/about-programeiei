@@ -3,12 +3,20 @@
 import { $ } from "./ui.js";
 
 const MAX_WAIT_MS = 4500;   // hard ceiling: the loader always goes away
+const MIN_DISPLAY_MS = 1800; // long enough to be seen and enjoyed, even on cached loads
 const FONT_WAIT_MS = 2500;  // fonts are nice-to-have; do not hold the screen for them
 const loader = $("loader");
+const startedAt = performance.now();
 let finished = false;
 
 function finish() {
   if (finished || !loader) return;
+  // Keep the animation on screen for its minimum time, then fade it out.
+  const remaining = MIN_DISPLAY_MS - (performance.now() - startedAt);
+  if (remaining > 0) {
+    setTimeout(finish, remaining);
+    return;
+  }
   finished = true;
   document.documentElement.classList.remove("is-loading");
   loader.classList.add("is-done");
