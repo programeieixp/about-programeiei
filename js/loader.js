@@ -1,22 +1,37 @@
-// Loading sequence: Loading → Welcome → the avatar flies into its place on the home page.
-// Continuous motion is transform/opacity (WAAPI for the one-off flight). Nothing here
-// blocks initialisation: the page is already built behind the overlay.
+// Loading screen V12: Loading → Welcome!! → the progress ring completes → the avatar flies into
+// its place on the home page. Visual motion is CSS; the only script-driven motion is the one-off
+// WAAPI flight. Nothing here blocks initialisation: the page is already built behind the overlay.
 import { $ } from "./ui.js";
-import { motionOn } from "./motion.js";
+import { motionOn, systemReduce } from "./motion.js";
 
+const SEEN_KEY = "material-you-v6-loader-seen";
 const MAX_WAIT_MS = 4500;     // hard ceiling: the loader always goes away
-const MIN_DISPLAY_MS = 3000;  // long enough for the full sequence, even on cached loads
 const FONT_WAIT_MS = 2500;    // fonts are nice-to-have; never hold the screen for them
-const WELCOME_AT_MS = 1300;   // when "Loading" hands over to "Welcome"
 const FLIGHT_MS = 880;        // avatar flight into the hero
+const COMPLETE_MS = 420;      // progress ring closes before the flight starts
 const WELCOME_TEXT = "Welcome!!";
+
+// Returning visitors in the same tab get a shorter, still polished sequence.
+const returning = (() => {
+  try {
+    const seen = sessionStorage.getItem(SEEN_KEY) === "1";
+    sessionStorage.setItem(SEEN_KEY, "1");
+    return seen;
+  } catch {
+    return false;
+  }
+})();
+const MIN_DISPLAY_MS = returning ? 1700 : 3000;
+const WELCOME_AT_MS = returning ? 450 : 1300;
 
 const loader = $("loader");
 const label = $("loader-label");
 const startedAt = performance.now();
 let finished = false;
 
-// "Welcome" is written letter by letter so each glyph can spring in with its own delay.
+// Reduced motion from the in-app switch or the OS setting: no choreography, no flight.
+const reduced = () => !motionOn() || systemReduce.matches;
+
 function writeWelcome() {
   if (!label) return;
   label.classList.remove("is-leaving");
@@ -35,9 +50,9 @@ function scheduleWelcome() {
   if (!label) return;
   setTimeout(() => {
     if (finished) return;
-    if (motionOn()) {
-      label.classList.add("is-leaving");           // "Loading" lifts away…
-      setTimeout(writeWelcome, 260);                // …then the letters rise in
+    if (!reduced()) {
+      label.classList.add("is-leaving");   // "Loading" and its dots lift away…
+      setTimeout(writeWelcome, 260);        // …then the letters rise in
     } else {
       writeWelcome();
     }
@@ -66,19 +81,12 @@ function flyAvatarToHero() {
   return true;
 }
 
-function finish() {
-  if (finished || !loader) return;
-  const remaining = MIN_DISPLAY_MS - (performance.now() - startedAt);
-  if (remaining > 0) {
-    setTimeout(finish, remaining);
-    return;
-  }
-  finished = true;
+function land() {
   const root = document.documentElement;
-  // Tell the page the loading sequence is over, so reveals start as the avatar lands.
+  // Reveals start as the avatar lands, so the page never animates under the loader.
   document.dispatchEvent(new Event("site:ready"));
 
-  if (!motionOn() || !flyAvatarToHero()) {
+  if (reduced() || !flyAvatarToHero()) {
     root.classList.remove("landing", "is-loading");
     loader.classList.add("is-done");
     return;
@@ -88,6 +96,23 @@ function finish() {
     root.classList.remove("is-loading");
     loader.classList.add("is-done");
   }, FLIGHT_MS + 120);
+}
+
+function finish() {
+  if (finished || !loader) return;
+  const remaining = MIN_DISPLAY_MS - (performance.now() - startedAt);
+  if (remaining > 0) {
+    setTimeout(finish, remaining);
+    return;
+  }
+  finished = true;
+  if (reduced()) {
+    land();
+    return;
+  }
+  // Close the progress ring, then land.
+  loader.classList.add("is-complete");
+  setTimeout(land, COMPLETE_MS);
 }
 
 function whenPageLoaded() {
@@ -114,8 +139,10 @@ function whenAvatarReady() {
 
 export function initLoader() {
   if (!loader) return;
+  loader.style.setProperty("--progress-ms", `${MIN_DISPLAY_MS - 300}ms`);
+  if (reduced()) loader.classList.add("is-reduced");
   // Hold the avatar in the hero until it has landed, so the flight is the only copy visible.
-  if (motionOn()) document.documentElement.classList.add("landing");
+  if (!reduced()) document.documentElement.classList.add("landing");
   scheduleWelcome();
 
   const essentials = [whenPageLoaded(), whenFontsReady(), whenAvatarReady()].filter(Boolean);
