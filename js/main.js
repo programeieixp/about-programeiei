@@ -25,7 +25,7 @@ function init() {
 
   $("copy-handle").addEventListener("click", async () => {
     try {
-      await navigator.clipboard.writeText("@programeieimc");
+      await navigator.clipboard.writeText("@programeiei");
       toast("Username copied");
     } catch {
       toast("Copy is unavailable in this browser");
