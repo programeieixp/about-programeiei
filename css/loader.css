@@ -213,3 +213,37 @@ html.is-loading, html.is-loading body { overflow: hidden; }
 
 body.reduce-motion .loader, body.reduce-motion .loader * { animation: none !important; }
 body.reduce-motion .loader { transition-duration: .01ms; }
+
+/* ---------- Choreography ---------- */
+/* Glyphs of "Welcome!!" spring in one by one */
+.loader-label .ch {
+  display: inline-block; opacity: 0;
+  animation: letter-rise 640ms cubic-bezier(.22, 1.35, .42, 1) both;
+  animation-delay: calc(var(--i, 0) * 46ms);
+}
+.loader-label.is-leaving { animation: label-out 260ms cubic-bezier(.2, 0, 0, 1) both; }
+@keyframes letter-rise {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.9); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes label-out { to { opacity: 0; transform: translate3d(0, -8px, 0); } }
+
+/* Rings and flower fade in as the stage opens. The fade is a second animation that touches
+   opacity only, so each spin keeps running; its iteration count is 1 so it never repeats. */
+.loader-ring--a { animation-name: loader-spin, fade-in; animation-duration: 18s, 900ms; animation-delay: 0s, 160ms; animation-iteration-count: infinite, 1; animation-fill-mode: none, backwards; }
+.loader-ring--b { animation-name: loader-spin-rev, fade-in; animation-duration: 7s, 900ms; animation-delay: 0s, 160ms; animation-iteration-count: infinite, 1; animation-fill-mode: none, backwards; }
+.loader-flower { animation-name: loader-spin, fade-in; animation-duration: 14s, 900ms; animation-delay: 0s, 120ms; animation-iteration-count: infinite, 1; animation-fill-mode: none, backwards; }
+.loader-flower--back { animation-name: loader-spin-rev, fade-in; animation-duration: 22s, 900ms; animation-delay: 0s, 240ms; animation-iteration-count: infinite, 1; animation-fill-mode: none, backwards; }
+@keyframes fade-in { from { opacity: 0; } }
+
+/* Hand-over: background, label and rings clear so the avatar flies over the real page */
+.loader.is-leaving { background-color: transparent; pointer-events: none; transition: background-color 560ms var(--ease-standard) 200ms; }
+.loader.is-leaving .loader-aurora,
+.loader.is-leaving .loader-sweep,
+.loader.is-leaving .loader-label,
+.loader.is-leaving .loader-glow,
+.loader.is-leaving .loader-ring,
+.loader.is-leaving .loader-flower,
+.loader.is-leaving .loader-orbit,
+.loader.is-leaving .loader-dots { opacity: 0; transition: opacity 360ms var(--ease-standard); }
+.loader.is-leaving .loader-stage { transition: opacity 460ms var(--ease-standard) 260ms; }
