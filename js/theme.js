@@ -1,5 +1,6 @@
 // Theme: palette, light/dark mode, typeface, motion, and seasonal atmosphere.
-import { PALETTES, FONTS, read, write, remove } from "./store.js";
+import { PALETTES, read, write, remove } from "./store.js";
+import { FONTS, FONT_GROUPS, DEFAULT_FONT, findFont } from "./fonts.js";
 import { $ } from "./ui.js";
 import { setReduceMotion, systemReduce } from "./motion.js";
 import { currentSeason } from "./seasons.js";
@@ -7,7 +8,6 @@ import { currentSeason } from "./seasons.js";
 const body = document.body;
 const themeMeta = document.querySelector('meta[name="theme-color"]');
 const modeQuery = window.matchMedia("(prefers-color-scheme: light)");
-const FONT_STACKS = { "Roboto Flex": '"Roboto Flex", Roboto, Arial, sans-serif', Roboto: "Roboto, Arial, sans-serif" };
 
 let seasonOn = true;
 
@@ -27,11 +27,39 @@ function applyMode(mode) {
   return valid;
 }
 
+// Fetch one Google Fonts family the first time it is chosen. Roboto is already linked in index.html.
+function loadFontStylesheet(font) {
+  if (!font.family || document.querySelector(`link[data-font="${font.name}"]`)) return;
+  const link = document.createElement("link");
+  link.rel = "stylesheet";
+  link.dataset.font = font.name;
+  link.href = `https://fonts.googleapis.com/css2?family=${font.family.replace(/ /g, "+")}:wght@${font.weights}&display=swap`;
+  document.head.appendChild(link);
+}
+
+// Build the grouped list once from the catalog.
+function populateFontSelect() {
+  const select = $("font-select");
+  if (select.options.length) return;
+  FONT_GROUPS.forEach((group) => {
+    const optgroup = document.createElement("optgroup");
+    optgroup.label = group;
+    FONTS.filter((font) => font.group === group).forEach((font) => {
+      optgroup.appendChild(new Option(font.name, font.name));
+    });
+    select.appendChild(optgroup);
+  });
+}
+
 function applyFont(name) {
-  const font = FONTS.includes(name) ? name : "Roboto Flex";
-  body.style.setProperty("--font", FONT_STACKS[font]);
-  $("font-select").value = font;
-  return font;
+  const font = findFont(name);
+  body.style.setProperty("--font", font.stack);
+  loadFontStylesheet(font);
+  $("font-select").value = font.name;
+  document.querySelectorAll(".font-preview").forEach((line) => { line.style.fontFamily = font.stack; });
+  const caption = $("font-name");
+  if (caption) caption.textContent = `${font.name} · ${font.group}`;
+  return font.name;
 }
 
 // Tell other modules (the avatar studio preview) that the profile photo changed.
@@ -77,7 +105,7 @@ export function resetAppearance() {
   ["accent", "mode", "font", "motion", "season"].forEach(remove);
   seasonOn = true;
   $("season-switch").setAttribute("aria-checked", "true");
-  applyFont("Roboto Flex");
+  applyFont(DEFAULT_FONT);
   applyMode("system");
   setReduceMotion(false);
   applyPalette("violet");
@@ -87,7 +115,8 @@ export function resetAppearance() {
 export function initTheme() {
   seasonOn = read("season", "true") === "true";
   $("season-switch").setAttribute("aria-checked", String(seasonOn));
-  applyFont(read("font", "Roboto Flex"));
+  populateFontSelect();
+  applyFont(read("font", DEFAULT_FONT));
   applyMode(read("mode", "system"));
   setReduceMotion(read("motion", "false") === "true");
   applySeason();

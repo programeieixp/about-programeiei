@@ -184,10 +184,12 @@
   <section class="setting-group">
     <h3>Personalization</h3>
     <div class="setting-row"><div><label for="font-select">Typography</label><small>Change the website typeface</small></div></div>
-    <select class="setting-select" id="font-select">
-      <option value="Roboto Flex">Roboto Flex</option>
-      <option value="Roboto">Roboto</option>
-    </select>
+    <select class="setting-select" id="font-select" aria-describedby="font-name"></select>
+    <div class="font-preview-card" aria-live="polite">
+      <p class="font-preview" id="font-preview" lang="en">The quick brown fox jumps over the lazy dog. 0123456789</p>
+      <p class="font-preview font-preview-th" lang="th">สวัสดี ภาษาไทยสวยงาม กขคงจฉชซ</p>
+      <small class="font-name" id="font-name">Roboto Flex · Modern sans</small>
+    </div>
     <div class="setting-row"><div><span class="row-label" id="motion-label">Reduce motion</span><small>Keep transitions subtle</small></div><button class="switch" id="motion-switch" type="button" role="switch" aria-checked="false" aria-labelledby="motion-label"></button></div>
     <div class="setting-row"><div><span class="row-label" id="season-label-switch">Seasonal theme</span><small>Allow seasonal colors and avatar changes</small></div><button class="switch" id="season-switch" type="button" role="switch" aria-checked="true" aria-labelledby="season-label-switch"></button></div>
   </section>

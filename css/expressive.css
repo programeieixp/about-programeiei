@@ -299,3 +299,13 @@ html.landing #profile-image { opacity: 0; }
   .hero-cover, .hero-cover img { animation: none !important; }
 }
 body.reduce-motion .hero-cover, body.reduce-motion .hero-cover img { animation: none !important; }
+
+/* Typeface preview in Settings: shows the chosen font in Latin and Thai, with its name. */
+.font-preview-card {
+  margin: 4px 0 14px; padding: 14px 16px; border-radius: 20px;
+  background: var(--md-sys-color-surface-container-high);
+  display: grid; gap: 6px;
+}
+.font-preview { margin: 0; font-size: 1.02rem; line-height: 1.5; color: var(--md-sys-color-on-surface); overflow-wrap: anywhere; }
+.font-preview-th { font-size: 1.1rem; }
+.font-name { display: block; font-size: 0.72rem; color: var(--md-sys-color-on-surface-variant); letter-spacing: 0.02em; }

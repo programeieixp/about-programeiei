@@ -1,7 +1,6 @@
 // Local storage helpers. Keys keep the v6 prefix so saved visitor settings still load.
 export const PREFIX = "material-you-v6-";
 export const PALETTES = ["violet", "rose", "mint", "blue", "peach"];
-export const FONTS = ["Roboto Flex", "Roboto"];
 
 export function read(key, fallback) {
   try {
