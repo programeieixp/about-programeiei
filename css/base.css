@@ -157,10 +157,8 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 }
 .skip-link:focus { top: 12px; }
 
-.material-symbols-rounded {
-  font-family: "Material Symbols Rounded";
-  font-weight: normal; font-style: normal; font-size: 24px; line-height: 1;
-  letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap;
-  direction: ltr; -webkit-font-smoothing: antialiased; user-select: none;
-  font-feature-settings: "liga";
+.icon {
+  display: inline-block; flex: 0 0 auto; width: 1em; height: 1em; font-size: 24px; line-height: 1;
+  fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
+  overflow: visible; vertical-align: middle;
 }

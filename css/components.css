@@ -21,7 +21,7 @@
   box-shadow: 0 6px 20px color-mix(in srgb, var(--md-sys-color-primary) 22%, transparent);
   transition: transform 420ms var(--ease-spring), box-shadow 300ms var(--ease-standard);
 }
-.brand .material-symbols-rounded { font-size: 25px; }
+.brand .icon { font-size: 25px; }
 .brand:hover { transform: rotate(-6deg) translateY(-2px); }
 .app-title { min-width: 0; flex: 1; }
 .app-title strong { display: block; font-size: 1.05rem; font-weight: 600; letter-spacing: 0.01em; }
@@ -101,7 +101,7 @@ main { width: min(100% - 40px, 1000px); margin: 0 auto; padding: 36px 0 104px; }
   font-size: 0.75rem; font-weight: 600; cursor: pointer;
   transition: transform 420ms var(--ease-spring), background-color 220ms;
 }
-.copy-button .material-symbols-rounded { font-size: 17px; }
+.copy-button .icon { font-size: 17px; }
 .copy-button:active { transform: scale(0.95); }
 .greeting { margin: 13px 0 0; color: var(--md-sys-color-on-surface-variant); font-size: 0.8rem; }
 
@@ -120,7 +120,7 @@ main { width: min(100% - 40px, 1000px); margin: 0 auto; padding: 36px 0 104px; }
   display: flex; align-items: center; gap: 10px;
   margin: 28px 0 14px; font-size: 1.1rem; font-weight: 600; letter-spacing: -0.02em;
 }
-.section-heading .material-symbols-rounded { color: var(--md-sys-color-primary); }
+.section-heading .icon { color: var(--md-sys-color-primary); }
 .social-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .social-card {
   position: relative; isolation: isolate; overflow: hidden;
@@ -140,7 +140,7 @@ main { width: min(100% - 40px, 1000px); margin: 0 auto; padding: 36px 0 104px; }
   color: var(--md-sys-color-on-primary-container);
   transition: transform 420ms var(--ease-spring), border-radius 420ms var(--ease-spring);
 }
-.social-icon .material-symbols-rounded { font-size: 22px; }
+.social-icon .icon { font-size: 22px; }
 .social-copy { min-width: 0; flex: 1; }
 .social-copy strong { display: block; font-size: 0.92rem; font-weight: 600; }
 .social-copy small { display: block; margin-top: 3px; color: var(--md-sys-color-on-surface-variant); font-size: 0.72rem; }
@@ -155,7 +155,7 @@ main { width: min(100% - 40px, 1000px); margin: 0 auto; padding: 36px 0 104px; }
   background: var(--md-sys-color-surface-container-high);
   transition: transform 300ms var(--ease-spring), background-color 260ms;
 }
-.info-item > .material-symbols-rounded { font-size: 19px; color: var(--md-sys-color-primary); }
+.info-item > .icon { font-size: 19px; color: var(--md-sys-color-primary); }
 .info-item .label { display: block; margin-top: 7px; color: var(--md-sys-color-on-surface-variant); font-size: 0.7rem; }
 .info-item strong { display: block; margin-top: 3px; font-size: 0.84rem; font-weight: 600; overflow-wrap: anywhere; }
 .clock-item { cursor: pointer; }
@@ -170,7 +170,7 @@ main { width: min(100% - 40px, 1000px); margin: 0 auto; padding: 36px 0 104px; }
   background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container);
   font-size: 0.74rem; font-weight: 600;
 }
-.season-chip .material-symbols-rounded { font-size: 17px; }
+.season-chip .icon { font-size: 17px; }
 
 /* Buttons */
 .tonal-button, .filled-button, .text-button {
@@ -183,7 +183,7 @@ main { width: min(100% - 40px, 1000px); margin: 0 auto; padding: 36px 0 104px; }
 .tonal-button { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
 .filled-button { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); }
 .text-button { background: transparent; color: var(--md-sys-color-primary); }
-.tonal-button .material-symbols-rounded, .filled-button .material-symbols-rounded { font-size: 18px; }
+.tonal-button .icon, .filled-button .icon { font-size: 18px; }
 .btn-block { width: 100%; margin-top: 14px; }
 .side-card .btn-block:first-of-type { margin-top: 16px; }
 .tonal-button:hover, .filled-button:hover { filter: brightness(1.06); }
@@ -331,7 +331,7 @@ main { width: min(100% - 40px, 1000px); margin: 0 auto; padding: 36px 0 104px; }
   .bottom-nav a.active { color: var(--md-sys-color-on-secondary-container); }
   .bottom-nav a.active::before { opacity: 1; transform: scaleX(1); }
   .bottom-nav a:active, .bottom-nav button:active { transform: scale(0.94); }
-  .bottom-nav .material-symbols-rounded { font-size: 21px; }
+  .bottom-nav .icon { font-size: 21px; }
 
   /* Settings become a bottom sheet on phones */
   .settings-sheet {

@@ -5,22 +5,38 @@ import { motionOn } from "./motion.js";
 
 const RIPPLE_TARGETS = "a.social-card,button.filled-button,button.tonal-button,button.icon-button,button.copy-button,button.text-button,button.swatch,.bottom-nav a,.bottom-nav button";
 
+// Reveal: content enters in a staggered sequence once the loading sequence hands over.
+// Each element's transition delay is set only for its entrance and cleared afterwards,
+// so hover transitions stay immediate.
 function initReveal() {
   const items = [...document.querySelectorAll(".reveal")];
   if (!motionOn() || !("IntersectionObserver" in window)) {
     items.forEach((el) => el.classList.add("is-visible"));
     return;
   }
-  document.documentElement.classList.add("js-reveal");
-  const io = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        io.unobserve(entry.target);
+  document.documentElement.classList.add("js-reveal"); // hidden until observed
+
+  const start = () => {
+    let order = 0;
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const el = entry.target;
+        el.style.transitionDelay = Math.min(order++, 9) * 75 + "ms";
+        el.classList.add("is-visible");
+        io.unobserve(el);
+        el.addEventListener("transitionend", () => { el.style.transitionDelay = ""; }, { once: true });
       }
-    }
-  }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
-  items.forEach((el) => io.observe(el));
+    }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
+    items.forEach((el) => io.observe(el));
+  };
+
+  if (document.documentElement.classList.contains("is-loading")) {
+    // Wait for the loader's hand-over, then let the avatar land before content enters.
+    document.addEventListener("site:ready", () => setTimeout(start, 360), { once: true });
+  } else {
+    start();
+  }
 }
 
 function initOffscreenPause() {

@@ -1,0 +1,251 @@
+/* ==========================================================================
+   Material 3 Expressive — visual layer.
+   Builds on the tokens in base.css (accent palettes, light/dark). Structure,
+   IDs and JavaScript hooks are unchanged. Continuous motion is transform and
+   opacity only, and every animation here is disabled by reduce-motion.
+   ========================================================================== */
+
+:root {
+  /* Expressive shapes: large radii with deliberate asymmetry */
+  --shape-hero: 64px 28px 64px 28px;
+  --shape-card-a: 36px 12px 36px 12px;
+  --shape-card-b: 12px 36px 12px 36px;
+  --shape-tile: 22px 22px 22px 6px;
+  --shape-pill: 999px;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 60% 40% at 0% 0%, color-mix(in srgb, var(--md-sys-color-primary-container) 46%, transparent), transparent 70%),
+    radial-gradient(ellipse 50% 36% at 100% 30%, color-mix(in srgb, var(--md-sys-color-tertiary-container) 34%, transparent), transparent 70%),
+    var(--md-sys-color-background);
+}
+
+
+/* ---------- App bar ---------- */
+.appbar {
+  height: 72px;
+  background: color-mix(in srgb, var(--md-sys-color-surface) 92%, transparent);
+  border-bottom: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.brand { border-radius: var(--shape-card-a); }
+.brand:hover { transform: rotate(-8deg) scale(1.04); }
+.app-title strong { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; }
+.app-title small { letter-spacing: 0.02em; }
+.top-links { display: none; }
+@media (min-width: 761px) {
+  .top-links {
+    display: flex; gap: 4px; padding: 5px;
+    border-radius: var(--shape-pill);
+    background: var(--md-sys-color-surface-container);
+  }
+  .top-links a {
+    padding: 9px 16px; border-radius: var(--shape-pill);
+    color: var(--md-sys-color-on-surface-variant); font-size: 0.85rem; font-weight: 550;
+    transition: background-color 260ms var(--ease-standard), color 260ms;
+  }
+  .top-links a:hover { background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface); }
+}
+.icon-button { background: var(--md-sys-color-surface-container-high); border-radius: 50%; }
+.icon-button:hover { background: var(--md-sys-color-secondary-container); }
+
+/* ---------- Layout ---------- */
+main { width: min(1040px, calc(100% - 40px)); padding: 40px 0 120px; }
+.layout { grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; }
+
+/* ---------- Hero: the expressive centrepiece ---------- */
+.hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 268px; padding: clamp(26px, 4vw, 44px);
+  gap: 30px;
+  border: 0; border-radius: var(--shape-hero); box-shadow: none;
+  background:
+    linear-gradient(150deg, color-mix(in srgb, var(--md-sys-color-primary-container) 78%, transparent) 0%, transparent 62%),
+    var(--md-sys-color-surface-container);
+}
+.hero::before {
+  content: ""; position: absolute; z-index: -1; right: -70px; bottom: -110px;
+  width: 240px; height: 240px; border-radius: 42% 58% 63% 37% / 45% 40% 60% 55%;
+  background: color-mix(in srgb, var(--md-sys-color-tertiary-container) 42%, transparent);
+  animation: hero-morph 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes hero-morph {
+  from { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  to   { transform: translate3d(-18px, -10px, 0) rotate(24deg) scale(1.08); }
+}
+.hero-copy { position: relative; z-index: 1; }
+.eyebrow {
+  display: inline-block; margin: 0 0 14px; padding: 6px 12px;
+  border-radius: var(--shape-pill);
+  background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+}
+.hero h1 {
+  font-size: clamp(2.7rem, 7.2vw, 4.6rem); font-weight: 650;
+  letter-spacing: -0.045em; line-height: 0.98;
+}
+.dot { color: var(--md-sys-color-tertiary); }
+.handle { margin-top: 16px; font-size: 0.95rem; }
+.copy-button { background: var(--md-sys-color-surface-container-highest); border-radius: var(--shape-pill); }
+.greeting { margin-top: 14px; font-size: 0.9rem; }
+
+/* ---------- Intro: a statement, not a box ---------- */
+.intro {
+  margin: 30px 0 14px; padding: 0 4px;
+  border: 0; background: none;
+  color: var(--md-sys-color-on-background);
+  font-size: clamp(1.2rem, 2.4vw, 1.5rem); line-height: 1.42; letter-spacing: -0.01em;
+  max-width: 26ch;
+}
+.intro strong { color: var(--md-sys-color-primary); font-weight: 650; }
+
+/* ---------- Section heading ---------- */
+.section-heading {
+  margin: 40px 0 16px; font-size: 1.3rem; font-weight: 600; letter-spacing: -0.02em;
+}
+.section-heading .icon {
+  display: grid; place-items: center; width: 40px; height: 40px;
+  border-radius: var(--shape-card-b);
+  background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);
+  font-size: 22px;
+}
+
+/* ---------- Social destinations: varied shapes, not identical cards ---------- */
+.social-grid { gap: 14px; }
+.social-card {
+  min-height: 88px; padding: 14px 18px; gap: 16px;
+  border: 0; box-shadow: none;
+  background: var(--md-sys-color-surface-container-high);
+  border-radius: var(--shape-card-a);
+}
+.social-card:nth-child(even) {
+  border-radius: var(--shape-card-b);
+  background: var(--md-sys-color-secondary-container);
+}
+.social-card:nth-child(even) .social-copy small,
+.social-card:nth-child(even) > .external { color: var(--md-sys-color-on-secondary-container); }
+.social-card:nth-child(5) {
+  grid-column: 1 / -1; min-height: 76px; border-radius: var(--shape-pill);
+  background: var(--md-sys-color-tertiary-container);
+}
+.social-card:nth-child(5) .social-copy small,
+.social-card:nth-child(5) > .external { color: var(--md-sys-color-on-tertiary-container); }
+.social-icon {
+  width: 52px; height: 52px; border-radius: var(--shape-card-b);
+  background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-primary);
+}
+.social-card:nth-child(even) .social-icon { border-radius: var(--shape-card-a); }
+.social-card:nth-child(5) .social-icon { border-radius: 50%; }
+.social-icon .icon { font-size: 24px; }
+.social-copy strong { font-size: 1rem; font-weight: 600; }
+.social-copy small { font-size: 0.78rem; color: var(--md-sys-color-on-surface-variant); }
+
+/* Staggered entrance for the social cards (JS adds .is-visible) */
+.social-card:hover { transform: translateY(-4px); box-shadow: none; }
+.social-card:active { transform: scale(0.96); }
+.social-card:hover .social-icon { transform: rotate(-8deg) scale(1.08); }
+.social-icon { transition: transform 460ms var(--ease-spring), border-radius 460ms var(--ease-spring); }
+
+/* ---------- Info tiles ---------- */
+.info-panel {
+  margin-top: 30px; padding: 22px;
+  border: 0; box-shadow: none; border-radius: 40px 16px 40px 16px;
+  background: var(--md-sys-color-surface-container-low);
+}
+.info-panel h2 { font-size: 1.05rem; font-weight: 600; }
+.info-grid { gap: 12px; }
+.info-item {
+  min-height: 84px; border-radius: var(--shape-tile);
+  background: var(--md-sys-color-surface-container-high);
+}
+.info-item:nth-child(2n) { border-radius: 6px 22px 22px 22px; background: var(--md-sys-color-surface-container-highest); }
+.info-item > .icon { color: var(--md-sys-color-tertiary); }
+.info-item:hover { transform: translateY(-3px); background: var(--md-sys-color-surface-container-highest); }
+
+/* ---------- Side cards ---------- */
+.side-column { top: 100px; gap: 16px; }
+.side-card { border: 0; box-shadow: none; border-radius: var(--shape-card-b); background: var(--md-sys-color-surface-container); }
+.side-card:first-child {
+  border-radius: var(--shape-card-a);
+  background: var(--md-sys-color-tertiary-container);
+}
+.side-card:first-child h2, .side-card:first-child p { color: var(--md-sys-color-on-tertiary-container); }
+.side-card:first-child p { opacity: 0.85; }
+.side-card:nth-child(2) { border-radius: var(--shape-hero); }
+.season-chip { background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface); }
+.side-card .filled-button, .side-card .tonal-button { min-height: 48px; font-size: 0.92rem; }
+.linktree { border-radius: var(--shape-pill); }
+
+/* ---------- Buttons: tonal and filled with spring feedback ---------- */
+.filled-button, .tonal-button, .text-button {
+  min-height: 44px; padding: 0 22px; border-radius: var(--shape-pill);
+  transition: transform 460ms var(--ease-spring), background-color 260ms var(--ease-standard), filter 200ms;
+}
+.filled-button:hover, .tonal-button:hover { transform: translateY(-2px); }
+.filled-button:active, .tonal-button:active, .text-button:active { transform: scale(0.94); }
+
+/* ---------- Floating bottom navigation (mobile) ---------- */
+.footer { margin-top: 40px; }
+@media (max-width: 760px) {
+  main { width: min(100% - 24px, 620px); padding-bottom: 130px; }
+  .appbar { height: 64px; }
+  .layout { grid-template-columns: 1fr; gap: 20px; }
+  .hero { min-height: 0; flex-direction: column; text-align: center; align-items: center; gap: 22px; }
+  .handle { justify-content: center; }
+  .hero::before { right: -120px; bottom: -150px; width: 220px; height: 220px; }
+  .social-grid { gap: 10px; }
+  .side-column { grid-template-columns: 1fr; }
+  .side-card:nth-child(2) { grid-column: auto; }
+
+  .bottom-nav {
+    left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom));
+    width: auto; max-width: 480px; margin: 0 auto;
+    padding: 6px; border: 0; border-radius: var(--shape-pill);
+    background: var(--md-sys-color-surface-container-high);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  }
+  .bottom-nav a, .bottom-nav button { border-radius: var(--shape-pill); min-height: 56px; }
+  .bottom-nav a.active { color: var(--md-sys-color-on-secondary-container); }
+  .bottom-nav button#mobile-settings { color: var(--md-sys-color-on-surface-variant); }
+  .settings-sheet { border-radius: 36px 36px 0 0; }
+}
+
+/* ---------- Settings sheet ---------- */
+.settings-sheet {
+  background: var(--md-sys-color-surface-container-low);
+  border-left: 0; box-shadow: -20px 0 60px rgba(0, 0, 0, 0.3);
+  border-radius: var(--shape-hero) 0 0 var(--shape-hero);
+}
+.setting-group { border-top: 0; margin-top: 8px; padding: 16px 0 20px; }
+.setting-group h3 { font-size: 0.74rem; }
+.setting-select, .studio-color { border-radius: 18px; }
+.switch { border-radius: var(--shape-pill); }
+.swatch { border-radius: 50%; }
+.swatch[aria-pressed="true"] { outline-width: 3px; }
+
+/* Snackbar: pill */
+.snackbar { border-radius: var(--shape-pill); padding: 14px 22px; }
+
+/* ---------- Shared-axis page transitions (in-page navigation) ---------- */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 380ms; animation-timing-function: var(--ease-standard); }
+::view-transition-old(root) { animation-name: vt-out; }
+::view-transition-new(root) { animation-name: vt-in; }
+@keyframes vt-out { to { opacity: 0; transform: translate3d(0, -12px, 0); } }
+@keyframes vt-in { from { opacity: 0; transform: translate3d(0, 12px, 0); } }
+
+/* ---------- Reduced motion: stop all expressive movement ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero::before { animation: none !important; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+}
+body.reduce-motion .hero::before { animation: none !important; }
+
+/* ---------- Arrival: the hero avatar waits for the flight, then settles in ---------- */
+html.landing #profile-image { opacity: 0; }
+#profile-image { transition: opacity 240ms var(--ease-standard); }
+/* The hero fades only: no translate, so its avatar lands exactly where the flight ends */
+.js-reveal .hero.reveal:not(.is-visible) { translate: none; }
+/* The stagger delay is set inline by effects.js, so the old per-card delay rule is removed */
