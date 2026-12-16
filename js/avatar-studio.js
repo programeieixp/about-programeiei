@@ -6,7 +6,7 @@ import { motionOn } from "./motion.js";
 
 const STORAGE_KEY = "avatar-studio";
 const DEFAULTS = {
-  preset: "organic", petals: 7, speed: 58, direction: "normal", size: 148, depth: 18,
+  preset: "organic", petals: 7, speed: 58, direction: "normal", size: 117, depth: 18,
   roundness: 42, morph: 8, glow: 36, border: 2, inner: 80,
   colorA: "#b9a9ff", colorB: "#7ce5df", animate: true, customPath: "",
 };
