@@ -66,7 +66,7 @@
   background: linear-gradient(140deg,
     color-mix(in srgb, var(--md-sys-color-primary) 18%, transparent),
     color-mix(in srgb, var(--md-sys-color-tertiary) 12%, transparent));
-  opacity: 0;
+  opacity: 1;
   pointer-events: none;
   will-change: transform, border-radius;
   animation-name: shape-in, shape-spin, shape-morph;
@@ -178,13 +178,16 @@
 
 /* Hand-over: the atmosphere and the medallion clear, leaving only the flying avatar */
 .loader.is-leaving { background-color: transparent; pointer-events: none; transition: background-color 560ms var(--ease-standard, ease) 200ms; }
+/* Hand-over fade. Entrance and breathing animations keep their own opacity, which would override a
+   plain transition, so the fade is a keyframe animation that replaces them for this stage only. */
 .loader.is-leaving .loader-aurora,
 .loader.is-leaving .loader-halo,
+.loader.is-leaving .loader-stage,
 .loader.is-leaving .loader-shape,
 .loader.is-leaving .loader-spark,
-.loader.is-leaving .loader-label,
-.loader.is-leaving .loader-medallion { opacity: 0; transition: opacity 360ms cubic-bezier(.2,0,0,1); }
-.loader.is-leaving .loader-stage { transition: opacity 460ms cubic-bezier(.2,0,0,1) 260ms; }
+.loader.is-leaving .loader-medallion,
+.loader.is-leaving .loader-label { animation: hand-fade 420ms cubic-bezier(.2,0,0,1) both; }
+@keyframes hand-fade { to { opacity: 0; } }
 
 /* Keyframes */
 @keyframes stage-in { from { opacity: 0; transform: translateY(18px) scale(.72); } to { opacity: 1; transform: none; } }
